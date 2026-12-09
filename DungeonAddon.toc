@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: DungeonAddon
+## Notes: Guía de misiones para dungeons: dónde conseguirlas, cadenas y si se hacen dentro o fuera.
+## Author: Alejandro2745
+## Version: 0.1.0
+## SavedVariables: DungeonAddonDB
+
+Locales\esMX.lua
+Core.lua
+Data\Deadmines.lua

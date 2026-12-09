@@ -1,0 +1,266 @@
+-- Núcleo: registro de dungeons, validación de datos y comandos de chat.
+local ADDON, ns = ...
+local L = ns.L
+
+ns.dungeons = {}      -- por clave: ns.dungeons["dm"]
+ns.dungeonOrder = {}  -- en orden de registro
+ns.quests = {}        -- por ID de misión, de todas las dungeons
+
+local COLOR = {
+    addon     = "ff33ccff",
+    inside    = "ff40ff40",
+    outside   = "ffff9933",
+    both      = "ffffff40",
+    elsewhere = "ff66b3ff",
+    muted     = "ff9d9d9d",
+    title     = "ffffd100",
+}
+
+local function color(key, text)
+    return "|c" .. COLOR[key] .. text .. "|r"
+end
+
+function ns.Print(msg)
+    print(color("addon", L.ADDON_NAME .. ":") .. " " .. msg)
+end
+
+---------------------------------------------------------------------------
+-- Validación de datos
+---------------------------------------------------------------------------
+
+local VALID_WHERE = { inside = true, outside = true, both = true, elsewhere = true }
+local VALID_FACTION = { Alliance = true, Horde = true }
+
+local function warn(fmt, ...)
+    ns.Print(L.DATA_WARNING:format(fmt:format(...)))
+end
+
+local function validatePlace(place, label)
+    if type(place) ~= "table" then return end
+    if type(place.npc) ~= "string" and type(place.item) ~= "string" then
+        warn("%s sin 'npc' ni 'item'", label)
+    end
+    if type(place.zone) ~= "string" then
+        warn("%s sin 'zone'", label)
+    end
+end
+
+local function validateQuest(dungeonKey, q)
+    local label = ("%s / misión %s"):format(dungeonKey, tostring(q.id))
+    if type(q.id) ~= "number" then warn("%s sin 'id' numérico", label) end
+    if type(q.title) ~= "string" then warn("%s sin 'title'", label) end
+    if q.faction and not VALID_FACTION[q.faction] then
+        warn("%s: facción inválida '%s'", label, tostring(q.faction))
+    end
+    if q.giver == nil and q.startsFrom == nil then
+        warn("%s sin 'giver' ni 'startsFrom'", label)
+    end
+    validatePlace(q.giver, label .. " (giver)")
+    validatePlace(q.startsFrom, label .. " (startsFrom)")
+    validatePlace(q.turnIn, label .. " (turnIn)")
+    if type(q.objectives) ~= "table" or #q.objectives == 0 then
+        warn("%s sin objetivos", label)
+    else
+        for i, o in ipairs(q.objectives) do
+            if not VALID_WHERE[o.where] then
+                warn("%s objetivo %d: 'where' inválido '%s'", label, i, tostring(o.where))
+            end
+        end
+    end
+    if q.id and ns.quests[q.id] then
+        warn("%s: ID repetido", label)
+    end
+end
+
+-- Lo llaman los archivos de Data/ para añadir una dungeon.
+function ns.RegisterDungeon(d)
+    if type(d.key) ~= "string" or ns.dungeons[d.key] then
+        warn("dungeon con clave inválida o repetida: %s", tostring(d.key))
+        return
+    end
+    d.quests = d.quests or {}
+    for _, q in ipairs(d.quests) do
+        validateQuest(d.key, q)
+        if q.id then
+            q.dungeon = d.key
+            ns.quests[q.id] = q
+        end
+    end
+    ns.dungeons[d.key] = d
+    table.insert(ns.dungeonOrder, d)
+end
+
+---------------------------------------------------------------------------
+-- Ayudas de presentación
+---------------------------------------------------------------------------
+
+-- Nombre de la misión en el idioma del cliente si el juego lo conoce.
+function ns.QuestTitle(q)
+    if C_QuestLog and C_QuestLog.GetTitleForQuestID then
+        local title = C_QuestLog.GetTitleForQuestID(q.id)
+        if title and title ~= "" then return title end
+    end
+    return q.title
+end
+
+function ns.QuestCategory(q)
+    if q.classes then return "class" end
+    if q.faction then return "faction" end
+    return "general"
+end
+
+local function className(token)
+    if LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[token] then
+        return LOCALIZED_CLASS_NAMES_MALE[token]
+    end
+    return token
+end
+
+local function formatPlace(place)
+    local who = place.npc or place.item
+    local text = L.GIVER:format(who, place.zone)
+    if place.x and place.y then
+        text = text .. L.COORDS:format(place.x, place.y)
+    end
+    return text
+end
+
+local function formatTurnIn(place)
+    local text = L.TURN_IN:format(place.npc or place.item, place.zone)
+    if place.x and place.y then
+        text = text .. L.COORDS:format(place.x, place.y)
+    end
+    return text
+end
+
+local WHERE_LABEL = {
+    inside = "WHERE_INSIDE", outside = "WHERE_OUTSIDE",
+    both = "WHERE_BOTH", elsewhere = "WHERE_ELSEWHERE",
+}
+
+local function categoryLabel(q)
+    local cat = ns.QuestCategory(q)
+    if cat == "class" then
+        local names = {}
+        for _, c in ipairs(q.classes) do table.insert(names, className(c)) end
+        return L.CAT_CLASS .. ": " .. table.concat(names, ", ")
+    elseif cat == "faction" then
+        return L.CAT_FACTION .. ": " .. (q.faction == "Alliance" and L.ALLIANCE or L.HORDE)
+    end
+    return L.CAT_GENERAL
+end
+
+local function questTitleById(id)
+    local q = ns.quests[id]
+    if q then return ns.QuestTitle(q) end
+    if C_QuestLog and C_QuestLog.GetTitleForQuestID then
+        local t = C_QuestLog.GetTitleForQuestID(id)
+        if t and t ~= "" then return t end
+    end
+    return "#" .. id
+end
+
+---------------------------------------------------------------------------
+-- Salida por chat (fases 1-2; la ventana llega en la fase 3)
+---------------------------------------------------------------------------
+
+local function printDungeonList()
+    ns.Print(L.DUNGEONS)
+    for _, d in ipairs(ns.dungeonOrder) do
+        print(("  %s %s - %s"):format(
+            color("title", d.key), d.name, L.LEVELS:format(d.minLevel, d.maxLevel)))
+    end
+end
+
+local function printQuest(q)
+    local header = ("%s [%s] %s"):format(
+        color("title", ns.QuestTitle(q)),
+        L.QUEST_LEVEL:format(q.level or 0),
+        color("muted", categoryLabel(q)))
+    print(header)
+    if q.giver then print("   " .. formatPlace(q.giver)) end
+    if q.startsFrom then
+        print("   " .. L.STARTS_FROM:format(q.startsFrom.item or q.startsFrom.npc))
+    end
+    if q.prereq and #q.prereq > 0 then
+        local names = {}
+        for _, id in ipairs(q.prereq) do table.insert(names, questTitleById(id)) end
+        print("   " .. L.PREREQ:format(table.concat(names, ", ")))
+    end
+    for _, o in ipairs(q.objectives) do
+        local tag = color(o.where, "[" .. L[WHERE_LABEL[o.where]] .. "]")
+        local line = ("   %s %s"):format(tag, o.text)
+        if o.hint then line = line .. color("muted", " - " .. o.hint) end
+        print(line)
+    end
+    if q.turnIn then print("   " .. formatTurnIn(q.turnIn)) end
+    if q.summary then print("   " .. color("muted", L.SUMMARY:format(q.summary))) end
+    if not q.verified then print("   " .. color("muted", L.UNVERIFIED)) end
+end
+
+local function findDungeon(arg)
+    if ns.dungeons[arg] then return ns.dungeons[arg] end
+    for _, d in ipairs(ns.dungeonOrder) do
+        if d.name:lower() == arg then return d end
+        for _, alias in ipairs(d.aliases or {}) do
+            if alias == arg then return d end
+        end
+    end
+end
+
+local function printDungeon(d)
+    ns.Print(("%s - %s"):format(color("title", d.name), L.LEVELS:format(d.minLevel, d.maxLevel)))
+    if d.entrance then
+        print("  " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y))
+    end
+    for _, q in ipairs(d.quests) do printQuest(q) end
+end
+
+local function printPosition()
+    local mapID = C_Map and C_Map.GetBestMapForUnit("player")
+    local pos = mapID and C_Map.GetPlayerMapPosition(mapID, "player")
+    if not pos then
+        ns.Print(L.POS_NONE)
+        return
+    end
+    local x, y = pos:GetXY()
+    local info = C_Map.GetMapInfo(mapID)
+    ns.Print(L.POS:format(info and info.name or "?", mapID, x * 100, y * 100))
+end
+
+local function printHelp()
+    ns.Print(L.HELP_TITLE)
+    print("  " .. L.HELP_LIST)
+    print("  " .. L.HELP_SHOW)
+    print("  " .. L.HELP_POS)
+end
+
+SLASH_DUNGEONADDON1 = "/da"
+SLASH_DUNGEONADDON2 = "/dungeonaddon"
+SlashCmdList.DUNGEONADDON = function(msg)
+    local arg = strtrim(msg or ""):lower()
+    if arg == "" or arg == "ayuda" or arg == "help" then
+        printHelp()
+    elseif arg == "lista" or arg == "list" then
+        printDungeonList()
+    elseif arg == "pos" then
+        printPosition()
+    else
+        local d = findDungeon(arg)
+        if d then printDungeon(d) else ns.Print(L.NOT_FOUND:format(arg)) end
+    end
+end
+
+---------------------------------------------------------------------------
+-- Arranque
+---------------------------------------------------------------------------
+
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("ADDON_LOADED")
+frame:SetScript("OnEvent", function(self, event, name)
+    if name ~= ADDON then return end
+    DungeonAddonDB = DungeonAddonDB or {}
+    ns.db = DungeonAddonDB
+    ns.Print(L.LOADED)
+    self:UnregisterEvent("ADDON_LOADED")
+end)
