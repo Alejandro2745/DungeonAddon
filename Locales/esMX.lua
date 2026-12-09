@@ -4,12 +4,22 @@ local _, ns = ...
 
 ns.L = {
     ADDON_NAME     = "DungeonAddon",
-    LOADED         = "cargado. Escribe |cffffd100/da|r para ver los comandos.",
+    LOADED         = "cargado. |cffffd100/da|r abre la ventana, |cffffd100/da ayuda|r muestra los comandos.",
 
     HELP_TITLE     = "Comandos:",
-    HELP_LIST      = "|cffffd100/da lista|r - muestra las dungeons disponibles",
-    HELP_SHOW      = "|cffffd100/da <dungeon>|r - muestra las misiones de una dungeon (ej: /da dm)",
+    HELP_TOGGLE    = "|cffffd100/da|r - abre o cierra la ventana",
+    HELP_SHOW      = "|cffffd100/da <dungeon>|r - abre la ventana en esa dungeon (ej: /da dm)",
+    HELP_LIST      = "|cffffd100/da lista|r - lista las dungeons en el chat",
+    HELP_CHAT      = "|cffffd100/da chat <dungeon>|r - muestra las misiones en el chat",
     HELP_POS       = "|cffffd100/da pos|r - muestra tu zona y coordenadas (para verificar datos)",
+
+    -- Ventana
+    WINDOW_TITLE   = "DungeonAddon - Misiones de dungeons",
+    SELECT_DUNGEON = "Elige una dungeon de la lista.",
+    FILTERS        = "Mostrar:",
+    NO_QUESTS      = "No hay misiones con estos filtros.",
+    QUEST_COUNT    = "%d misiones",
+    OBJECTIVES_AT  = "Objetivos:",
 
     DUNGEONS       = "Dungeons:",
     LEVELS         = "Niveles %d-%d",

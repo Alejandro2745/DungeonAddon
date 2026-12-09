@@ -19,6 +19,7 @@ local COLOR = {
 local function color(key, text)
     return "|c" .. COLOR[key] .. text .. "|r"
 end
+ns.Color = color
 
 function ns.Print(msg)
     print(color("addon", L.ADDON_NAME .. ":") .. " " .. msg)
@@ -149,6 +150,23 @@ local function categoryLabel(q)
     end
     return L.CAT_GENERAL
 end
+ns.CategoryLabel = categoryLabel
+
+-- Etiqueta de color para dónde se hace un objetivo: [DENTRO], [AFUERA]...
+function ns.WhereTag(where)
+    return color(where, "[" .. L[WHERE_LABEL[where]] .. "]")
+end
+
+-- Lugares distintos de los objetivos de una misión, en orden fijo.
+local WHERE_ORDER = { "inside", "outside", "both", "elsewhere" }
+function ns.QuestWheres(q)
+    local seen, list = {}, {}
+    for _, o in ipairs(q.objectives or {}) do seen[o.where] = true end
+    for _, w in ipairs(WHERE_ORDER) do
+        if seen[w] then table.insert(list, w) end
+    end
+    return list
+end
 
 local function questTitleById(id)
     local q = ns.quests[id]
@@ -228,10 +246,14 @@ local function printPosition()
     ns.Print(L.POS:format(info and info.name or "?", mapID, x * 100, y * 100))
 end
 
+ns.FindDungeon = findDungeon
+
 local function printHelp()
     ns.Print(L.HELP_TITLE)
-    print("  " .. L.HELP_LIST)
+    print("  " .. L.HELP_TOGGLE)
     print("  " .. L.HELP_SHOW)
+    print("  " .. L.HELP_LIST)
+    print("  " .. L.HELP_CHAT)
     print("  " .. L.HELP_POS)
 end
 
@@ -239,15 +261,21 @@ SLASH_DUNGEONADDON1 = "/da"
 SLASH_DUNGEONADDON2 = "/dungeonaddon"
 SlashCmdList.DUNGEONADDON = function(msg)
     local arg = strtrim(msg or ""):lower()
-    if arg == "" or arg == "ayuda" or arg == "help" then
+    local chatArg = arg:match("^chat%s+(.+)$")
+    if arg == "" then
+        ns.UI:Toggle()
+    elseif arg == "ayuda" or arg == "help" then
         printHelp()
     elseif arg == "lista" or arg == "list" then
         printDungeonList()
     elseif arg == "pos" then
         printPosition()
+    elseif chatArg then
+        local d = findDungeon(chatArg)
+        if d then printDungeon(d) else ns.Print(L.NOT_FOUND:format(chatArg)) end
     else
         local d = findDungeon(arg)
-        if d then printDungeon(d) else ns.Print(L.NOT_FOUND:format(arg)) end
+        if d then ns.UI:ShowDungeon(d.key) else ns.Print(L.NOT_FOUND:format(arg)) end
     end
 end
 
@@ -261,6 +289,7 @@ frame:SetScript("OnEvent", function(self, event, name)
     if name ~= ADDON then return end
     DungeonAddonDB = DungeonAddonDB or {}
     ns.db = DungeonAddonDB
+    ns.db.filters = ns.db.filters or { general = true, class = true, faction = true }
     ns.Print(L.LOADED)
     self:UnregisterEvent("ADDON_LOADED")
 end)

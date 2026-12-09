@@ -7,4 +7,5 @@
 
 Locales\esMX.lua
 Core.lua
+UI\MainFrame.lua
 Data\Deadmines.lua
