@@ -40,3 +40,4 @@ Data\LowerBlackrockSpire.lua
 Data\BlackmawHold.lua
 Data\DireMaulWest.lua
 Data\DireMaulNorth.lua
+Data\StratholmeLive.lua
