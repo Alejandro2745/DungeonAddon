@@ -15,6 +15,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | La Ciudad Anegada | `Data/DrownedCity.lua` | `anegada` | 9 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Zahúrda Rajacieno | `Data/RazorfenKraul.lua` | `rfk` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Bastión de Krol'dok | `Data/KroldokStronghold.lua` | `kroldok` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
+| Monasterio Escarlata | `Data/ScarletMonastery.lua` | `sm` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -68,6 +69,10 @@ Todo tiene `verified = false`.
   - Bastión de Krol'dok: entrada en (37.5, 37.5) según Warcraft Tavern o (39, 39)
     según la wiki; rango 40-45 o 40-47; coordenadas de Krom'rosh, Kreza y Tran'gul;
     dónde está Zalfan Moonshadow; Da'grosh sin coordenadas.
+  - Monasterio Escarlata: sin coordenadas (entrada ni NPCs); falta Thousand Needles
+    en ZONE_MAPS; inicio de la cadena de In the Name of the Light (6141 según
+    Warcraft Tavern, 261 según Method); faltan A Brother In Need (paladín) y The Eye
+    of Bhossca (pícaro), sin objetivos en las fuentes.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
