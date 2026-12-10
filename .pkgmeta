@@ -1,0 +1,5 @@
+package-as: DungeonAddon
+
+ignore:
+  - docs
+  - CLAUDE.md

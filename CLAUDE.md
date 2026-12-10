@@ -29,3 +29,12 @@ Textos para el usuario en **español latinoamericano**.
 - La carpeta del repo está enlazada a la carpeta de addons del juego; el usuario
   prueba con `/reload` y reporta. Ir por pasos pequeños y probables en el juego.
 - Commits en español; push a `main`.
+
+## Publicar en CurseForge
+
+- Proyecto 1864788 (`X-Curse-Project-ID` en el `.toc`). La versión del `.toc` es
+  `@project-version@`: la pone el empaquetador a partir de la etiqueta.
+- Subir una etiqueta `vX.Y.Z` (`git tag v0.3.0` y `git push origin v0.3.0`) dispara
+  `.github/workflows/release.yml` (BigWigsMods/packager), que arma el zip y lo sube
+  con el secreto `CF_API_KEY`. Los commits sin etiqueta no publican nada.
+- `.pkgmeta` excluye `docs/` y `CLAUDE.md` del zip. Publicar solo cuando el usuario lo pida.
