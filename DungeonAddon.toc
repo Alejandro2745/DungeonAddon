@@ -32,3 +32,4 @@ Data\BlackfathomDeeps.lua
 Data\ExcavationSite.lua
 Data\CityOfDalaran.lua
 Data\RazorfenDowns.lua
+Data\Gnomeregan.lua

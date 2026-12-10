@@ -24,6 +24,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Sitio de Excavación: Los Humedales | `Data/ExcavationSite.lua` | `excav` | 10 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Ciudad de Dalaran | `Data/CityOfDalaran.lua` | `dala` | 8 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Horado Rajacieno | `Data/RazorfenDowns.lua` | `rfd` | 8 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas, más 2 nuevas |
+| Gnomeregan | `Data/Gnomeregan.lua` | `gnomer` | 12 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -110,6 +111,10 @@ Todo tiene `verified = false`.
   - Horado Rajacieno: entrada (49, 95) sin decir de qué mapa; sin coordenadas de
     NPCs; dónde aparece el Embajador Malcin; quién suelta el Pergamino pequeño
     (Charlga según la guía de Zahúrda, Amnennar según la de Horado).
+  - Gnomeregan: IDs de Method (los 80xxx de Warcraft Tavern dan 404); sin comprobar
+    en Wowhead 2841, 2922, 2924, 2926, 2928, 2929, 2930, 2962; entrada (24, 40) sin
+    decir de qué mapa (Dun Morogh usa primero el moderno, 27); sin coordenadas de
+    NPCs; falta la repetible The Sparklematic 5200!.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
