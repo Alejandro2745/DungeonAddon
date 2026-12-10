@@ -38,3 +38,4 @@ Data\BlackrockDepths.lua
 Data\DireMaulEast.lua
 Data\LowerBlackrockSpire.lua
 Data\BlackmawHold.lua
+Data\DireMaulWest.lua
