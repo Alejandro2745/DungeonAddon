@@ -339,7 +339,7 @@ end
 
 local function printDungeon(d)
     ns.Print(("%s - %s"):format(color("title", d.name), L.LEVELS:format(d.minLevel, d.maxLevel)))
-    if d.entrance then
+    if d.entrance and d.entrance.x then
         print("  " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y))
     end
     for _, q in ipairs(d.quests) do printQuest(q) end

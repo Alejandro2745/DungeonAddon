@@ -16,3 +16,4 @@ Modules\Notify.lua
 Data\Deadmines.lua
 Data\Maraudon.lua
 Data\AlcazPrison.lua
+Data\SunkenTemple.lua

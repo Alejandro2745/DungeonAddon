@@ -10,6 +10,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); coordenadas de Classic |
 | Maraudon | `Data/Maraudon.lua` | `mara` | 13 | Guía de Forever basada en Classic (no estaba en la beta) |
 | Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
+| El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
 
@@ -21,9 +22,13 @@ Todo tiene `verified = false`.
 - **Mapas sin ID conocido:** Dalaran (Archmage Lan'dalock). El botón de mapa avisa.
 - **Sin coordenadas:** Talendria, Keeper Marandis, Vark Battlescar, Selendra,
   Archmage Tervosh, Uthel'nay, Wiley the Black, Traidor Defias, Alba Fairmoon,
-  Woodwyrd, Olana Brighthoof, Lumina Windsinger.
+  Woodwyrd, Olana Brighthoof, Lumina Windsinger. **Todo el Templo Sumergido**
+  (NPCs y entrada; falta el ID de mapa de Swamp of Sorrows y demás zonas nuevas).
 - **Cadenas incompletas** (pasos sin quién los da): Destruction in Deadmines
   (pasos 2-6), A Little Payback (pasos 2-3), No Orc Left Behind (pasos 3-4).
+  En el Templo Sumergido las cadenas largas (Brohann, Fel'zerul, Muigin/Larion,
+  Yeh'kinya y las de clase) solo se explican en el `summary`: faltan los IDs de los
+  pasos intermedios.
 - **IDs de memoria / sin segunda fuente:** IDs de la Prisión de Alcaz (base de datos
   de Forever enlazada por Warcraft Tavern).
 - **Dudas abiertas:**
@@ -33,6 +38,9 @@ Todo tiene `verified = false`.
   - Las 4 piezas de *The Test of Righteousness* vienen de Classic.
   - Si el *Cetro de Celebras* sigue sirviendo de llave en Forever.
   - Rango de niveles de Maraudon (las guías no coinciden).
+  - Templo Sumergido: `level` es el nivel requerido de la guía; rango 50-60 según
+    la guía (parece alto para misiones de nivel 38-50).
+  - Si las misiones de clase del templo tienen facción en Forever.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
