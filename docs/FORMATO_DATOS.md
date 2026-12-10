@@ -55,3 +55,60 @@ Cavindra en Maraudon).
 | `text`  | Qué hay que conseguir o hacer |
 | `where` | `"inside"` (dentro), `"outside"` (afuera, cerca de la entrada), `"both"` (el mismo objetivo se consigue dentro o afuera; se muestra [DENTRO] O [AFUERA]) o `"elsewhere"` (otra zona) |
 | `hint`  | Pista breve: quién lo suelta, en qué parte exacta |
+
+## Qué significa cada etiqueta (decidido con el usuario)
+
+| Etiqueta | Valor | Significado |
+|----------|-------|-------------|
+| 🟢 **[DENTRO]** | `inside` | Dentro de la instancia, después del portal |
+| 🟠 **[AFUERA]** | `outside` | Fuera de la instancia pero en la dungeon o junto a la entrada: túneles y cuevas antes del portal, la isla de Alcaz, etc. |
+| 🔵 **[OTRA ZONA]** | `elsewhere` | Lejos de la dungeon: otra zona, una ciudad, otro mapa |
+| 🟢 **[DENTRO]** O 🟠 **[AFUERA]** | `both` | **Un mismo objetivo** que se consigue en cualquiera de los dos lados; el jugador elige |
+| 🟡 **[DENTRO Y AFUERA]** | (calculado) | Solo en el resumen de la lista: la misión tiene **objetivos distintos**, unos solo adentro y otros solo afuera, y hacen falta todos. No es un valor de `where`: sale cuando hay objetivos `inside` y `outside` |
+
+- Si un objetivo tiene una parte afuera y otra adentro (llenar un vial afuera y usarlo
+  adentro), se escriben **dos objetivos** separados, no uno con `both`.
+- La lista muestra además **dónde se consigue** la misión (`Se consigue:`), calculado
+  con `giver.where` o la zona de quien la da (ver "Lugar").
+
+## Reglas al llenar datos
+
+1. **Fuentes de WoW Forever primero.** Buscar la dungeon en
+   `warcrafttavern.com/forever/guides/...-quests/`, `method.gg/wow-forever/...` y
+   `warcraft.wiki.gg`. Solo usar datos de Classic para lo que Forever no documenta, y
+   decirlo en el comentario de cabecera del archivo o en el `summary`.
+   - Forever cambió niveles de misión (suelen ser más bajos que en Classic), agregó
+     misiones nuevas y cambió cantidades (ej. *Twisted Evils* pide 25 y no 15).
+   - Algunas guías de Forever avisan que copiaron Classic (Maraudon no estaba en la beta).
+   - Hay dungeons exclusivas de Forever (Prisión de Alcaz) sin datos en Classic.
+2. **No inventar coordenadas.** Si ninguna fuente las da, dejar `x`/`y` vacíos: la
+   misión queda sin botón de mapa, pero no marca un punto falso. Las guías de Forever
+   casi nunca dan coordenadas de NPCs; el usuario las completa con `/da pos`.
+3. **`verified = false`** en todo lo que no se haya comprobado en el juego.
+4. **Cuando las fuentes no coinciden** (nivel, quién da la misión), elegir una,
+   y decir la duda en el `summary`.
+5. **Textos en español latam.** `title` va en inglés (el juego lo traduce solo si
+   conoce la misión). Nombres de NPCs en inglés, tal como salen en las fuentes.
+6. **Cadenas con nombres repetidos** (ej. las 7 partes de *The Defias Brotherhood*)
+   necesitan `note` en cada paso de `chainSteps`.
+7. **IDs:** usar los de Forever (Warcraft Tavern enlaza su base de datos y suelen
+   coincidir con Wowhead Forever). Si una misión ya hecha sale "Disponible" en el
+   juego, el ID está mal.
+
+## Cómo agregar una dungeon
+
+1. Crear `Data/<Nombre>.lua` con un comentario de cabecera: fuentes usadas, qué
+   viene de Classic y la ruta de jefes si ayuda a las pistas.
+2. Agregar el archivo al final de `DungeonAddon.toc`.
+3. Si aparece una zona nueva con coordenadas, agregar su ID de mapa en `ZONE_MAPS`
+   de `Modules/Waypoint.lua` (moderno primero, Classic después). Si no se conoce,
+   el botón de mapa avisa y el usuario pasa el número con `/da pos`.
+4. Revisar sintaxis (LuaJIT está bloqueado por Smart App Control; se usa Python):
+   ```
+   python -c "import sys; from luaparser import ast; [ast.parse(open(f, encoding='utf-8').read()) or print('OK', f) for f in sys.argv[1:]]" Data/*.lua
+   ```
+5. Revisar IDs repetidos entre dungeons:
+   ```
+   grep -ho '^            id = [0-9]*' Data/*.lua | sort | uniq -d
+   ```
+6. Commit en español y push; el usuario prueba en el juego con `/reload`.

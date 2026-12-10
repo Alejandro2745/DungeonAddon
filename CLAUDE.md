@@ -1,0 +1,31 @@
+# DungeonAddon
+
+Addon de WoW Forever (cliente moderno, Lua 5.1) que guía las misiones de cada
+dungeon: dónde conseguirlas, cadenas y si los objetivos se hacen dentro o afuera.
+Textos para el usuario en **español latinoamericano**.
+
+## Antes de tocar datos
+
+- Leer [docs/FORMATO_DATOS.md](docs/FORMATO_DATOS.md): campos, significado de las
+  etiquetas y reglas para llenar datos (fuentes de Forever primero, no inventar
+  coordenadas, `verified = false`).
+- Leer [docs/ESTADO_DATOS.md](docs/ESTADO_DATOS.md): dungeons cargadas y lo
+  pendiente de verificar. Actualizarlo al agregar una dungeon.
+
+## Estructura
+
+- `Core.lua`: registro y validación de datos, estado del jugador, búsqueda, comandos `/da`.
+- `UI/MainFrame.lua`: ventana (lista de dungeons, misiones, filtros, ficha, pasos de cadena).
+- `UI/Minimap.lua`: botón del minimapa y menú de addons.
+- `Modules/Waypoint.lua`: puntos en el mapa; `ZONE_MAPS` con IDs de mapa por zona.
+- `Modules/Notify.lua`: aviso al aceptar una misión conocida.
+- `Locales/esMX.lua`: todos los textos de la interfaz.
+- `Data/*.lua`: una dungeon por archivo, listadas en `DungeonAddon.toc`.
+
+## Cómo se trabaja
+
+- No hay Lua local (Smart App Control bloquea LuaJIT): la sintaxis se revisa con
+  el paquete de Python `luaparser` (comando en FORMATO_DATOS.md).
+- La carpeta del repo está enlazada a la carpeta de addons del juego; el usuario
+  prueba con `/reload` y reporta. Ir por pasos pequeños y probables en el juego.
+- Commits en español; push a `main`.
