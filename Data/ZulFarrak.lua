@@ -1,6 +1,7 @@
 -- Zul'Farrak - Tanaris
--- Fuente: Warcraft Tavern (zulfarrak-quests y zulfarrak; IDs de forever.warcraftdb.com,
--- que son los de Classic). Method da 404 para esta dungeon.
+-- Fuentes: Warcraft Tavern (zulfarrak-quests y zulfarrak), comprobada misión por misión
+-- con Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
+-- Objetivos, cantidades y NPCs coinciden en las tres; ninguna da coordenadas.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
@@ -109,7 +110,7 @@ ns.RegisterDungeon{
             level = 40,
             giver = { npc = "Chief Engineer Bilgewhizzle", zone = "Tanaris" },
             objectives = {
-                { text = "Vara Divino-mática", where = "inside", hint = "La suelta Sergeant Bly, en el evento de la escalera" },
+                { text = "Vara Divino-mática", where = "inside", hint = "La suelta Sergeant Bly; su grupo sale al abrir las jaulas con la llave del Sandfury Executioner" },
             },
             summary = "Bilgewhizzle está en Gadgetzan. Se puede compartir.",
             verified = false,
@@ -130,7 +131,7 @@ ns.RegisterDungeon{
                 [2989] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands",
                            note = "The Altar of Zul: sube la pirámide del Altar de Zul (sur); Qiaga the Keeper suelta el Mazo sagrado" },
                 [2990] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands",
-                           note = "Vuelve con Talonaxe, que te manda con Thadius Grimshade" },
+                           note = "Thadius Grimshade: lleva la pluma de Sharpbeak a Thadius, en la torre de magos de Nethergarde" },
             },
             objectives = {
                 { text = "Medallón de Nekrum", where = "inside",
@@ -155,7 +156,7 @@ ns.RegisterDungeon{
                 [2933] = { npc = "Botella de veneno (objeto)", zone = "The Hinterlands",
                            note = "Venom Bottles: en el suelo de las aldeas trol; te manda con el Boticario Lydon (Montañas de Alterac)" },
                 [2934] = { npc = "Apothecary Lydon", zone = "Alterac Mountains",
-                           note = "Undamaged Venom Sac: de los Witherbark Broodguard, en el centro-sur de Tierras del Interior" },
+                           note = "Undamaged Venom Sac: de los Witherbark Broodguard o Tcha'kaz, en Tierras del Interior" },
                 [2935] = { npc = "Apothecary Lydon", zone = "Alterac Mountains",
                            note = "Consult Master Gadrin: ve a Sen'jin" },
             },

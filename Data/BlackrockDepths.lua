@@ -1,11 +1,13 @@
 -- Profundidades de Roca Negra (Blackrock Depths) - Montaña Roca Negra
--- Fuente: Warcraft Tavern (blackrock-depths-quests y blackrock-depths; IDs de
--- forever.warcraftdb.com, que son los de Classic). Method da 404 para esta dungeon.
+-- Fuentes: Warcraft Tavern (blackrock-depths-quests y blackrock-depths), comprobada
+-- misión por misión con Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg.
+-- Method da 404. Correcciones de esa revisión: Heart of the Mountain no dice cuántas
+-- llaves; en A Taste of Flame la muda la da la misión; Angerforge pide antes la escolta
+-- de Grark Lorkrub.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - Las páginas son largas: Ribbly Screwspigot, The Heart of the Mountain y A Taste of
---   Flame salieron de un resumen, no del texto.
--- - `level` es el que da la guía. Sin coordenadas de NPCs ni de la entrada.
+-- - `level` es el que da la guía. Sin coordenadas de NPCs ni de la entrada, salvo
+--   Jalinda Sprig (83, 68, de la wiki).
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
 --
 -- Recorrido: Bloque de Detención (Gerstahn suelta la Llave de celda; Lord Roccor,
@@ -90,7 +92,7 @@ ns.RegisterDungeon{
             prereq = { 4324 },
             chain = { 4324, 4136 },
             chainSteps = {
-                [4324] = { npc = "Yorba Screwspigot", zone = "Tanaris", note = "En Puerto Bonvapor; te manda con Yuka en la Cresta de la Llama" },
+                [4324] = { npc = "Yorba Screwspigot", zone = "Tanaris", note = "Yuka Screwspigot: en Puerto Bonvapor; te manda con Yuka en la Cresta de la Llama" },
             },
             objectives = {
                 { text = "Cabeza de Ribbly", where = "inside",
@@ -105,10 +107,10 @@ ns.RegisterDungeon{
             level = 50,
             giver = { npc = "Maxwort Uberglint", zone = "Burning Steppes" },
             objectives = {
-                { text = "Abrir las 12 puertas de cofres de reliquias", where = "inside",
-                  hint = "Cámara Negra; las 12 Llaves de cofre las sueltan los enanos de adentro" },
+                { text = "Abrir todos los cofres de reliquias", where = "inside",
+                  hint = "Cámara Negra; las Llaves de cofre de reliquias las sueltan los enanos de adentro" },
                 { text = "Corazón de la Montaña", where = "inside",
-                  hint = "Mata a los 4 Warbringer Construct y a Watchman Doomgrip; está en la caja secreta bajo el Cofre Oscuro" },
+                  hint = "Mata a los Warbringer Construct y a Watchman Doomgrip; está en la caja secreta bajo el Cofre Oscuro" },
             },
             summary = "Maxwort está en la Cresta de la Llama. Se puede compartir.",
             verified = false,
@@ -118,12 +120,18 @@ ns.RegisterDungeon{
             title = "A Taste of Flame",
             level = 52,
             giver = { npc = "Cyrus Therepentous", zone = "Burning Steppes" },
-            objectives = {
-                { text = "Muda de dragón negro", where = "elsewhere", hint = "De un Frenzied Black Drake, afuera de la cueva de Cyrus" },
-                { text = "Esencia ígnea encerrada", where = "inside", hint = "Usa la muda sobre Bael'gar" },
+            prereq = { 4023 },
+            chain = { 4023, 4024 },
+            chainSteps = {
+                [4023] = { npc = "Cyrus Therepentous", zone = "Burning Steppes",
+                           note = "A Taste of Flame: una Muda de dragón negro (Frenzied Black Drake, afuera de la cueva de Cyrus)" },
             },
-            summary = "Cyrus está en la Roca Deslizante. Antes pide la cadena Divine "
-                .. "Retribution (3441) o 4023. No se puede compartir.",
+            objectives = {
+                { text = "Matar a Bael'gar", where = "inside", hint = "Al oeste de la Autopista Hierro Negro" },
+                { text = "Esencia ígnea encerrada", where = "inside", hint = "Usa la Muda alterada (te la da la misión) sobre sus restos" },
+            },
+            summary = "Cyrus está en la Roca Deslizante. Antes de 4023 va la cadena Divine "
+                .. "Retribution (3441). No se puede compartir.",
             verified = false,
         },
 
@@ -145,9 +153,9 @@ ns.RegisterDungeon{
             title = "Overmaster Pyron",
             level = 48,
             faction = "Alliance",
-            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes" },
+            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
             objectives = {
-                { text = "Matar a Overmaster Pyron", where = "outside", hint = "Patrulla junto a la entrada de la dungeon" },
+                { text = "Matar a Overmaster Pyron", where = "outside", hint = "En la Cantera, dentro de la Montaña, junto al portal" },
             },
             summary = "Jalinda está en las Estepas Ardientes. Sigue Incendius!. Se puede compartir.",
             verified = false,
@@ -157,7 +165,7 @@ ns.RegisterDungeon{
             title = "Incendius!",
             level = 48,
             faction = "Alliance",
-            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes" },
+            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
             prereq = { 4262 },
             objectives = {
                 { text = "Matar a Lord Incendius", where = "inside", hint = "En el puente central de la Ciudad Forjatiniebla" },
@@ -371,12 +379,16 @@ ns.RegisterDungeon{
             level = 52,
             faction = "Horde",
             giver = { npc = "Warlord Goretooth", zone = "Badlands" },
-            prereq = { 4082 },
+            prereq = { 4122 },
+            chain = { 4081, 4082, 4122, 4132 },
+            chainSteps = {
+                [4122] = { npc = "Lexlort", zone = "Badlands",
+                           note = "Grark Lorkrub: encadénalo en las Estepas Ardientes y llévalo por la Montaña hasta la Garganta de Fuego (sigue Precarious Predicament)" },
+            },
             objectives = {
                 { text = "Matar a General Angerforge", where = "inside", hint = "Guarnición Oeste" },
             },
-            summary = "Goretooth está en Kargath. Según la guía también pasa por la escolta de "
-                .. "Grark Lorkrub (Lexlort en Kargath, 4122 y 4121). No se puede compartir.",
+            summary = "Goretooth está en Kargath. No se puede compartir.",
             verified = false,
         },
         {

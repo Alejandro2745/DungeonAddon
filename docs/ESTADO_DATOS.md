@@ -25,8 +25,9 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Ciudad de Dalaran | `Data/CityOfDalaran.lua` | `dala` | 8 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Horado Rajacieno | `Data/RazorfenDowns.lua` | `rfd` | 8 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas, más 2 nuevas |
 | Gnomeregan | `Data/Gnomeregan.lua` | `gnomer` | 12 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
-| Zul'Farrak | `Data/ZulFarrak.lua` | `zf` | 9 | Warcraft Tavern (basada en Classic: no estaba en la beta); Method da 404 |
-| Profundidades de Roca Negra | `Data/BlackrockDepths.lua` | `brd` | 23 | Warcraft Tavern (basada en Classic: no estaba en la beta); Method da 404 |
+| Zul'Farrak | `Data/ZulFarrak.lua` | `zf` | 9 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
+| Profundidades de Roca Negra | `Data/BlackrockDepths.lua` | `brd` | 23 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
+| La Masacre: Este | `Data/DireMaulEast.lua` | `dme` | 5 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -117,11 +118,12 @@ Todo tiene `verified = false`.
     en Wowhead 2841, 2922, 2924, 2926, 2928, 2929, 2930, 2962; entrada (24, 40) sin
     decir de qué mapa (Dun Morogh usa primero el moderno, 27); sin coordenadas de
     NPCs; falta la repetible The Sparklematic 5200!.
-  - Zul'Farrak: guía basada en Classic, sin segunda fuente; IDs de Classic sin comprobar
-    en Wowhead Forever; entrada (39, 20) sin decir de qué mapa; sin coordenadas de NPCs.
-  - Profundidades de Roca Negra: guía basada en Classic, sin segunda fuente; IDs de
-    Classic sin comprobar; sin coordenadas de entrada ni de NPCs; Ribbly, Heart of
-    the Mountain y A Taste of Flame salieron de un resumen.
+  - Zul'Farrak: entrada (39, 20) sin decir de qué mapa; sin coordenadas de NPCs. La wiki
+    dice que Gahz'rilla "ya no" pide el mazo (puede ser cambio posterior a Classic).
+  - Profundidades de Roca Negra: sin coordenadas de entrada ni de NPCs (salvo Jalinda);
+    ID 1428 de Estepas Ardientes de memoria; Precarious Predicament (4121) sin comprobar
+    como requisito de Angerforge.
+  - La Masacre: Este: sin coordenadas; falta la cadena de Isalien (sin IDs).
   - Falta Sima Ígnea (Ragefire Chasm, 13-18, solo Horda): única dungeon de nivel
     menor a 52 sin cargar (lista de Method y warcraft.wiki.gg).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).

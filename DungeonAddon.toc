@@ -35,3 +35,4 @@ Data\RazorfenDowns.lua
 Data\Gnomeregan.lua
 Data\ZulFarrak.lua
 Data\BlackrockDepths.lua
+Data\DireMaulEast.lua

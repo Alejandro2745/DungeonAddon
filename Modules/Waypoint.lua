@@ -43,6 +43,7 @@ local ZONE_MAPS = {
     ["Badlands"]            = { 1418 },   -- de memoria, sin comprobar
     ["Wetlands"]            = { 1437 },
     ["Arathi Highlands"]    = { 1417 },
+    ["Burning Steppes"]     = { 1428 },   -- de memoria, sin comprobar
 }
 
 function ns.ResolveMapID(place)
