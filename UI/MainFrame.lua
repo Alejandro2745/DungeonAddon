@@ -5,8 +5,8 @@ local L = ns.L
 local UI = {}
 ns.UI = UI
 
-local WIDTH, HEIGHT = 780, 500
-local LIST_WIDTH = 210
+local WIDTH, HEIGHT = 820, 500
+local LIST_WIDTH = 250
 local PAD = 12
 local DUNGEON_ROW_H = 36
 local QUEST_ROW_H = 48
@@ -51,6 +51,9 @@ local function createDungeonRow(parent)
     row.name:SetPoint("TOPLEFT", 8, -5)
     row.name:SetPoint("TOPRIGHT", -6, -5)
     row.name:SetJustifyH("LEFT")
+    -- Una sola línea: si el nombre no entra se corta con "..." en vez de
+    -- bajar a una segunda línea y tapar los niveles.
+    row.name:SetWordWrap(false)
 
     row.info = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     row.info:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -3)
