@@ -1,0 +1,165 @@
+-- Cumbre de Roca Negra superior (Upper Blackrock Spire) - Montaña Roca Negra
+-- Fuentes: Warcraft Tavern (upper-blackrock-spire-quests y upper-blackrock-spire),
+-- comprobada con Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
+-- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
+--   podía jugar en la beta de Forever. También dice que es para 10 jugadores.
+-- - `level` es el nivel requerido de la guía; 57 donde no lo da.
+-- - General Drakkisath's Demise y Blood of the Black Dragon Champion no están en la tabla
+--   de la guía: salen de Wowhead Forever.
+-- - Eye of the Emberseer: la guía pide antes Poisoned Water y Stormers and Rumblers (sin
+--   comprobar), así que no lleva `prereq`.
+-- - Sin coordenadas.
+--
+-- Jefes: Pyroguard Emberseer (se activa con 3 jugadores en el Altar de Roca Negra),
+-- Solakar Flamewreath (evento del Padre Llama en el Nidal), Goraluk Anvilcrack y Jed
+-- Runewatcher (raro), Warchief Rend Blackhand con Gyth, The Beast, Lord Valthalak
+-- (invocado, conjunto 0.5) y General Drakkisath.
+local _, ns = ...
+
+local IN = "Cumbre de Roca Negra superior"
+
+ns.RegisterDungeon{
+    key = "ubrs",
+    name = "Cumbre de Roca Negra superior",
+    aliases = { "cumbre de roca negra superior", "cumbre superior", "upper blackrock spire", "ubrs" },
+    minLevel = 59,
+    maxLevel = 60,
+    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge",
+                 note = "Se entra por el mismo portal que la Cumbre inferior y la puerta está "
+                     .. "subiendo a la izquierda. Alguien del grupo debe tener el Sello de "
+                     .. "Ascensión (misión Seal of Ascension, de Vaelan en la Cumbre inferior, y "
+                     .. "Emberstrife en el Marjal Revolcafango). Según la guía es para 10 jugadores." },
+
+    quests = {
+        -- General (ambas facciones)
+        {
+            id = 4734,
+            title = "Egg Freezing",
+            level = 57,
+            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes" },
+            chain = { 4907, 4734, 4735 },
+            chainSteps = {
+                [4907] = { npc = "Felnok Steelspring", zone = "Winterspring", note = "Tinkee Steamboil (opcional): ve a la Cresta de la Llama" },
+            },
+            objectives = {
+                { text = "Usar el prototipo en un huevo del Nidal", where = "inside" },
+            },
+            summary = "Tinkee está en la Cresta de la Llama. Sigue Egg Collection y después la "
+                .. "cadena de Dawn's Gambit (Scholomance).",
+            verified = false,
+        },
+        {
+            id = 4735,
+            title = "Egg Collection",
+            level = 57,
+            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes" },
+            prereq = { 4734 },
+            chain = { 4907, 4734, 4735 },
+            objectives = {
+                { text = "8 Huevos de dragón recolectados", where = "inside", hint = "Usa el módulo en los huevos del Nidal" },
+            },
+            summary = "Tinkee te da el Módulo recolector para los huevos.",
+            verified = false,
+        },
+        {
+            id = 6821,
+            title = "Eye of the Emberseer",
+            level = 56,
+            giver = { npc = "Duke Hydraxis", zone = "Azshara" },
+            objectives = {
+                { text = "Ojo del Emberseer", where = "inside", hint = "Lo suelta Pyroguard Emberseer, el primer jefe" },
+            },
+            summary = "Hydraxis está en una isla de la Bahía de las Tormentas. Antes pide Poisoned "
+                .. "Water y Stormers and Rumblers. Sigue The Molten Core.",
+            verified = false,
+        },
+
+        -- Alianza
+        {
+            id = 5102,
+            title = "General Drakkisath's Demise",
+            level = 57,
+            faction = "Alliance",
+            giver = { npc = "Marshal Maxwell", zone = "Burning Steppes" },
+            prereq = { 5089 },
+            objectives = {
+                { text = "Matar a General Drakkisath", where = "inside", hint = "El último jefe, con dos guardias cromáticos" },
+            },
+            summary = "Maxwell está en la Vigilia de Morgan. Viene de General Drakkisath's Command "
+                .. "(la orden de Wyrmthalak, Cumbre inferior).",
+            verified = false,
+        },
+        {
+            id = 4764,
+            title = "Doomrigger's Clasp",
+            level = 57,
+            faction = "Alliance",
+            giver = { npc = "Mayara Brightwing", zone = "Burning Steppes" },
+            chain = { 4766, 4764, 4765 },
+            chainSteps = {
+                [4766] = { npc = "Count Remington Ridgewell", zone = "Stormwind", note = "Mayara Brightwing (opcional): ve a la Vigilia de Morgan" },
+                [4765] = { npc = "Mayara Brightwing", zone = "Burning Steppes", note = "Delivery to Ridgewell: lleva el broche a Stormwind" },
+            },
+            objectives = {
+                { text = "Broche de Doomrigger", where = "inside",
+                  hint = "En el Cofre de Doomrigger, en el Nidal, entre un pilar de pie y uno caído" },
+            },
+            summary = "Mayara está en la Vigilia de Morgan. Se puede compartir.",
+            verified = false,
+        },
+
+        -- Horda
+        {
+            id = 4974,
+            title = "For The Horde!",
+            level = 55,
+            faction = "Horde",
+            giver = { npc = "Thrall", zone = "Orgrimmar" },
+            prereq = { 4941 },
+            chain = { 4903, 4941, 4974 },
+            chainSteps = {
+                [4941] = { npc = "Warlord Goretooth", zone = "Badlands", note = "Eitrigg's Wisdom: habla con Eitrigg y luego con Thrall en el Bastión Grommash" },
+            },
+            objectives = {
+                { text = "Cabeza de Rend Blackhand", where = "inside", hint = "La suelta Warchief Rend Blackhand" },
+            },
+            summary = "Viene de Warlord's Command (Cumbre inferior). Al entregar la cabeza, todos "
+                .. "en Orgrimmar reciben la Bendición del Jefe de Guerra. No se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 6602,
+            title = "Blood of the Black Dragon Champion",
+            level = 57,
+            faction = "Horde",
+            giver = { npc = "Rexxar", zone = "Desolace" },
+            prereq = { 6601 },
+            chain = { 6585, 6601, 6602 },
+            chainSteps = {
+                [6585] = { npc = "Rexxar", zone = "Desolace", note = "The Test of Skulls, Axtroz" },
+                [6601] = { npc = "Rexxar", zone = "Desolace", note = "Ascension..." },
+            },
+            objectives = {
+                { text = "Sangre del campeón dragón negro", where = "inside", hint = "La suelta General Drakkisath" },
+            },
+            summary = "Recompensa: el Amuleto Fuego de Draco, llave de la Guarida de Onyxia.",
+            verified = false,
+        },
+        {
+            id = 4768,
+            title = "The Darkstone Tablet",
+            level = 57,
+            faction = "Horde",
+            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands" },
+            chain = { 4769, 4768 },
+            chainSteps = {
+                [4769] = { npc = "Apothecary Zinge", zone = "Undercity", note = "Vivian Lagrave and the Darkstone Tablet (opcional): ve a Kargath" },
+            },
+            objectives = {
+                { text = "Tablilla Piedra Oscura", where = "inside", hint = "En el Nidal, apoyada en un pilar caído" },
+            },
+            summary = "Vivian está en Kargath. Se puede compartir.",
+            verified = false,
+        },
+    },
+}

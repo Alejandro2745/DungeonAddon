@@ -34,6 +34,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Stratholme: Entrada de servicio | `Data/StratholmeUndead.lua` | `stratud` | 8 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever |
 | Scholomance | `Data/Scholomance.lua` | `scholo` | 12 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | El Bancal del Creador | `Data/ShapersTerrace.lua` | `bancal` | 6 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
+| Cumbre de Roca Negra superior | `Data/UpperBlackrockSpire.lua` | `ubrs` | 8 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
@@ -144,6 +145,9 @@ Todo tiene `verified = false`.
     Delivery; faltan las misiones de Darkreaver (paladín y chamán) sin IDs comprobados.
   - El Bancal del Creador: entrada en (48.1, 6.1) o (56, 12); color de cada cristal de
     Crystalline Elements deducido del nombre.
+  - Cumbre de Roca Negra superior: sin coordenadas; tamaño del grupo en Forever (la guía
+    dice 10); quién da Eitrigg's Wisdom y los pasos opcionales 4766 y 4769; requisitos de
+    Eye of the Emberseer.
   - Cumbre de Roca Negra inferior: sin coordenadas; invocación de Urok y lugar de
     Vaelan salieron de un resumen; faltan Hot Fiery Death (herrería) y el conjunto 0.5.
   - Bastión Faucenegra: Gorn One Eye puesto en Felwood (el Bastión Fauces de Madera
