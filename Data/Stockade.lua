@@ -19,6 +19,7 @@ ns.RegisterDungeon{
                 "the stockade", "stocks" },
     minLevel = 24,
     maxLevel = 32,
+    faction = "Alliance",  -- la entrada está dentro de Ventormenta
     entrance = { npc = "Canales, cerca del Barrio de los Magos", zone = "Stormwind", x = 42.0, y = 58.0 },
 
     quests = {
