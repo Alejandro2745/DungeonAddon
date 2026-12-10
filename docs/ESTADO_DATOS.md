@@ -16,6 +16,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Zahúrda Rajacieno | `Data/RazorfenKraul.lua` | `rfk` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Bastión de Krol'dok | `Data/KroldokStronghold.lua` | `kroldok` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Monasterio Escarlata | `Data/ScarletMonastery.lua` | `sm` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
+| Uldaman | `Data/Uldaman.lua` | `ulda` | 13 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -75,6 +76,10 @@ Todo tiene `verified = false`.
     en ZONE_MAPS; inicio de la cadena de In the Name of the Light (6141 según
     Warcraft Tavern, 261 según Method); faltan A Brother In Need (paladín) y The Eye
     of Bhossca (pícaro), sin objetivos en las fuentes.
+  - Uldaman: ID de mapa de Badlands (1418, de memoria); las entradas (44, 12) y
+    (66, 43) vienen sin decir de qué mapa; sin coordenadas de NPCs; niveles que
+    no coinciden con Method (Lost Tablets, Agmond's Fate, Reagent Run de Alianza);
+    faltan los pasos de The Platinum Discs y Power Stones (2418).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

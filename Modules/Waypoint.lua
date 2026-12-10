@@ -40,6 +40,7 @@ local ZONE_MAPS = {
     ["Thunder Bluff"]       = { 1456 },
     ["Un'Goro Crater"]      = { 1449 },
     ["Western Plaguelands"] = { 1422 },
+    ["Badlands"]            = { 1418 },   -- de memoria, sin comprobar
 }
 
 function ns.ResolveMapID(place)
