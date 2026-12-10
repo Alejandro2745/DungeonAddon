@@ -35,6 +35,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Scholomance | `Data/Scholomance.lua` | `scholo` | 12 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | El Bancal del Creador | `Data/ShapersTerrace.lua` | `bancal` | 6 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | Cumbre de Roca Negra superior | `Data/UpperBlackrockSpire.lua` | `ubrs` | 8 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever |
+| Sima Ígnea | `Data/RagefireChasm.lua` | `rfc` | 5 | Warcraft Tavern, Method, warcraft.wiki.gg (Classic) y Wowhead Forever |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
@@ -153,8 +154,11 @@ Todo tiene `verified = false`.
   - Bastión Faucenegra: Gorn One Eye puesto en Felwood (el Bastión Fauces de Madera
     está entre Frondavil y Cuna del Invierno); quién suelta el collar de A Lost Memento;
     The Reliquary of Tyr solo en Method.
-  - Falta Sima Ígnea (Ragefire Chasm, 13-18, solo Horda): única dungeon de nivel
-    menor a 52 sin cargar (lista de Method y warcraft.wiki.gg).
+  - Sima Ígnea: nivel requerido 9 según las guías (la wiki de Classic dice 15-16);
+    coordenadas de Rahauro, Varimathras y Thrall tomadas de la wiki de Classic; qué
+    NPC da los pasos 5727 y 5729 de Hidden Enemies.
+  - Con Sima Ígnea están todas las dungeons de la lista de Method y warcraft.wiki.gg
+    (sin raids).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

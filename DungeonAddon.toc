@@ -45,3 +45,4 @@ Data\StratholmeUndead.lua
 Data\Scholomance.lua
 Data\ShapersTerrace.lua
 Data\UpperBlackrockSpire.lua
+Data\RagefireChasm.lua
