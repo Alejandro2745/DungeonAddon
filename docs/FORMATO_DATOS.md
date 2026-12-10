@@ -94,6 +94,8 @@ Cavindra en Maraudon).
 7. **IDs:** usar los de Forever (Warcraft Tavern enlaza su base de datos y suelen
    coincidir con Wowhead Forever). Si una misión ya hecha sale "Disponible" en el
    juego, el ID está mal.
+   Si Warcraft Tavern y Method no coinciden, abrir `wowhead.com/forever/quest=<ID>`:
+   un 404 significa que ese ID no existe en Forever (pasó en Brazanegra con IDs 789xx).
 
 ## Cómo agregar una dungeon
 
