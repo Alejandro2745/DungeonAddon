@@ -26,6 +26,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Horado Rajacieno | `Data/RazorfenDowns.lua` | `rfd` | 8 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas, más 2 nuevas |
 | Gnomeregan | `Data/Gnomeregan.lua` | `gnomer` | 12 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | Zul'Farrak | `Data/ZulFarrak.lua` | `zf` | 9 | Warcraft Tavern (basada en Classic: no estaba en la beta); Method da 404 |
+| Profundidades de Roca Negra | `Data/BlackrockDepths.lua` | `brd` | 23 | Warcraft Tavern (basada en Classic: no estaba en la beta); Method da 404 |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -118,6 +119,11 @@ Todo tiene `verified = false`.
     NPCs; falta la repetible The Sparklematic 5200!.
   - Zul'Farrak: guía basada en Classic, sin segunda fuente; IDs de Classic sin comprobar
     en Wowhead Forever; entrada (39, 20) sin decir de qué mapa; sin coordenadas de NPCs.
+  - Profundidades de Roca Negra: guía basada en Classic, sin segunda fuente; IDs de
+    Classic sin comprobar; sin coordenadas de entrada ni de NPCs; Ribbly, Heart of
+    the Mountain y A Taste of Flame salieron de un resumen.
+  - Falta Sima Ígnea (Ragefire Chasm, 13-18, solo Horda): única dungeon de nivel
+    menor a 52 sin cargar (lista de Method y warcraft.wiki.gg).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

@@ -34,3 +34,4 @@ Data\CityOfDalaran.lua
 Data\RazorfenDowns.lua
 Data\Gnomeregan.lua
 Data\ZulFarrak.lua
+Data\BlackrockDepths.lua
