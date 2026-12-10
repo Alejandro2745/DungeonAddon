@@ -17,6 +17,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Bastión de Krol'dok | `Data/KroldokStronghold.lua` | `kroldok` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Monasterio Escarlata | `Data/ScarletMonastery.lua` | `sm` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Uldaman | `Data/Uldaman.lua` | `ulda` | 13 | Forever (Warcraft Tavern, Method); casi igual a Classic |
+| Cuevas de los Lamentos | `Data/WailingCaverns.lua` | `wc` | 7 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -80,6 +81,9 @@ Todo tiene `verified = false`.
     (66, 43) vienen sin decir de qué mapa; sin coordenadas de NPCs; niveles que
     no coinciden con Method (Lost Tablets, Agmond's Fate, Reagent Run de Alianza);
     faltan los pasos de The Platinum Discs y Power Stones (2418).
+  - Cuevas de los Lamentos: sin coordenadas de NPCs; nivel de Leaders of the Fang
+    (10 o 15); ID de In Nightmares (3369 o 3370), sin cargar; cantidades de Deviate
+    Hides y Smart Drinks sin leer textual en la guía.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

@@ -25,3 +25,4 @@ Data\RazorfenKraul.lua
 Data\KroldokStronghold.lua
 Data\ScarletMonastery.lua
 Data\Uldaman.lua
+Data\WailingCaverns.lua
