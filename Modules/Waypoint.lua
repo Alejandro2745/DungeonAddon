@@ -14,6 +14,10 @@ local ZONE_MAPS = {
     ["Loch Modan"] = { 48, 1432 },
     ["Elwynn"]     = { 37, 1429 },
     ["Ashenvale"]  = { 63, 1440 },
+    ["Desolace"]   = { 66, 1443 },
+    ["Dustwallow Marsh"] = { 70, 1445 },
+    ["Orgrimmar"]  = { 85, 1454 },
+    ["Moonglade"]  = { 80, 1450 },
 }
 
 function ns.ResolveMapID(place)
