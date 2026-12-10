@@ -23,6 +23,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Cavernas de Brazanegra | `Data/BlackfathomDeeps.lua` | `bfd` | 10 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | Sitio de Excavación: Los Humedales | `Data/ExcavationSite.lua` | `excav` | 10 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Ciudad de Dalaran | `Data/CityOfDalaran.lua` | `dala` | 8 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
+| Horado Rajacieno | `Data/RazorfenDowns.lua` | `rfd` | 8 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas, más 2 nuevas |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -106,6 +107,9 @@ Todo tiene `verified = false`.
     81.6), Shylamiir) sin saber de qué mapa; quién baja el escudo del Fel Ancient
     (Fansy Goodbringer o Grindle Firespark); cantidad de Esclavos elementales en
     Dalaran Patrols (12 u 8); rango 28-35 o 28-34.
+  - Horado Rajacieno: entrada (49, 95) sin decir de qué mapa; sin coordenadas de
+    NPCs; dónde aparece el Embajador Malcin; quién suelta el Pergamino pequeño
+    (Charlga según la guía de Zahúrda, Amnennar según la de Horado).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

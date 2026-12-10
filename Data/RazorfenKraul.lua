@@ -153,7 +153,9 @@ ns.RegisterDungeon{
                 { text = "Llevar el pergamino a Varimathras", where = "elsewhere",
                   hint = "En la sala de Sylvanas, Entrañas" },
             },
-            summary = "Charlga Razorflank suelta el pergamino que inicia la misión. "
+            chain = { 6522, 6521 },
+            summary = "Charlga Razorflank suelta el pergamino que inicia la misión. Sigue la "
+                .. "segunda parte en Horado Rajacieno (la cabeza del Embajador Malcin). "
                 .. "No se puede compartir.",
             verified = false,
         },
