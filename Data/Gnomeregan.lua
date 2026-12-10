@@ -89,7 +89,7 @@ ns.RegisterDungeon{
             prereq = { 2927 },
             chain = { 2927, 2926, 2962 },
             chainSteps = {
-                [2927] = { npc = "Gnoarn", zone = "Ironforge", note = "The Day After: en Ciudad Manitas; te manda con Ozzie a Kharanos" },
+                [2927] = { npc = "Gnoarn", zone = "Ironforge", x = 69.1, y = 50.5, note = "The Day After: en Ciudad Manitas; te manda con Ozzie a Kharanos" },
             },
             objectives = {
                 { text = "Llenar el vial de plomo", where = "outside",
@@ -166,7 +166,7 @@ ns.RegisterDungeon{
             title = "The Grand Betrayal",
             level = 25,
             faction = "Alliance",
-            giver = { npc = "High Tinker Mekkatorque", zone = "Ironforge" },
+            giver = { npc = "High Tinker Mekkatorque", zone = "Ironforge", x = 68.9, y = 49.1 },
             objectives = {
                 { text = "Matar a Mekgineer Thermaplugg", where = "inside", hint = "El último jefe" },
             },
