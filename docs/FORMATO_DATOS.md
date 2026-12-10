@@ -12,7 +12,7 @@ datos y avisa en el chat si falta algo.
 | `name`      | texto    | Nombre visible |
 | `aliases`   | lista    | Otros nombres aceptados por `/da` (en minúsculas) |
 | `minLevel`, `maxLevel` | número | Rango de niveles recomendado |
-| `entrance`  | lugar    | Zona y coordenadas de la entrada |
+| `entrance`  | lugar    | Zona y coordenadas de la entrada. Puede llevar `note`: cómo entrar (ej. qué puerta es cada ala); se muestra en el botón **Cómo entrar** y en `/da <key>` |
 | `quests`    | lista    | Misiones (ver abajo) |
 
 ## Misión

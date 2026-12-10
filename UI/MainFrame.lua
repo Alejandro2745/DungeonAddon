@@ -249,6 +249,27 @@ function UI:Create()
         if d then ns.SetWaypoint(d.entrance, d.name) end
     end)
 
+    -- Nota de la entrada (ej. qué puerta es cada ala): tooltip y, al hacer clic, chat.
+    self.entranceHelp = CreateFrame("Button", nil, right, "UIPanelButtonTemplate")
+    self.entranceHelp:SetSize(100, 22)
+    self.entranceHelp:SetText(L.ENTRANCE_HELP)
+    self.entranceHelp:SetScript("OnEnter", function(btn)
+        local d = ns.dungeons[UI.selectedKey]
+        if not (d and d.entrance and d.entrance.note) then return end
+        GameTooltip:SetOwner(btn, "ANCHOR_BOTTOMLEFT")
+        GameTooltip:AddLine(L.ENTRANCE_HELP)
+        GameTooltip:AddLine(d.entrance.note, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    self.entranceHelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    self.entranceHelp:SetScript("OnClick", function()
+        local d = ns.dungeons[UI.selectedKey]
+        if d and d.entrance and d.entrance.note then
+            ns.Print(L.ENTRANCE_NOTE:format(d.entrance.note))
+        end
+    end)
+    self.entranceHelp:Hide()
+
     -- Ficha de misión: ocupa el mismo lugar que la lista.
     local detail = CreateFrame("Frame", nil, questPanel)
     detail:SetAllPoints()
@@ -383,6 +404,7 @@ function UI:RefreshQuests(keepView)
         self.header:SetText(L.SEARCH_RESULTS:format(self.searchText))
         self.subheader:SetText(L.SEARCH_COUNT:format(#list))
         self.entranceButton:Hide()
+        self.entranceHelp:Hide()
     elseif d then
         list = d.quests
         self.header:SetText(d.name)
@@ -392,10 +414,19 @@ function UI:RefreshQuests(keepView)
         end
         self.subheader:SetText(sub)
         self.entranceButton:SetShown(ns.CanWaypoint(d.entrance))
+        -- A la izquierda de "Marcar entrada", o en su lugar si no hay coordenadas.
+        self.entranceHelp:ClearAllPoints()
+        if self.entranceButton:IsShown() then
+            self.entranceHelp:SetPoint("RIGHT", self.entranceButton, "LEFT", -4, 0)
+        else
+            self.entranceHelp:SetPoint("TOPRIGHT", self.entranceButton, "TOPRIGHT")
+        end
+        self.entranceHelp:SetShown(d.entrance ~= nil and d.entrance.note ~= nil)
     else
         self.header:SetText(L.SELECT_DUNGEON)
         self.subheader:SetText("")
         self.entranceButton:Hide()
+        self.entranceHelp:Hide()
         self.emptyText:Hide()
         return
     end

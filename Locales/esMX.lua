@@ -60,6 +60,7 @@ ns.L = {
 
     -- Mapa
     MAP_ENTRANCE     = "Marcar entrada",
+    ENTRANCE_HELP    = "Cómo entrar",
     MAP_GIVER        = "Marcar quién la da",
     MAP_TURNIN       = "Marcar entrega",
     WAYPOINT_SET     = "Punto marcado: %s - %s (%.1f, %.1f)",
@@ -86,6 +87,7 @@ ns.L = {
     DUNGEONS       = "Dungeons:",
     LEVELS         = "Niveles %d-%d",
     ENTRANCE       = "Entrada: %s (%.1f, %.1f)",
+    ENTRANCE_NOTE  = "Cómo entrar: %s",
     NOT_FOUND      = "No encontré la dungeon \"%s\". Usa /da lista.",
 
     CAT_GENERAL    = "General",

@@ -342,6 +342,9 @@ local function printDungeon(d)
     if d.entrance and d.entrance.x then
         print("  " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y))
     end
+    if d.entrance and d.entrance.note then
+        print("  " .. L.ENTRANCE_NOTE:format(d.entrance.note))
+    end
     for _, q in ipairs(d.quests) do printQuest(q) end
 end
 

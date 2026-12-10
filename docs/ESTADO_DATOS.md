@@ -69,7 +69,9 @@ Todo tiene `verified = false`.
   - Bastión de Krol'dok: entrada en (37.5, 37.5) según Warcraft Tavern o (39, 39)
     según la wiki; rango 40-45 o 40-47; coordenadas de Krom'rosh, Kreza y Tran'gul;
     dónde está Zalfan Moonshadow; Da'grosh sin coordenadas.
-  - Monasterio Escarlata: sin coordenadas (entrada ni NPCs); falta Thousand Needles
+  - Monasterio Escarlata: sin coordenadas (entrada ni NPCs); orden de las 4 puertas
+    (izquierda a derecha: Cementerio, Catedral, Armería, Biblioteca) sin comprobar;
+    falta Thousand Needles
     en ZONE_MAPS; inicio de la cadena de In the Name of the Light (6141 según
     Warcraft Tavern, 261 según Method); faltan A Brother In Need (paladín) y The Eye
     of Bhossca (pícaro), sin objetivos en las fuentes.

@@ -18,10 +18,10 @@
 local _, ns = ...
 
 local THREE_WINGS = {
-    { text = "Matar a Houndmaster Loksey", where = "inside", hint = "Biblioteca, primer jefe" },
-    { text = "Matar a Herod", where = "inside", hint = "Armería (necesita la Llave escarlata)" },
-    { text = "Matar a Scarlet Commander Mograine", where = "inside", hint = "Catedral (necesita la Llave escarlata)" },
-    { text = "Matar a High Inquisitor Whitemane", where = "inside", hint = "Catedral, al final" },
+    { text = "Matar a Houndmaster Loksey", where = "inside", hint = "Biblioteca (puerta de más a la derecha), primer jefe" },
+    { text = "Matar a Herod", where = "inside", hint = "Armería (segunda puerta desde la derecha; necesita la Llave escarlata)" },
+    { text = "Matar a Scarlet Commander Mograine", where = "inside", hint = "Catedral (segunda puerta desde la izquierda; necesita la Llave escarlata)" },
+    { text = "Matar a High Inquisitor Whitemane", where = "inside", hint = "Catedral, al final (segunda puerta desde la izquierda)" },
 }
 
 ns.RegisterDungeon{
@@ -30,7 +30,11 @@ ns.RegisterDungeon{
     aliases = { "monasterio escarlata", "monasterio", "escarlata", "scarlet monastery", "scarlet" },
     minLevel = 30,
     maxLevel = 46,
-    entrance = { npc = "Rincón noreste", zone = "Tirisfal Glades" },
+    entrance = { npc = "Rincón noreste", zone = "Tirisfal Glades",
+                 note = "Dentro del edificio principal hay cuatro puertas. De izquierda a "
+                     .. "derecha: Cementerio, Catedral, Armería y Biblioteca. Armería y "
+                     .. "Catedral se abren con la Llave escarlata (cofre detrás de Arcanist "
+                     .. "Doan, al final de la Biblioteca). Orden según Warcraft Tavern y Method." },
 
     quests = {
         -- Alianza
@@ -42,7 +46,7 @@ ns.RegisterDungeon{
             giver = { npc = "Librarian Mae Paledust", zone = "Ironforge" },
             objectives = {
                 { text = "Libro Mitología de los Titanes", where = "inside",
-                  hint = "Biblioteca: en el piso de un pasillo, bajo una ventana" },
+                  hint = "Biblioteca (puerta de más a la derecha): en el piso de un pasillo, bajo una ventana" },
             },
             summary = "Mae está en el Salón de los Exploradores de Ironforge. Se puede compartir.",
             verified = false,
@@ -55,7 +59,7 @@ ns.RegisterDungeon{
             giver = { npc = "Magus Olvek", zone = "Dalaran" },
             objectives = {
                 { text = "La magia perdida de los maestros rúnicos", where = "inside",
-                  hint = "Biblioteca: la suelta Arcanist Doan, el último jefe" },
+                  hint = "Biblioteca (puerta de más a la derecha): la suelta Arcanist Doan, el último jefe" },
             },
             summary = "Olvek está en el Enclave de Plata de Dalaran. Se puede compartir.",
             verified = false,
@@ -88,7 +92,7 @@ ns.RegisterDungeon{
                 { text = "Anillo de bodas de Vorrel", where = "elsewhere",
                   hint = "Lo tiene Nancy Vishas (élite), en una casita de la Costa Brumosa, Montañas de Alterac" },
             },
-            summary = "Vorrel está en el potro de tortura del Cementerio, en la sala de "
+            summary = "Vorrel está en el potro de tortura del Cementerio (puerta de más a la izquierda), en la sala de "
                 .. "Interrogator Vishas. El anillo se entrega a Monika en Molino Tarren. "
                 .. "Se puede compartir.",
             verified = false,
@@ -113,7 +117,7 @@ ns.RegisterDungeon{
             prereq = { 1109 },
             objectives = {
                 { text = "20 Corazones de fervor", where = "both",
-                  hint = "Los sueltan los Escarlatas de cualquier ala y los de afuera" },
+                  hint = "Los sueltan los Escarlatas de cualquier ala (el Cementerio, puerta de más a la izquierda, es el más bajo) y los de afuera" },
             },
             summary = "Viene después de Going, Going, Guano! (Zahúrda Rajacieno). Se completa "
                 .. "sola mientras limpias. No se puede compartir.",
@@ -127,7 +131,7 @@ ns.RegisterDungeon{
             giver = { npc = "Sage Truthseeker", zone = "Thunder Bluff" },
             objectives = {
                 { text = "Compendio de los Caídos", where = "inside",
-                  hint = "Biblioteca: en una estantería del cuarto de la esquina, entre los dos últimos pasillos" },
+                  hint = "Biblioteca (puerta de más a la derecha): en una estantería del cuarto de la esquina, entre los dos últimos pasillos" },
             },
             summary = "Solo para tauren, trols y orcos: los no-muertos no pueden hacerla. "
                 .. "Se puede compartir.",
@@ -142,7 +146,7 @@ ns.RegisterDungeon{
             prereq = { 1149 },
             objectives = {
                 { text = "Los inicios de la amenaza no-muerta", where = "inside",
-                  hint = "Biblioteca: en una mesa de un cuarto pequeño junto al pasillo de alfombra roja, pasando el patio" },
+                  hint = "Biblioteca (puerta de más a la derecha): en una mesa de un cuarto pequeño junto al pasillo de alfombra roja, pasando el patio" },
             },
             summary = "Parqual está en el Apothecarium. Antes: Test of Faith, de Dorn "
                 .. "Plainstalker (cueva al noreste de Freewind Post, Las Mil Agujas); luego "
@@ -162,7 +166,7 @@ ns.RegisterDungeon{
             turnIn = { npc = "Tabetha", zone = "Dustwallow Marsh" },
             objectives = {
                 { text = "Rituales de poder", where = "inside",
-                  hint = "Biblioteca: al entrar al último pasillo, cerca del Compendio" },
+                  hint = "Biblioteca (puerta de más a la derecha): al entrar al último pasillo, cerca del Compendio" },
             },
             summary = "Empieza con los instructores de mago (Journey to the Marsh) y Tabetha en "
                 .. "el Lodazal (Marjal Revolcafango). Ella te manda con Tirth (Las Salinas "
