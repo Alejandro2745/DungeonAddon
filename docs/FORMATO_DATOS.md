@@ -53,5 +53,5 @@ Cavindra en Maraudon).
 | Campo   | Descripción |
 |---------|-------------|
 | `text`  | Qué hay que conseguir o hacer |
-| `where` | `"inside"` (dentro), `"outside"` (afuera, cerca de la entrada), `"both"` (ambos) o `"elsewhere"` (otra zona) |
+| `where` | `"inside"` (dentro), `"outside"` (afuera, cerca de la entrada), `"both"` (el mismo objetivo se consigue dentro o afuera; se muestra [DENTRO] O [AFUERA]) o `"elsewhere"` (otra zona) |
 | `hint`  | Pista breve: quién lo suelta, en qué parte exacta |

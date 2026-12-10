@@ -103,7 +103,8 @@ ns.L = {
 
     WHERE_INSIDE   = "DENTRO",
     WHERE_OUTSIDE  = "AFUERA",
-    WHERE_BOTH     = "DENTRO Y AFUERA",
+    WHERE_SPLIT    = "DENTRO Y AFUERA",
+    WHERE_OR       = "O",
     WHERE_ELSEWHERE = "OTRA ZONA",
 
     ALLIANCE       = "Alianza",

@@ -416,11 +416,7 @@ function UI:RefreshQuests(keepView)
             row.meta:SetText(L.QUEST_LEVEL:format(q.level or 0) .. "   "
                 .. ns.Color("muted", metaLabel))
 
-            local tags = {}
-            for _, w in ipairs(ns.QuestWheres(q)) do
-                table.insert(tags, ns.WhereTag(w))
-            end
-            local wheres = L.OBJECTIVES_AT .. " " .. table.concat(tags, " ")
+            local wheres = L.OBJECTIVES_AT .. " " .. ns.QuestWhereSummary(q)
             local startWhere = ns.QuestStartWhere(q)
             if startWhere then
                 wheres = L.STARTS_AT .. " " .. ns.WhereTag(startWhere)

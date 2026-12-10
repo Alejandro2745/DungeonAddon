@@ -224,8 +224,7 @@ local function formatTurnIn(place)
 end
 
 local WHERE_LABEL = {
-    inside = "WHERE_INSIDE", outside = "WHERE_OUTSIDE",
-    both = "WHERE_BOTH", elsewhere = "WHERE_ELSEWHERE",
+    inside = "WHERE_INSIDE", outside = "WHERE_OUTSIDE", elsewhere = "WHERE_ELSEWHERE",
 }
 
 local function categoryLabel(q)
@@ -242,7 +241,12 @@ end
 ns.CategoryLabel = categoryLabel
 
 -- Etiqueta de color para dónde se hace un objetivo: [DENTRO], [AFUERA]...
+-- "both" es un mismo objetivo que se consigue en cualquiera de los dos
+-- lados: [DENTRO] O [AFUERA].
 function ns.WhereTag(where)
+    if where == "both" then
+        return ns.WhereTag("inside") .. " " .. L.WHERE_OR .. " " .. ns.WhereTag("outside")
+    end
     return color(where, "[" .. L[WHERE_LABEL[where]] .. "]")
 end
 
@@ -257,15 +261,21 @@ function ns.QuestStartWhere(q)
     return "elsewhere"
 end
 
--- Lugares distintos de los objetivos de una misión, en orden fijo.
-local WHERE_ORDER = { "inside", "outside", "both", "elsewhere" }
-function ns.QuestWheres(q)
-    local seen, list = {}, {}
+-- Resumen de dónde se hacen los objetivos, para la lista de misiones.
+-- Objetivos separados dentro y afuera: [DENTRO Y AFUERA] (hacen falta los dos).
+function ns.QuestWhereSummary(q)
+    local seen = {}
     for _, o in ipairs(q.objectives or {}) do seen[o.where] = true end
-    for _, w in ipairs(WHERE_ORDER) do
-        if seen[w] then table.insert(list, w) end
+    local tags = {}
+    if seen.inside and seen.outside then
+        table.insert(tags, color("both", "[" .. L.WHERE_SPLIT .. "]"))
+    else
+        if seen.inside then table.insert(tags, ns.WhereTag("inside")) end
+        if seen.outside then table.insert(tags, ns.WhereTag("outside")) end
     end
-    return list
+    if seen.both then table.insert(tags, ns.WhereTag("both")) end
+    if seen.elsewhere then table.insert(tags, ns.WhereTag("elsewhere")) end
+    return table.concat(tags, " ")
 end
 
 local function questTitleById(id)
@@ -307,7 +317,7 @@ local function printQuest(q)
         print("   " .. L.PREREQ:format(table.concat(names, ", ")))
     end
     for _, o in ipairs(q.objectives) do
-        local tag = color(o.where, "[" .. L[WHERE_LABEL[o.where]] .. "]")
+        local tag = ns.WhereTag(o.where)
         local line = ("   %s %s"):format(tag, o.text)
         if o.hint then line = line .. color("muted", " - " .. o.hint) end
         print(line)
