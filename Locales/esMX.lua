@@ -23,6 +23,7 @@ ns.L = {
     NO_QUESTS      = "No hay misiones con estos filtros.",
     QUEST_COUNT    = "%d misiones",
     OBJECTIVES_AT  = "Objetivos:",
+    STARTS_AT      = "Se consigue:",
     CLICK_HINT     = "Haz clic en una misión para ver cómo hacerla.",
 
     -- Ficha de misión

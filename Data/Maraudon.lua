@@ -59,7 +59,7 @@ ns.RegisterDungeon{
             id = 7044,
             title = "Legends of Maraudon",
             level = 41,
-            giver = { npc = "Cavindra", zone = "Maraudon" },
+            giver = { npc = "Cavindra", zone = "Maraudon", where = "outside" },
             turnIn = { npc = "Celebras el Redimido", zone = "Maraudon" },
             chain = { 7044, 7046 },
             objectives = {

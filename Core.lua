@@ -44,6 +44,9 @@ local function validatePlace(place, label)
     if type(place.zone) ~= "string" then
         warn("%s sin 'zone'", label)
     end
+    if place.where and not VALID_WHERE[place.where] then
+        warn("%s: 'where' inválido '%s'", label, tostring(place.where))
+    end
 end
 
 local function validateQuest(dungeonKey, q)
@@ -241,6 +244,17 @@ ns.CategoryLabel = categoryLabel
 -- Etiqueta de color para dónde se hace un objetivo: [DENTRO], [AFUERA]...
 function ns.WhereTag(where)
     return color(where, "[" .. L[WHERE_LABEL[where]] .. "]")
+end
+
+-- Dónde se consigue la misión: el campo 'where' de quien la da si existe;
+-- si no, DENTRO cuando la zona es la propia dungeon y OTRA ZONA en otro caso.
+function ns.QuestStartWhere(q)
+    local place = q.giver or q.startsFrom
+    if not place then return nil end
+    if place.where then return place.where end
+    local d = q.dungeon and ns.dungeons[q.dungeon]
+    if d and place.zone == d.name then return "inside" end
+    return "elsewhere"
 end
 
 -- Lugares distintos de los objetivos de una misión, en orden fijo.

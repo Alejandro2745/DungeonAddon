@@ -42,6 +42,12 @@ con `faction` es **Facción** y, sin ninguno de los dos, **General**.
 `{ npc = "Nombre", zone = "Zona", x = 56.3, y = 47.5 }`. Para objetos se usa
 `item` en vez de `npc`. Las coordenadas son opcionales; `/da pos` te da las tuyas.
 
+En `giver` y `startsFrom` se puede agregar `where` (los mismos valores que en
+los objetivos) para indicar dónde se consigue la misión. Si falta, se calcula:
+**DENTRO** si `zone` es el nombre de la dungeon y **OTRA ZONA** en cualquier otro
+caso. Úsalo para NPCs que están **afuera**, cerca de la entrada (por ejemplo
+Cavindra en Maraudon).
+
 ## Objetivo
 
 | Campo   | Descripción |

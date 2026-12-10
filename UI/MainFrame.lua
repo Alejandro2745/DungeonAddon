@@ -86,7 +86,8 @@ local function createQuestRow(parent, index)
 
     row.wheres = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     row.wheres:SetPoint("TOPLEFT", 8, -28)
-    row.wheres:SetPoint("TOPRIGHT", -170, -28)
+    row.wheres:SetPoint("TOPRIGHT", -140, -28)
+    row.wheres:SetWordWrap(false)
     row.wheres:SetJustifyH("LEFT")
 
     row.status = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -410,17 +411,20 @@ function UI:RefreshQuests(keepView)
             row:SetPoint("TOPLEFT", 0, -y)
             row:SetPoint("TOPRIGHT", 0, -y)
             row.title:SetText(ns.QuestTitle(q))
+            -- En resultados de búsqueda se muestra la dungeon en vez de la categoría.
+            local metaLabel = searching and ns.dungeons[q.dungeon].name or ns.CategoryLabel(q)
             row.meta:SetText(L.QUEST_LEVEL:format(q.level or 0) .. "   "
-                .. ns.Color("muted", ns.CategoryLabel(q)))
+                .. ns.Color("muted", metaLabel))
 
             local tags = {}
             for _, w in ipairs(ns.QuestWheres(q)) do
                 table.insert(tags, ns.WhereTag(w))
             end
             local wheres = L.OBJECTIVES_AT .. " " .. table.concat(tags, " ")
-            if searching then
-                -- En resultados de búsqueda, indica de qué dungeon es.
-                wheres = ns.Color("muted", ns.dungeons[q.dungeon].name .. "  ·  ") .. wheres
+            local startWhere = ns.QuestStartWhere(q)
+            if startWhere then
+                wheres = L.STARTS_AT .. " " .. ns.WhereTag(startWhere)
+                    .. ns.Color("muted", "  ·  ") .. wheres
             end
             row.wheres:SetText(wheres)
             row.status:SetText(ns.QuestStatusText(q))
@@ -534,6 +538,10 @@ local function buildTopText(q)
     if q.startsFrom then
         table.insert(lines, L.STARTS_ITEM:format(
             q.startsFrom.item or q.startsFrom.npc, q.startsFrom.zone))
+    end
+    local startWhere = ns.QuestStartWhere(q)
+    if startWhere then
+        table.insert(lines, L.STARTS_AT .. " " .. ns.WhereTag(startWhere))
     end
 
     if q.prereq and #q.prereq > 0 then

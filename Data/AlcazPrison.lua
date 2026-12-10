@@ -122,7 +122,7 @@ ns.RegisterDungeon{
             title = "A Little Payback",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
+            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0, where = "outside" },
             prereq = { 95285 },
             chain = { 95283, 95284, 95285, 96332 },
             chainSteps = {
@@ -161,7 +161,7 @@ ns.RegisterDungeon{
             title = "No Orc Left Behind",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
+            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0, where = "outside" },
             chain = { 95309, 95454, 96369, 95483 },
             chainSteps = {
                 [95309] = { note = "Encuentra a Commander Folkar dentro de la prisión" },
