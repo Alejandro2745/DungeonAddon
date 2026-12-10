@@ -1,0 +1,200 @@
+-- Prisión de Alcaz (Alcaz Island Prison) - exclusiva de WoW Forever
+-- Isla de Alcaz, al noreste de Dustwallow Marsh.
+-- Fuentes: guías de Warcraft Tavern y warcraft.wiki.gg. Los IDs vienen de la
+-- base de datos de Forever que enlaza Warcraft Tavern; todo sin verificar.
+-- Las fuentes no coinciden en el nivel de las misiones (48 vs 53): se usa 48.
+--
+-- Jefes (ruta sugerida):
+--   1. Tidemistress Ca'zass - de frente desde la entrada
+--   2. Overseer Wrex - a la izquierda; suelta el Llavero del capataz
+--   3. The Questioner - tras la puerta con barrotes a la derecha (necesita el llavero)
+--   4. Katerina the Cleaner - pasillo inferior; Commander Folkar encadenado detrás
+--   5. Zarla Ober / Blazeroar - la sala más grande
+local _, ns = ...
+
+local QUESTIONER_HINT = "The Questioner está tras la puerta con barrotes a la derecha de la "
+    .. "entrada. Primero mata a Overseer Wrex (izquierda): suelta el llavero que la abre"
+
+ns.RegisterDungeon{
+    key = "alcaz",
+    name = "Prisión de Alcaz",
+    aliases = { "alcaz", "prision", "prisión", "alcaz prison" },
+    minLevel = 48,
+    maxLevel = 55,
+    entrance = { npc = "Sótano del edificio grande", zone = "Dustwallow Marsh", x = 75.0, y = 15.0 },
+
+    quests = {
+        -- General (ambas facciones)
+        {
+            id = 96335,
+            title = "The Man in the Iron Chains",
+            level = 48,
+            giver = { npc = "Mason Connery", zone = "Prisión de Alcaz" },
+            chain = { 96335, 96337 },
+            objectives = {
+                { text = "Llave de grilletes ornamentada", where = "inside",
+                  hint = "La suelta The Questioner. " .. QUESTIONER_HINT },
+            },
+            summary = "Mason Connery está encerrado en una celda de la sala de Zarla. Mata a The "
+                .. "Questioner, vuelve con la llave y libéralo. No se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 96337,
+            title = "More Valuable Than Gold",
+            level = 48,
+            giver = { npc = "Mason Connery", zone = "Prisión de Alcaz" },
+            turnIn = { npc = "Posada de Moonbrook", zone = "Westfall", x = 43.4, y = 67.9 },
+            prereq = { 96335 },
+            chain = { 96335, 96337 },
+            objectives = {
+                { text = "Ir a la posada de Moonbrook", where = "elsewhere",
+                  hint = "Westfall; ahí está la Caja de documentos" },
+            },
+            summary = "Continuación de The Man in the Iron Chains: te manda a la posada de "
+                .. "Moonbrook, en Westfall. La cadena sigue después con State Secrets.",
+            verified = false,
+        },
+
+        -- Alianza
+        {
+            id = 96381,
+            title = "A Bit of Wet Work",
+            level = 48,
+            faction = "Alliance",
+            giver = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4 },
+            prereq = { 95198 },
+            chain = { 95194, 95196, 95198, 96381 },
+            chainNotes = {
+                [95194] = "Mathias Shaw (Stormwind) te manda a Theramore",
+                [95196] = "Sully McCleary, en la posada de Theramore",
+                [95198] = "Te reúnes con Sully junto al cementerio de Theramore",
+                [96381] = "Entra a la prisión",
+            },
+            objectives = {
+                { text = "15 Soldados Strashaz", where = "inside" },
+                { text = "8 Encantadoras Strashaz", where = "inside" },
+                { text = "Cabeza de Ca'zass", where = "inside",
+                  hint = "Tidemistress Ca'zass, de frente desde la entrada" },
+            },
+            summary = "La cadena empieza con Mathias Shaw en Stormwind (78.4, 70.7) y sigue en "
+                .. "Theramore. Hazla hasta el final antes de ir a la isla. Los naga salen por "
+                .. "toda la prisión, así que se completa mientras avanzas.",
+            verified = false,
+        },
+        {
+            id = 95262,
+            title = "The Secret Prison",
+            level = 48,
+            faction = "Alliance",
+            giver = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4 },
+            turnIn = { item = "Nota perfumada", zone = "Prisión de Alcaz" },
+            objectives = {
+                { text = "Encontrar la Nota perfumada", where = "inside",
+                  hint = "En el suelo junto al cuerpo de Zarla Ober (último jefe)" },
+            },
+            summary = "Se entrega haciendo clic en la nota que queda junto a Zarla al morir. "
+                .. "Sigue con Somber News y Shaw Needs To Know. No se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 96772,
+            title = "The Dragon's Journal",
+            level = 48,
+            faction = "Alliance",
+            giver = { npc = "Archmage Lan'dalock", zone = "Dalaran", x = 15.4, y = 73.9 },
+            objectives = {
+                { text = "Diario de Zarla", where = "inside",
+                  hint = "Lo suelta Zarla Ober / Blazeroar, en la sala más grande" },
+            },
+            summary = "Se recoge en Dalaran y no necesita misiones previas. Fácil de llevar si "
+                .. "pasas por Dalaran antes de ir a la isla.",
+            verified = false,
+        },
+
+        -- Horda
+        {
+            id = 96332,
+            title = "A Little Payback",
+            level = 48,
+            faction = "Horde",
+            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
+            prereq = { 95285 },
+            chain = { 95283, 95284, 95285, 96332 },
+            chainNotes = {
+                [95283] = "Eitrigg (Orgrimmar) te habla de los Kor'kron desaparecidos",
+                [95284] = "Sigue con Eitrigg",
+                [95285] = "Te lleva hasta el Sargento Ulka en la isla de Alcaz",
+                [96332] = "Entra a la prisión",
+            },
+            objectives = {
+                { text = "15 Soldados Strashaz", where = "inside" },
+                { text = "8 Encantadoras Strashaz", where = "inside" },
+                { text = "Cabeza de Ca'zass", where = "inside",
+                  hint = "Tidemistress Ca'zass, de frente desde la entrada" },
+            },
+            summary = "La cadena empieza con Eitrigg en Orgrimmar (34.3, 39.1). Ulka espera en la "
+                .. "isla, cerca de la entrada. Los naga salen por toda la prisión.",
+            verified = false,
+        },
+        {
+            id = 96334,
+            title = "Blood Red Bandanas",
+            level = 48,
+            faction = "Horde",
+            giver = { npc = "Eitrigg", zone = "Orgrimmar", x = 34.3, y = 39.1 },
+            objectives = {
+                { text = "8 Pañuelos rojo sangre", where = "inside",
+                  hint = "Los sueltan los guardias humanos de la prisión" },
+            },
+            summary = "Se entrega a Eitrigg en Orgrimmar. Las fuentes no coinciden en quién la "
+                .. "da (Eitrigg o alguien en el Valle de la Sabiduría): verifícalo en el juego.",
+            verified = false,
+        },
+        {
+            id = 95309,
+            title = "No Orc Left Behind",
+            level = 48,
+            faction = "Horde",
+            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
+            chain = { 95309, 95454, 96369, 95483 },
+            chainNotes = {
+                [95309] = "Encuentra a Commander Folkar dentro de la prisión",
+                [95454] = "Folkar te pide derrotar a Zarla y traer la Nota perfumada",
+                [96369] = "Malas noticias para Folkar",
+                [95483] = "Avísale a Thrall en Orgrimmar (32.0, 37.8)",
+            },
+            objectives = {
+                { text = "Encontrar a Commander Folkar", where = "inside",
+                  hint = "Encadenado detrás de Katerina the Cleaner, en el pasillo inferior" },
+            },
+            summary = "Ulka está en la isla, cerca de la entrada. Al encontrar a Folkar te da "
+                .. "The Honor of the Kor'kron, que se hace en la misma visita.",
+            verified = false,
+        },
+        {
+            id = 95454,
+            title = "The Honor of the Kor'kron",
+            level = 48,
+            faction = "Horde",
+            giver = { npc = "Commander Folkar", zone = "Prisión de Alcaz" },
+            prereq = { 95309 },
+            chain = { 95309, 95454, 96369, 95483 },
+            chainNotes = {
+                [95309] = "Encuentra a Commander Folkar dentro de la prisión",
+                [95454] = "Folkar te pide derrotar a Zarla y traer la Nota perfumada",
+                [96369] = "Malas noticias para Folkar",
+                [95483] = "Avísale a Thrall en Orgrimmar (32.0, 37.8)",
+            },
+            objectives = {
+                { text = "Derrotar a Zarla Ober / Blazeroar", where = "inside",
+                  hint = "La sala más grande" },
+                { text = "Nota perfumada", where = "inside",
+                  hint = "En el suelo junto al cuerpo de Zarla" },
+            },
+            summary = "Te la da Folkar al encontrarlo. Mata a Zarla, recoge la nota y vuelve con "
+                .. "él. La cadena termina con Thrall en Orgrimmar.",
+            verified = false,
+        },
+    },
+}
