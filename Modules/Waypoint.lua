@@ -26,6 +26,7 @@ local ZONE_MAPS = {
     ["Mulgore"]    = { 7, 1412 },
     -- Solo el de Classic: en el mapa moderno Los Baldíos están divididos en dos.
     ["The Barrens"] = { 1413 },
+    ["Riverglades"] = { 2548 },   -- zona nueva de Forever (dato del usuario)
 }
 
 function ns.ResolveMapID(place)

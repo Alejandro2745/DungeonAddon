@@ -24,8 +24,11 @@ Todo tiene `verified = false`.
 - **Stormwind:** la guía de Forever pone a Mathias Shaw en (78.4, 70.7), que es el
   mapa **moderno** de Stormwind. Las coordenadas de Classic de Wilder Thistlenettle,
   Shoni the Shilent y Baros Alexston probablemente estén mal.
-- **Mapas sin ID conocido:** Dalaran (Archmage Lan'dalock) y Riverglades (zona nueva
-  de Forever: todo el Bastión de Krol'dok). El botón de mapa avisa.
+- **Mapas sin ID conocido:** Dalaran (tiene coordenadas: Lan'dalock, Timear, Ranath).
+  Sin coordenadas todavía: Alterac Mountains, Azshara, Darnassus, Felwood, Feralas,
+  Swamp of Sorrows, Tanaris, The Hinterlands, Thunder Bluff, Un'Goro Crater y
+  Western Plaguelands. Riverglades = 2548 (dato del usuario).
+  El botón de mapa avisa en las zonas sin ID.
 - **IDs de mapa de memoria:** Tirisfal Glades (18/1420), Silverpine Forest (21/1421)
   Undercity (90/1458), Stranglethorn Vale (224/1434), Hillsbrad Foothills (25/1424)
   Mulgore (7/1412) y The Barrens (solo Classic, 1413). Las coordenadas de Ruinas de Lordaeron son de la wiki en

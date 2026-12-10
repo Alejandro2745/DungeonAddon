@@ -6,7 +6,7 @@
 --   the Highborne).
 -- - Coordenadas de la wiki o Warcraft Tavern. Las de Krom'rosh, Kreza y Tran'gul de
 --   Warcraft Tavern salen de una parte de la guía que no se leyó textual.
--- - Riverglades es una zona nueva de Forever: falta su ID de mapa (ZONE_MAPS).
+-- - Riverglades (Claros del Río) es una zona nueva de Forever: mapa 2548.
 --
 -- Entrada: cueva al oeste de las puertas de la fortaleza, al norte de Sunnyglade. No
 -- hay portal frente a la puerta.
