@@ -161,6 +161,29 @@ function ns.StatusTag(id)
     return color("muted", L.TAG_TODO)
 end
 
+-- Búsqueda: compara en minúsculas con nombres, NPCs, objetivos, pistas y resumen.
+local function contains(text, term)
+    return type(text) == "string" and text:lower():find(term, 1, true) ~= nil
+end
+
+function ns.QuestMatches(q, term)
+    if contains(ns.QuestTitle(q), term) or contains(q.title, term)
+        or contains(q.summary, term) then
+        return true
+    end
+    for _, field in ipairs({ "giver", "turnIn", "startsFrom" }) do
+        local place = q[field]
+        if place and (contains(place.npc, term) or contains(place.item, term)
+            or contains(place.zone, term)) then
+            return true
+        end
+    end
+    for _, o in ipairs(q.objectives or {}) do
+        if contains(o.text, term) or contains(o.hint, term) then return true end
+    end
+    return false
+end
+
 -- Pide al juego los datos de misiones cuyo nombre aún no conoce.
 -- Cuando llegan, se dispara QUEST_DATA_LOAD_RESULT.
 function ns.RequestQuestData(ids)
@@ -318,7 +341,10 @@ local function printHelp()
     print("  " .. L.HELP_SHOW)
     print("  " .. L.HELP_LIST)
     print("  " .. L.HELP_CHAT)
+    print("  " .. L.HELP_SEARCH)
     print("  " .. L.HELP_POS)
+    print("  " .. L.HELP_MINIMAP)
+    print("  " .. L.HELP_NOTIFY)
 end
 
 SLASH_DUNGEONADDON1 = "/da"
@@ -326,6 +352,7 @@ SLASH_DUNGEONADDON2 = "/dungeonaddon"
 SlashCmdList.DUNGEONADDON = function(msg)
     local arg = strtrim(msg or ""):lower()
     local chatArg = arg:match("^chat%s+(.+)$")
+    local searchArg = arg:match("^buscar%s+(.+)$")
     if arg == "" then
         ns.UI:Toggle()
     elseif arg == "ayuda" or arg == "help" then
@@ -334,6 +361,12 @@ SlashCmdList.DUNGEONADDON = function(msg)
         printDungeonList()
     elseif arg == "pos" then
         printPosition()
+    elseif arg == "minimapa" then
+        ns.ToggleMinimapButton()
+    elseif arg == "avisos" then
+        ns.ToggleNotify()
+    elseif searchArg then
+        ns.UI:Search(searchArg)
     elseif chatArg then
         local d = findDungeon(chatArg)
         if d then printDungeon(d) else ns.Print(L.NOT_FOUND:format(chatArg)) end
@@ -358,6 +391,7 @@ frame:SetScript("OnEvent", function(self, event, name)
     for key, value in pairs(defaults) do
         if ns.db.filters[key] == nil then ns.db.filters[key] = value end
     end
+    ns.CreateMinimapButton()
     ns.Print(L.LOADED)
     self:UnregisterEvent("ADDON_LOADED")
 end)

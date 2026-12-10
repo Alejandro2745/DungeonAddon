@@ -11,6 +11,9 @@ ns.L = {
     HELP_SHOW      = "|cffffd100/da <dungeon>|r - abre la ventana en esa dungeon (ej: /da dm)",
     HELP_LIST      = "|cffffd100/da lista|r - lista las dungeons en el chat",
     HELP_CHAT      = "|cffffd100/da chat <dungeon>|r - muestra las misiones en el chat",
+    HELP_SEARCH    = "|cffffd100/da buscar <texto>|r - busca en todas las dungeons",
+    HELP_MINIMAP   = "|cffffd100/da minimapa|r - muestra u oculta el botón del minimapa",
+    HELP_NOTIFY    = "|cffffd100/da avisos|r - activa o desactiva el aviso al aceptar misiones",
     HELP_POS       = "|cffffd100/da pos|r - muestra tu zona y coordenadas (para verificar datos)",
 
     -- Ventana
@@ -48,6 +51,31 @@ ns.L = {
     TAG_ACTIVE       = "(en tu registro)",
     TAG_TODO         = "(pendiente)",
     DONE_COUNT       = "%d/%d hechas",
+
+    -- Mapa
+    MAP_ENTRANCE     = "Marcar entrada",
+    MAP_GIVER        = "Marcar quién la da",
+    MAP_TURNIN       = "Marcar entrega",
+    WAYPOINT_SET     = "Punto marcado: %s - %s (%.1f, %.1f)",
+    WAYPOINT_NO_MAP  = "No conozco el mapa de \"%s\". Usa /da pos ahí y avísame el número de mapa.",
+    WAYPOINT_FAILED  = "El juego no permite marcar puntos en %s.",
+
+    -- Buscador
+    SEARCH_HINT      = "Buscar misión, NPC, objeto...",
+    SEARCH_RESULTS   = "Resultados para \"%s\"",
+    SEARCH_COUNT     = "%d misiones encontradas en todas las dungeons",
+
+    -- Minimapa
+    MINIMAP_TIP_LEFT = "Clic: abrir o cerrar",
+    MINIMAP_TIP_DRAG = "Arrastrar: mover el botón",
+    MINIMAP_SHOWN    = "Botón del minimapa visible.",
+    MINIMAP_HIDDEN   = "Botón del minimapa oculto. Usa /da minimapa para mostrarlo.",
+
+    -- Avisos
+    NOTIFY_QUEST     = "Aceptaste una misión de %s: %s",
+    NOTIFY_MORE      = "Escribe |cffffd100/da %s|r para ver la ficha completa.",
+    NOTIFY_ON        = "Avisos al aceptar misiones: activados.",
+    NOTIFY_OFF       = "Avisos al aceptar misiones: desactivados.",
 
     DUNGEONS       = "Dungeons:",
     LEVELS         = "Niveles %d-%d",

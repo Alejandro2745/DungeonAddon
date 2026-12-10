@@ -159,8 +159,24 @@ function UI:Create()
     left:SetWidth(LIST_WIDTH)
     addBackground(left)
 
+    local search = CreateFrame("EditBox", nil, left, "SearchBoxTemplate")
+    search:SetSize(LIST_WIDTH - 20, 20)
+    search:SetPoint("TOPLEFT", 12, -6)
+    search:SetAutoFocus(false)
+    if search.Instructions then search.Instructions:SetText(L.SEARCH_HINT) end
+    search:HookScript("OnTextChanged", function(box)
+        local text = strtrim(box:GetText() or ""):lower()
+        if text ~= UI.searchText then
+            UI.searchText = text
+            UI:RefreshDungeons()
+            UI:RefreshQuests()
+        end
+    end)
+    self.searchBox = search
+    self.searchText = ""
+
     self.dungeonScroll, self.dungeonChild = createScroll(left)
-    self.dungeonScroll:SetPoint("TOPLEFT", 4, -4)
+    self.dungeonScroll:SetPoint("TOPLEFT", 4, -32)
     self.dungeonScroll:SetPoint("BOTTOMRIGHT", -26, 4)
 
     -- Panel derecho: encabezado, filtros y misiones
@@ -220,6 +236,15 @@ function UI:Create()
     hint:SetPoint("TOPRIGHT", right, "TOPRIGHT", -4, -6)
     hint:SetText(L.CLICK_HINT)
 
+    self.entranceButton = CreateFrame("Button", nil, right, "UIPanelButtonTemplate")
+    self.entranceButton:SetSize(130, 22)
+    self.entranceButton:SetPoint("TOPRIGHT", right, "TOPRIGHT", -4, -24)
+    self.entranceButton:SetText(L.MAP_ENTRANCE)
+    self.entranceButton:SetScript("OnClick", function()
+        local d = ns.dungeons[UI.selectedKey]
+        if d then ns.SetWaypoint(d.entrance, d.name) end
+    end)
+
     -- Ficha de misión: ocupa el mismo lugar que la lista.
     local detail = CreateFrame("Frame", nil, questPanel)
     detail:SetAllPoints()
@@ -231,6 +256,24 @@ function UI:Create()
     back:SetPoint("TOPLEFT", 6, -6)
     back:SetText(L.BACK)
     back:SetScript("OnClick", function() UI:HideQuest() end)
+
+    self.giverButton = CreateFrame("Button", nil, detail, "UIPanelButtonTemplate")
+    self.giverButton:SetSize(150, 22)
+    self.giverButton:SetPoint("LEFT", back, "RIGHT", 8, 0)
+    self.giverButton:SetText(L.MAP_GIVER)
+    self.giverButton:SetScript("OnClick", function()
+        local q = UI.currentQuest
+        if q then ns.SetWaypoint(q.giver, q.giver.npc) end
+    end)
+
+    self.turnInButton = CreateFrame("Button", nil, detail, "UIPanelButtonTemplate")
+    self.turnInButton:SetSize(130, 22)
+    self.turnInButton:SetPoint("LEFT", self.giverButton, "RIGHT", 8, 0)
+    self.turnInButton:SetText(L.MAP_TURNIN)
+    self.turnInButton:SetScript("OnClick", function()
+        local q = UI.currentQuest
+        if q then ns.SetWaypoint(q.turnIn, q.turnIn.npc) end
+    end)
 
     self.detailScroll, self.detailChild = createScroll(detail)
     self.detailScroll:SetPoint("TOPLEFT", 4, -34)
@@ -278,7 +321,7 @@ function UI:RefreshDungeons()
         end
         row.info:SetText(L.LEVELS:format(d.minLevel, d.maxLevel)
             .. "  ·  " .. L.DONE_COUNT:format(done, total))
-        row.selected:SetShown(d.key == self.selectedKey)
+        row.selected:SetShown(d.key == self.selectedKey and self.searchText == "")
         row:Show()
         y = y + DUNGEON_ROW_H
     end
@@ -304,23 +347,40 @@ function UI:RefreshQuests(keepView)
     for _, row in ipairs(self.questRows) do row:Hide() end
     for _, cb in ipairs(self.filters) do cb:SetChecked(ns.db.filters[cb.key]) end
 
+    local searching = self.searchText ~= ""
     local d = self.selectedKey and ns.dungeons[self.selectedKey]
-    if not d then
+    local list
+
+    if searching then
+        -- Busca en todas las dungeons.
+        list = {}
+        for _, dungeon in ipairs(ns.dungeonOrder) do
+            for _, q in ipairs(dungeon.quests) do
+                if ns.QuestMatches(q, self.searchText) then table.insert(list, q) end
+            end
+        end
+        self.header:SetText(L.SEARCH_RESULTS:format(self.searchText))
+        self.subheader:SetText(L.SEARCH_COUNT:format(#list))
+        self.entranceButton:Hide()
+    elseif d then
+        list = d.quests
+        self.header:SetText(d.name)
+        local sub = L.LEVELS:format(d.minLevel, d.maxLevel)
+        if d.entrance and d.entrance.x then
+            sub = sub .. "   " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y)
+        end
+        self.subheader:SetText(sub)
+        self.entranceButton:SetShown(ns.CanWaypoint(d.entrance))
+    else
         self.header:SetText(L.SELECT_DUNGEON)
         self.subheader:SetText("")
+        self.entranceButton:Hide()
         self.emptyText:Hide()
         return
     end
 
-    self.header:SetText(d.name)
-    local sub = L.LEVELS:format(d.minLevel, d.maxLevel)
-    if d.entrance and d.entrance.x then
-        sub = sub .. "   " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y)
-    end
-    self.subheader:SetText(sub)
-
     local y, shown = 0, 0
-    for _, q in ipairs(d.quests) do
+    for _, q in ipairs(list) do
         if isVisible(q) then
             shown = shown + 1
             local row = self.questRows[shown]
@@ -340,7 +400,12 @@ function UI:RefreshQuests(keepView)
             for _, w in ipairs(ns.QuestWheres(q)) do
                 table.insert(tags, ns.WhereTag(w))
             end
-            row.wheres:SetText(L.OBJECTIVES_AT .. " " .. table.concat(tags, " "))
+            local wheres = L.OBJECTIVES_AT .. " " .. table.concat(tags, " ")
+            if searching then
+                -- En resultados de búsqueda, indica de qué dungeon es.
+                wheres = ns.Color("muted", ns.dungeons[q.dungeon].name .. "  ·  ") .. wheres
+            end
+            row.wheres:SetText(wheres)
             row.status:SetText(ns.QuestStatusText(q))
             row:Show()
             y = y + QUEST_ROW_H
@@ -353,7 +418,7 @@ function UI:RefreshQuests(keepView)
     self.emptyText:SetShown(shown == 0 and not self.detail:IsShown())
 
     local ids = {}
-    for _, q in ipairs(d.quests) do table.insert(ids, q.id) end
+    for _, q in ipairs(list) do table.insert(ids, q.id) end
     ns.RequestQuestData(ids)
 end
 
@@ -502,6 +567,16 @@ function UI:ShowQuest(q)
     self.currentQuest = q
     self:RenderQuest(q, false)
 
+    -- Si no hay quien la dé (empieza con objeto), el botón de entrega va primero.
+    self.giverButton:SetShown(ns.CanWaypoint(q.giver))
+    self.turnInButton:SetShown(ns.CanWaypoint(q.turnIn))
+    self.turnInButton:ClearAllPoints()
+    if self.giverButton:IsShown() then
+        self.turnInButton:SetPoint("LEFT", self.giverButton, "RIGHT", 8, 0)
+    else
+        self.turnInButton:SetPoint("LEFT", self.giverButton, "LEFT", 0, 0)
+    end
+
     local ids = {}
     for _, id in ipairs(q.prereq or {}) do table.insert(ids, id) end
     for _, id in ipairs(q.chain or {}) do table.insert(ids, id) end
@@ -518,7 +593,15 @@ end
 -- API usada por los comandos
 ---------------------------------------------------------------------------
 
+-- Vacía el buscador sin disparar otra actualización.
+function UI:ClearSearch()
+    self.searchText = ""
+    self.searchBox:SetText("")
+    self.searchBox:ClearFocus()
+end
+
 function UI:SelectDungeon(key)
+    self:ClearSearch()
     self.selectedKey = key
     ns.db.lastDungeon = key
     self:Refresh()
@@ -531,7 +614,15 @@ end
 
 function UI:ShowDungeon(key)
     local f = self:Create()
+    self:ClearSearch()
     self.selectedKey = key
     ns.db.lastDungeon = key
     if f:IsShown() then self:Refresh() else f:Show() end
+end
+
+-- Abre la ventana con una búsqueda ya escrita (/da buscar <texto>).
+function UI:Search(text)
+    local f = self:Create()
+    if not f:IsShown() then f:Show() end
+    self.searchBox:SetText(text)  -- dispara la búsqueda
 end

@@ -1,0 +1,51 @@
+-- Puntos de ruta: marca en el mapa a un NPC o la entrada de una dungeon.
+local _, ns = ...
+local L = ns.L
+
+-- IDs de mapa posibles por zona: primero el del cliente moderno, luego el de
+-- Classic. Se usa el primero que exista en el cliente. Un lugar puede fijar el
+-- suyo con el campo mapID (usa /da pos para verlo).
+local ZONE_MAPS = {
+    ["Westfall"]   = { 52, 1436 },
+    ["Stormwind"]  = { 84, 1453 },
+    ["Dun Morogh"] = { 27, 1426 },
+    ["Ironforge"]  = { 87, 1455 },
+    ["Redridge"]   = { 49, 1433 },
+    ["Loch Modan"] = { 48, 1432 },
+    ["Elwynn"]     = { 37, 1429 },
+    ["Ashenvale"]  = { 63, 1440 },
+}
+
+function ns.ResolveMapID(place)
+    if place.mapID then return place.mapID end
+    for _, id in ipairs(ZONE_MAPS[place.zone] or {}) do
+        if C_Map.GetMapInfo(id) then return id end
+    end
+end
+
+function ns.CanWaypoint(place)
+    return place ~= nil and place.x ~= nil and place.y ~= nil
+end
+
+function ns.SetWaypoint(place, label)
+    if not ns.CanWaypoint(place) then return end
+    local mapID = ns.ResolveMapID(place)
+    if not mapID then
+        ns.Print(L.WAYPOINT_NO_MAP:format(place.zone))
+        return
+    end
+    local x, y = place.x / 100, place.y / 100
+
+    -- Si tienes TomTom, también se usa su flecha.
+    if TomTom and TomTom.AddWaypoint then
+        TomTom:AddWaypoint(mapID, x, y, { title = label, persistent = false })
+    end
+
+    if C_Map.CanSetUserWaypointOnMap(mapID) then
+        C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, x, y))
+        C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+        ns.Print(L.WAYPOINT_SET:format(label, place.zone, place.x, place.y))
+    else
+        ns.Print(L.WAYPOINT_FAILED:format(place.zone))
+    end
+end
