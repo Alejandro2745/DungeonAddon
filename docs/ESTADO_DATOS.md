@@ -13,6 +13,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Salón de los Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
 | Ruinas de Lordaeron | `Data/RuinsOfLordaeron.lua` | `rol` | 10 | Exclusiva de Forever (warcraft.wiki.gg, Method) |
 | La Ciudad Anegada | `Data/DrownedCity.lua` | `anegada` | 9 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
+| Zahúrda Rajacieno | `Data/RazorfenKraul.lua` | `rfk` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -25,7 +26,7 @@ Todo tiene `verified = false`.
 - **Mapas sin ID conocido:** Dalaran (Archmage Lan'dalock). El botón de mapa avisa.
 - **IDs de mapa de memoria:** Tirisfal Glades (18/1420), Silverpine Forest (21/1421)
   Undercity (90/1458), Stranglethorn Vale (224/1434), Hillsbrad Foothills (25/1424)
-  y Mulgore (7/1412). Las coordenadas de Ruinas de Lordaeron son de la wiki en
+  Mulgore (7/1412) y The Barrens (solo Classic, 1413). Las coordenadas de Ruinas de Lordaeron son de la wiki en
   mapas de Forever (Stormwind y Entrañas pueden no coincidir con el mapa del juego).
 - **Sin coordenadas:** Talendria, Keeper Marandis, Vark Battlescar, Selendra,
   Archmage Tervosh, Uthel'nay, Wiley the Black, Traidor Defias, Alba Fairmoon,
@@ -56,6 +57,10 @@ Todo tiene `verified = false`.
   - Ciudad Anegada: coordenadas de Krazek y Aggro'gosh (salen de un resumen, no del
     texto de la guía); falta Enemies in the Water (95773, sin objetivos en las
     fuentes) y el orden de la cadena de Kin'weelay; rango 35-42 o 35-40.
+  - Zahúrda Rajacieno: la entrada (43, 90) viene sin decir de qué mapa; sin
+    coordenadas de NPCs; dónde está Falfindel (Thalanaar o Tierras Bajas Salvajes)
+    y el Diario de Lonebrow (Mil Agujas o Sierra Espolón); faltan los IDs de los
+    pasos previos de las misiones de guerrero.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

@@ -21,3 +21,4 @@ Data\SunkenTemple.lua
 Data\HallOfThanes.lua
 Data\RuinsOfLordaeron.lua
 Data\DrownedCity.lua
+Data\RazorfenKraul.lua

@@ -24,6 +24,8 @@ local ZONE_MAPS = {
     ["Stranglethorn Vale"]  = { 224, 1434 },
     ["Hillsbrad Foothills"] = { 25, 1424 },
     ["Mulgore"]    = { 7, 1412 },
+    -- Solo el de Classic: en el mapa moderno Los Baldíos están divididos en dos.
+    ["The Barrens"] = { 1413 },
 }
 
 function ns.ResolveMapID(place)
