@@ -21,6 +21,9 @@ local ZONE_MAPS = {
     ["Tirisfal Glades"]   = { 18, 1420 },
     ["Silverpine Forest"] = { 21, 1421 },
     ["Undercity"]  = { 90, 1458 },
+    ["Stranglethorn Vale"]  = { 224, 1434 },
+    ["Hillsbrad Foothills"] = { 25, 1424 },
+    ["Mulgore"]    = { 7, 1412 },
 }
 
 function ns.ResolveMapID(place)

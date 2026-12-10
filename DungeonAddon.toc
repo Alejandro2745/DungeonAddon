@@ -19,3 +19,4 @@ Data\AlcazPrison.lua
 Data\SunkenTemple.lua
 Data\HallOfThanes.lua
 Data\RuinsOfLordaeron.lua
+Data\DrownedCity.lua

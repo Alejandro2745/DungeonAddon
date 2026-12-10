@@ -12,6 +12,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
 | Salón de los Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
 | Ruinas de Lordaeron | `Data/RuinsOfLordaeron.lua` | `rol` | 10 | Exclusiva de Forever (warcraft.wiki.gg, Method) |
+| La Ciudad Anegada | `Data/DrownedCity.lua` | `anegada` | 9 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -23,7 +24,8 @@ Todo tiene `verified = false`.
   Shoni the Shilent y Baros Alexston probablemente estén mal.
 - **Mapas sin ID conocido:** Dalaran (Archmage Lan'dalock). El botón de mapa avisa.
 - **IDs de mapa de memoria:** Tirisfal Glades (18/1420), Silverpine Forest (21/1421)
-  y Undercity (90/1458). Las coordenadas de Ruinas de Lordaeron son de la wiki en
+  Undercity (90/1458), Stranglethorn Vale (224/1434), Hillsbrad Foothills (25/1424)
+  y Mulgore (7/1412). Las coordenadas de Ruinas de Lordaeron son de la wiki en
   mapas de Forever (Stormwind y Entrañas pueden no coincidir con el mapa del juego).
 - **Sin coordenadas:** Talendria, Keeper Marandis, Vark Battlescar, Selendra,
   Archmage Tervosh, Uthel'nay, Wiley the Black, Traidor Defias, Alba Fairmoon,
@@ -51,6 +53,9 @@ Todo tiene `verified = false`.
   - Ruinas de Lordaeron: nivel de las misiones (wiki 21-22, Method 16); qué enemigos
     sueltan las Extremidades intactas; qué completa A Frightened Request; IDs de
     Remember That I Love You (2) y Unending Torment (2-5).
+  - Ciudad Anegada: coordenadas de Krazek y Aggro'gosh (salen de un resumen, no del
+    texto de la guía); falta Enemies in the Water (95773, sin objetivos en las
+    fuentes) y el orden de la cadena de Kin'weelay; rango 35-42 o 35-40.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
