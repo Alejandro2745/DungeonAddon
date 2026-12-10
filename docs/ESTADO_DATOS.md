@@ -19,6 +19,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Uldaman | `Data/Uldaman.lua` | `ulda` | 13 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Cuevas de los Lamentos | `Data/WailingCaverns.lua` | `wc` | 7 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | Castillo de Colmillo Oscuro | `Data/ShadowfangKeep.lua` | `sfk` | 5 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
+| Las Mazmorras de Ventormenta | `Data/Stockade.lua` | `stocks` | 6 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -89,6 +90,10 @@ Todo tiene `verified = false`.
   - Castillo de Colmillo Oscuro: sin coordenadas de NPCs; dónde está el Cuerno de
     Xelthos (pícaro); las dos de paladín viven en Deadmines.lua (una misión solo
     puede estar en una dungeon).
+  - Las Mazmorras de Ventormenta: entrada (42, 58) sin decir si es el mapa moderno o
+    el de Classic de Stormwind (el addon usa primero el moderno, 84); sin coordenadas
+    de NPCs; falta el paso de Baros Alexston (sin ID en las fuentes); niveles que no
+    coinciden con Method (The Fury Runs Deep, The Stockade Riots).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
