@@ -29,6 +29,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Profundidades de Roca Negra | `Data/BlackrockDepths.lua` | `brd` | 23 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | La Masacre: Este | `Data/DireMaulEast.lua` | `dme` | 5 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
+| Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -127,6 +128,9 @@ Todo tiene `verified = false`.
   - La Masacre: Este: sin coordenadas; falta la cadena de Isalien (sin IDs).
   - Cumbre de Roca Negra inferior: sin coordenadas; invocación de Urok y lugar de
     Vaelan salieron de un resumen; faltan Hot Fiery Death (herrería) y el conjunto 0.5.
+  - Bastión Faucenegra: Gorn One Eye puesto en Felwood (el Bastión Fauces de Madera
+    está entre Frondavil y Cuna del Invierno); quién suelta el collar de A Lost Memento;
+    The Reliquary of Tyr solo en Method.
   - Falta Sima Ígnea (Ragefire Chasm, 13-18, solo Horda): única dungeon de nivel
     menor a 52 sin cargar (lista de Method y warcraft.wiki.gg).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
