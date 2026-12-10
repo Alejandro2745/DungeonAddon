@@ -20,6 +20,19 @@ ns.L = {
     NO_QUESTS      = "No hay misiones con estos filtros.",
     QUEST_COUNT    = "%d misiones",
     OBJECTIVES_AT  = "Objetivos:",
+    CLICK_HINT     = "Haz clic en una misión para ver cómo hacerla.",
+
+    -- Ficha de misión
+    BACK           = "< Volver",
+    SEC_START      = "Cómo conseguirla",
+    SEC_PREREQ     = "Antes necesitas completar",
+    SEC_CHAIN      = "Cadena de misiones",
+    SEC_OBJECTIVES = "Objetivos",
+    SEC_TURNIN     = "Entrega",
+    SEC_SUMMARY    = "Cómo completarla",
+    NPC_IN         = "%s, en %s",
+    STARTS_ITEM    = "Empieza con el objeto %s (%s). Haz clic derecho sobre él.",
+    CHAIN_THIS     = "(esta misión)",
 
     DUNGEONS       = "Dungeons:",
     LEVELS         = "Niveles %d-%d",

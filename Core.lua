@@ -177,6 +177,7 @@ local function questTitleById(id)
     end
     return "#" .. id
 end
+ns.QuestTitleById = questTitleById
 
 ---------------------------------------------------------------------------
 -- Salida por chat (fases 1-2; la ventana llega en la fase 3)

@@ -88,6 +88,10 @@ local function createQuestRow(parent, index)
     row.wheres:SetPoint("TOPLEFT", 8, -28)
     row.wheres:SetPoint("TOPRIGHT", -8, -28)
     row.wheres:SetJustifyH("LEFT")
+
+    row:SetScript("OnClick", function(self)
+        UI:ShowQuest(self.quest)
+    end)
     return row
 end
 
@@ -200,6 +204,32 @@ function UI:Create()
     self.emptyText:SetText(L.NO_QUESTS)
     self.emptyText:Hide()
 
+    local hint = right:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    hint:SetPoint("BOTTOMRIGHT", questPanel, "TOPRIGHT", -4, 8)
+    hint:SetText(L.CLICK_HINT)
+
+    -- Ficha de misión: ocupa el mismo lugar que la lista.
+    local detail = CreateFrame("Frame", nil, questPanel)
+    detail:SetAllPoints()
+    detail:Hide()
+    self.detail = detail
+
+    local back = CreateFrame("Button", nil, detail, "UIPanelButtonTemplate")
+    back:SetSize(90, 22)
+    back:SetPoint("TOPLEFT", 6, -6)
+    back:SetText(L.BACK)
+    back:SetScript("OnClick", function() UI:HideQuest() end)
+
+    self.detailScroll, self.detailChild = createScroll(detail)
+    self.detailScroll:SetPoint("TOPLEFT", 4, -34)
+    self.detailScroll:SetPoint("BOTTOMRIGHT", -26, 4)
+
+    self.detailText = self.detailChild:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    self.detailText:SetPoint("TOPLEFT", 8, -4)
+    self.detailText:SetPoint("TOPRIGHT", -8, -4)
+    self.detailText:SetJustifyH("LEFT")
+    self.detailText:SetSpacing(3)
+
     self.dungeonRows = {}
     self.questRows = {}
     f:SetScript("OnShow", function() UI:Refresh() end)
@@ -240,6 +270,8 @@ local function isVisible(q)
 end
 
 function UI:RefreshQuests()
+    self.detail:Hide()
+    self.questScroll:Show()
     for _, row in ipairs(self.questRows) do row:Hide() end
     for _, cb in ipairs(self.filters) do cb:SetChecked(ns.db.filters[cb.key]) end
 
@@ -300,6 +332,100 @@ function UI:Refresh()
     end
     self:RefreshDungeons()
     self:RefreshQuests()
+end
+
+---------------------------------------------------------------------------
+-- Ficha de misión
+---------------------------------------------------------------------------
+
+local function section(lines, title)
+    if #lines > 0 then table.insert(lines, " ") end
+    table.insert(lines, ns.Color("title", title))
+end
+
+local function placeText(place)
+    local text = L.NPC_IN:format(place.npc or place.item, place.zone)
+    if place.x and place.y then
+        text = text .. L.COORDS:format(place.x, place.y)
+    end
+    return text
+end
+
+local function buildDetailText(q)
+    local lines = {}
+
+    table.insert(lines, ns.Color("title", ns.QuestTitle(q)))
+    table.insert(lines, L.QUEST_LEVEL:format(q.level or 0) .. "   "
+        .. ns.Color("muted", ns.CategoryLabel(q)))
+
+    section(lines, L.SEC_START)
+    if q.giver then
+        table.insert(lines, placeText(q.giver))
+    end
+    if q.startsFrom then
+        table.insert(lines, L.STARTS_ITEM:format(
+            q.startsFrom.item or q.startsFrom.npc, q.startsFrom.zone))
+    end
+
+    if q.prereq and #q.prereq > 0 then
+        section(lines, L.SEC_PREREQ)
+        for _, id in ipairs(q.prereq) do
+            table.insert(lines, "- " .. ns.QuestTitleById(id))
+        end
+    end
+
+    if q.chain and #q.chain > 1 then
+        section(lines, L.SEC_CHAIN)
+        for i, id in ipairs(q.chain) do
+            local line = ("%d. %s"):format(i, ns.QuestTitleById(id))
+            if id == q.id then
+                line = ns.Color("title", line .. " " .. L.CHAIN_THIS)
+            end
+            table.insert(lines, line)
+        end
+    end
+
+    section(lines, L.SEC_OBJECTIVES)
+    for _, o in ipairs(q.objectives or {}) do
+        table.insert(lines, ns.WhereTag(o.where) .. " " .. o.text)
+        if o.hint then
+            table.insert(lines, "      " .. ns.Color("muted", o.hint))
+        end
+    end
+
+    if q.turnIn then
+        section(lines, L.SEC_TURNIN)
+        table.insert(lines, placeText(q.turnIn))
+    end
+
+    if q.summary then
+        section(lines, L.SEC_SUMMARY)
+        table.insert(lines, q.summary)
+    end
+
+    if not q.verified then
+        table.insert(lines, " ")
+        table.insert(lines, ns.Color("muted", L.UNVERIFIED))
+    end
+
+    return table.concat(lines, "\n")
+end
+
+function UI:ShowQuest(q)
+    if not q then return end
+    self.questScroll:Hide()
+    self.emptyText:Hide()
+    self.detail:Show()
+    -- El ancho se fija antes del texto para que el alto calculado sea correcto.
+    self.detailChild:SetWidth(self.detailScroll:GetWidth())
+    self.detailText:SetText(buildDetailText(q))
+    self.detailChild:SetHeight(self.detailText:GetStringHeight() + 12)
+    self.detailScroll:SetVerticalScroll(0)
+end
+
+function UI:HideQuest()
+    self.detail:Hide()
+    self.questScroll:Show()
 end
 
 ---------------------------------------------------------------------------
