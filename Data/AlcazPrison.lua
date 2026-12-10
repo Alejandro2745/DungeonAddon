@@ -49,10 +49,11 @@ ns.RegisterDungeon{
             chain = { 96335, 96337 },
             objectives = {
                 { text = "Ir a la posada de Moonbrook", where = "elsewhere",
-                  hint = "Westfall; ahí está la Caja de documentos" },
+                  hint = "Westfall, fuera de la dungeon" },
             },
-            summary = "Continuación de The Man in the Iron Chains: te manda a la posada de "
-                .. "Moonbrook, en Westfall. La cadena sigue después con State Secrets.",
+            summary = "Mason Connery te la da DENTRO de la prisión al liberarlo, pero se completa "
+                .. "en la posada de Moonbrook, en Westfall. Recompensa: Caja de documentos. La "
+                .. "cadena sigue después con State Secrets.",
             verified = false,
         },
 
