@@ -44,9 +44,12 @@ Todo tiene `verified = false`.
 
 ## Pendiente de verificar en el juego
 
-- **Stormwind:** la guía de Forever pone a Mathias Shaw en (78.4, 70.7), que es el
-  mapa **moderno** de Stormwind. Las coordenadas de Classic de Wilder Thistlenettle,
-  Shoni the Shilent y Baros Alexston probablemente estén mal.
+- **Stormwind:** el juego usa el mapa 1453 (comprobado), pero con la forma **moderna**
+  de la ciudad: Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
+  (62.6, 34.1). Las coordenadas de Mathias Shaw (78.4, 70.7) son del mapa moderno y
+  deberían servir; las de Classic de Wilder Thistlenettle y Baros Alexston
+  probablemente estén mal. Comprobadas por el usuario: Benedictus, Remington
+  Ridgewell, Brohann, Furen, Shoni y Nikova (patrulla el Casco Antiguo).
 - **IDs de mapa:** todas las zonas de los datos tienen ID. El usuario comprobó en el
   juego: Riverglades 2548, Alterac Mountains 1416 (Dalaran no tiene mapa propio y usa
   este), Darnassus 1457, Azshara 1447, Felwood 1448, Feralas 1444, Swamp of Sorrows
@@ -110,9 +113,10 @@ Todo tiene `verified = false`.
   - Castillo de Colmillo Oscuro: sin coordenadas de NPCs; dónde está el Cuerno de
     Xelthos (pícaro); las dos de paladín viven en Deadmines.lua (una misión solo
     puede estar en una dungeon).
-  - Las Mazmorras de Ventormenta: entrada (42, 58) sin decir si es el mapa moderno o
-    el de Classic de Stormwind (el addon usa primero el moderno, 84); sin coordenadas
-    de NPCs; falta el paso de Baros Alexston (sin ID en las fuentes); niveles que no
+  - Las Mazmorras de Ventormenta: entrada (42, 58) sin comprobar en el juego;
+    faltan coordenadas de Motley Garmason (Los Humedales), Guard Berton
+    (Crestagrana) y Councilman Millstipe (Bosque del Ocaso); falta el paso de Baros
+    Alexston (sin ID en las fuentes); niveles que no
     coinciden con Method (The Fury Runs Deep, The Stockade Riots).
   - Cavernas de Brazanegra: IDs de Method/Wowhead Forever (los 789xx de Warcraft
     Tavern dan 404); entrada (14.5, 14.6) sin decir de qué mapa; sin coordenadas de

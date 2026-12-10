@@ -62,7 +62,7 @@ ns.RegisterDungeon{
             title = "Underground Assault",
             level = 15,
             faction = "Alliance",
-            giver = { npc = "Shoni the Shilent", zone = "Stormwind", x = 55.5, y = 12.5 },
+            giver = { npc = "Shoni the Shilent", zone = "Stormwind", x = 62.6, y = 34.1 },
             objectives = {
                 { text = "Gnoam Sprecklesprocket", where = "inside",
                   hint = "Lo suelta la Trituradora de Sneed (primer jefe mecánico)" },

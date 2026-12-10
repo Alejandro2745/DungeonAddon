@@ -43,12 +43,12 @@ ns.RegisterDungeon{
             title = "The Color of Blood",
             level = 22,
             faction = "Alliance",
-            giver = { npc = "Nikova Raskol", zone = "Stormwind" },
+            giver = { npc = "Nikova Raskol", zone = "Stormwind", x = 73.2, y = 55.4 },
             objectives = {
                 { text = "10 Pañuelos de lana rojos", where = "inside",
                   hint = "Los sueltan los Defias de adentro (Method solo los da en Dextren Ward y Bazil Thredd)" },
             },
-            summary = "Nikova está en el Casco Antiguo de Stormwind. Se puede compartir.",
+            summary = "Nikova patrulla el Casco Antiguo de Stormwind; la coordenada es solo un punto de su recorrido. Se puede compartir.",
             verified = false,
         },
         {

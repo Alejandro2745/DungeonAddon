@@ -7,7 +7,7 @@ local L = ns.L
 -- suyo con el campo mapID (usa /da pos para verlo).
 local ZONE_MAPS = {
     ["Westfall"]   = { 52, 1436 },
-    ["Stormwind"]  = { 84, 1453 },
+    ["Stormwind"]  = { 1453 },   -- comprobado en el juego
     ["Dun Morogh"] = { 27, 1426 },
     ["Ironforge"]  = { 87, 1455 },
     ["Redridge"]   = { 49, 1433 },

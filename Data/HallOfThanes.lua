@@ -18,8 +18,9 @@ ns.RegisterDungeon{
                 "señores feudales", "senores feudales", "hall of thanes", "thanes" },
     minLevel = 13,
     maxLevel = 20,
-    -- Zona sellada bajo el Alto Trono de Ironforge; sin coordenadas en las fuentes.
-    entrance = { npc = "Bajo el Alto Trono", zone = "Ironforge" },
+    -- Zona sellada bajo el Alto Trono de Ironforge. La coordenada es la entrada al
+    -- sótano (comprobada en el juego); el salón está más abajo.
+    entrance = { npc = "Entrada al sótano del Alto Trono", zone = "Ironforge", x = 44.4, y = 51.9 },
 
     quests = {
         -- General (Method dice que la Horda también puede hacerlas)
@@ -74,7 +75,7 @@ ns.RegisterDungeon{
             level = 9,
             faction = "Alliance",
             giver = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5 },
-            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge" },
+            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             prereq = { 96390, 96391 },
             chain = { 96390, 96391, 96393 },
             chainSteps = {
@@ -96,7 +97,7 @@ ns.RegisterDungeon{
             level = 9,
             faction = "Alliance",
             startsFrom = { item = "Tratado de Entendimiento", zone = "Salón de los Señores Feudales" },
-            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge" },
+            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             objectives = {
                 { text = "Llevar el Tratado al Rey Magni", where = "elsewhere",
                   hint = "En Ironforge" },

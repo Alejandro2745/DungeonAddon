@@ -121,7 +121,7 @@ ns.RegisterDungeon{
             title = "Into The Temple of Atal'Hakkar",
             level = 41,
             faction = "Alliance",
-            giver = { npc = "Brohann Caskbelly", zone = "Stormwind" },
+            giver = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4 },
             prereq = { 1448 },
             objectives = {
                 { text = "10 Tablillas atal'ai", where = "both",

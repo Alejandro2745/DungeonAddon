@@ -81,7 +81,7 @@ ns.RegisterDungeon{
             title = "Bring the Light",
             level = 39,
             faction = "Alliance",
-            giver = { npc = "Archbishop Benedictus", zone = "Stormwind" },
+            giver = { npc = "Archbishop Benedictus", zone = "Stormwind", x = 50.3, y = 45.4 },
             objectives = {
                 { text = "Matar a Amnennar the Coldbringer", where = "inside", hint = "El último jefe" },
             },

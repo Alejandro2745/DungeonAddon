@@ -96,7 +96,7 @@ ns.RegisterDungeon{
             level = 20,
             faction = "Alliance",
             classes = { "WARRIOR" },
-            giver = { npc = "Furen Longbeard", zone = "Stormwind" },
+            giver = { npc = "Furen Longbeard", zone = "Stormwind", x = 64.6, y = 37.2 },
             objectives = {
                 { text = "Vial de flogisto", where = "inside", hint = "Lo suelta Roogug, el primer jefe" },
                 { text = "Cuerno galvanizado", where = "elsewhere",

@@ -85,7 +85,7 @@ ns.RegisterDungeon{
             title = "Gnogaine",
             level = 20,
             faction = "Alliance",
-            giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh" },
+            giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh", x = 45.9, y = 49.4 },
             prereq = { 2927 },
             chain = { 2927, 2926, 2962 },
             chainSteps = {
@@ -104,7 +104,7 @@ ns.RegisterDungeon{
             title = "The Only Cure is More Green Glow",
             level = 20,
             faction = "Alliance",
-            giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh" },
+            giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh", x = 45.9, y = 49.4 },
             prereq = { 2926 },
             chain = { 2927, 2926, 2962 },
             objectives = {

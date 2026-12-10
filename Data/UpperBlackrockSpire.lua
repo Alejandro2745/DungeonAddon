@@ -97,7 +97,7 @@ ns.RegisterDungeon{
             giver = { npc = "Mayara Brightwing", zone = "Burning Steppes" },
             chain = { 4766, 4764, 4765 },
             chainSteps = {
-                [4766] = { npc = "Count Remington Ridgewell", zone = "Stormwind", note = "Mayara Brightwing (opcional): ve a la Vigilia de Morgan" },
+                [4766] = { npc = "Count Remington Ridgewell", zone = "Stormwind", x = 76.9, y = 47.8, note = "Mayara Brightwing (opcional): ve a la Vigilia de Morgan" },
                 [4765] = { npc = "Mayara Brightwing", zone = "Burning Steppes", note = "Delivery to Ridgewell: lleva el broche a Stormwind" },
             },
             objectives = {
