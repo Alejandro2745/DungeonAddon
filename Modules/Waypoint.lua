@@ -18,6 +18,9 @@ local ZONE_MAPS = {
     ["Dustwallow Marsh"] = { 70, 1445 },
     ["Orgrimmar"]  = { 85, 1454 },
     ["Moonglade"]  = { 80, 1450 },
+    ["Tirisfal Glades"]   = { 18, 1420 },
+    ["Silverpine Forest"] = { 21, 1421 },
+    ["Undercity"]  = { 90, 1458 },
 }
 
 function ns.ResolveMapID(place)

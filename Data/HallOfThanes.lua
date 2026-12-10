@@ -1,0 +1,109 @@
+-- Salón de los Señores Feudales (Hall of Thanes) - Ironforge antigua
+-- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (hall-of-thanes-quests,
+-- IDs de forever.warcraftdb.com) y Method (wow-forever/dungeons/hall-of-thanes,
+-- actualizada el 17 de noviembre de 2026). Los IDs coinciden en las dos.
+-- - El nombre en español es el que usa el usuario; falta ver cómo lo llama el cliente.
+-- - Única coordenada: Earthseer Farsen (Warcraft Tavern). La entrada no tiene.
+-- - Horda: Warcraft Tavern dice que no tiene misiones; Method dice que puede hacer
+--   The Restless Dead y An Ancient Grudge. Esas dos quedan sin facción.
+--
+-- Jefes en orden: Faldrim Anvilmar, Magmatus, Plunder y Durgen Dirgehammer (en el
+-- Relicario de los Reyes, al final).
+local _, ns = ...
+
+ns.RegisterDungeon{
+    key = "thanes",
+    name = "Salón de los Señores Feudales",
+    aliases = { "salon de los señores feudales", "salón de los señores feudales",
+                "señores feudales", "senores feudales", "hall of thanes", "thanes" },
+    minLevel = 13,
+    maxLevel = 20,
+    -- Zona sellada bajo el Alto Trono de Ironforge; sin coordenadas en las fuentes.
+    entrance = { npc = "Bajo el Alto Trono", zone = "Ironforge" },
+
+    quests = {
+        -- General (Method dice que la Horda también puede hacerlas)
+        {
+            id = 96394,
+            title = "The Restless Dead",
+            level = 10,
+            giver = { npc = "Afadra Dunwall", zone = "Salón de los Señores Feudales" },
+            objectives = {
+                { text = "Matar 15 Apariciones enfurecidas", where = "inside",
+                  hint = "Fantasmas de las primeras salas" },
+                { text = "Matar 10 Almas atormentadas", where = "inside",
+                  hint = "Fantasmas de las primeras salas" },
+            },
+            summary = "Afadra está adentro, subiendo unas escaleras al principio. Se entrega a "
+                .. "ella misma. Warcraft Tavern la marca solo para Alianza; Method dice que "
+                .. "la Horda también puede hacerla. Se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 96395,
+            title = "An Ancient Grudge",
+            level = 10,
+            giver = { npc = "Ghostly Attendant", zone = "Salón de los Señores Feudales" },
+            objectives = {
+                { text = "Derrotar a Faldrim Anvilmar", where = "inside", hint = "El primer jefe" },
+            },
+            summary = "El Asistente fantasmal está en la segunda sala. Se puede entregar a la "
+                .. "salida. Warcraft Tavern la marca solo para Alianza; Method dice que la "
+                .. "Horda también puede hacerla. Se puede compartir.",
+            verified = false,
+        },
+
+        -- Alianza
+        {
+            id = 96403,
+            title = "Important Heirlooms",
+            level = 10,
+            faction = "Alliance",
+            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside" },
+            objectives = {
+                { text = "8 Reliquias enanas", where = "inside",
+                  hint = "En plataformas elevadas con velas, en los pasillos de toda la dungeon" },
+            },
+            summary = "Thom Filch está AFUERA, junto al puente que lleva a la entrada. Se "
+                .. "entrega a él mismo. Se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 96393,
+            title = "Old Ironforge Incursion",
+            level = 9,
+            faction = "Alliance",
+            giver = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5 },
+            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge" },
+            prereq = { 96390, 96391 },
+            chain = { 96390, 96391, 96393 },
+            chainSteps = {
+                [96390] = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5,
+                            note = "Nip 'Em in the Bud: matar 10 Espías Hierro Negro cerca de (76.7, 60.7)" },
+                [96391] = { note = "Underground Map: usa el Mapa Hierro Negro que suelta un espía y vuelve con Farsen" },
+            },
+            objectives = {
+                { text = "Cabeza de Durgen Dirgehammer", where = "inside",
+                  hint = "La suelta Durgen Dirgehammer, el último jefe" },
+            },
+            summary = "Farsen está en la Cantera de Gol'Bolar (Dun Morogh). Se entrega al Rey "
+                .. "Magni en Ironforge. Se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 98423,
+            title = "The Treaty of Understanding",
+            level = 9,
+            faction = "Alliance",
+            startsFrom = { item = "Tratado de Entendimiento", zone = "Salón de los Señores Feudales" },
+            turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge" },
+            objectives = {
+                { text = "Llevar el Tratado al Rey Magni", where = "elsewhere",
+                  hint = "En Ironforge" },
+            },
+            summary = "Empieza en la tablilla del Tratado, detrás de una puerta de bóveda en la "
+                .. "sala del último jefe. No se puede compartir.",
+            verified = false,
+        },
+    },
+}

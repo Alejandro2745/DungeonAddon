@@ -10,6 +10,8 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); coordenadas de Classic |
 | Maraudon | `Data/Maraudon.lua` | `mara` | 13 | Guía de Forever basada en Classic (no estaba en la beta) |
 | Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
+| Salón de los Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
+| Ruinas de Lordaeron | `Data/RuinsOfLordaeron.lua` | `rol` | 10 | Exclusiva de Forever (warcraft.wiki.gg, Method) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -20,6 +22,9 @@ Todo tiene `verified = false`.
   mapa **moderno** de Stormwind. Las coordenadas de Classic de Wilder Thistlenettle,
   Shoni the Shilent y Baros Alexston probablemente estén mal.
 - **Mapas sin ID conocido:** Dalaran (Archmage Lan'dalock). El botón de mapa avisa.
+- **IDs de mapa de memoria:** Tirisfal Glades (18/1420), Silverpine Forest (21/1421)
+  y Undercity (90/1458). Las coordenadas de Ruinas de Lordaeron son de la wiki en
+  mapas de Forever (Stormwind y Entrañas pueden no coincidir con el mapa del juego).
 - **Sin coordenadas:** Talendria, Keeper Marandis, Vark Battlescar, Selendra,
   Archmage Tervosh, Uthel'nay, Wiley the Black, Traidor Defias, Alba Fairmoon,
   Woodwyrd, Olana Brighthoof, Lumina Windsinger. **Todo el Templo Sumergido**
@@ -41,6 +46,11 @@ Todo tiene `verified = false`.
   - Templo Sumergido: `level` es el nivel requerido de la guía; rango 50-60 según
     la guía (parece alto para misiones de nivel 38-50).
   - Si las misiones de clase del templo tienen facción en Forever.
+  - Salón de los Señores Feudales: nombre en español del cliente; si la Horda puede
+    hacer The Restless Dead y An Ancient Grudge (Method sí, Warcraft Tavern no).
+  - Ruinas de Lordaeron: nivel de las misiones (wiki 21-22, Method 16); qué enemigos
+    sueltan las Extremidades intactas; qué completa A Frightened Request; IDs de
+    Remember That I Love You (2) y Unending Torment (2-5).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después

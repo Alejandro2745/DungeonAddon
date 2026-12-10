@@ -17,3 +17,5 @@ Data\Deadmines.lua
 Data\Maraudon.lua
 Data\AlcazPrison.lua
 Data\SunkenTemple.lua
+Data\HallOfThanes.lua
+Data\RuinsOfLordaeron.lua
