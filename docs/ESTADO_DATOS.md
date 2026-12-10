@@ -51,7 +51,8 @@ Todo tiene `verified = false`.
   juego: Riverglades 2548, Alterac Mountains 1416 (Dalaran no tiene mapa propio y usa
   este), Darnassus 1457, Azshara 1447, Felwood 1448, Feralas 1444, Swamp of Sorrows
   1435, Tanaris 1446, The Hinterlands 1425, Thunder Bluff 1456, Un'Goro Crater 1449,
-  Western Plaguelands 1422 y Tirisfal Glades 1420; también confirmó Silverpine Forest,
+  Western Plaguelands 1422, Tirisfal Glades 1420, Blasted Lands 1419, Searing Gorge
+  1427, Duskwood 1431 y Eastern Plaguelands 1423; también confirmó Silverpine Forest,
   Undercity, Stranglethorn Vale, Hillsbrad Foothills, Mulgore y The Barrens. Las
   coordenadas de Ruinas de Lordaeron son de la wiki en mapas de Forever (Stormwind y
   Entrañas pueden no coincidir con el mapa del juego).

@@ -44,6 +44,10 @@ local ZONE_MAPS = {
     ["Wetlands"]            = { 1437 },
     ["Arathi Highlands"]    = { 1417 },
     ["Burning Steppes"]     = { 1428 },   -- de memoria, sin comprobar
+    ["Blasted Lands"]       = { 1419 },
+    ["Searing Gorge"]       = { 1427 },
+    ["Duskwood"]            = { 1431 },
+    ["Eastern Plaguelands"] = { 1423 },
 }
 
 function ns.ResolveMapID(place)
