@@ -41,6 +41,8 @@ local ZONE_MAPS = {
     ["Un'Goro Crater"]      = { 1449 },
     ["Western Plaguelands"] = { 1422 },
     ["Badlands"]            = { 1418 },   -- de memoria, sin comprobar
+    ["Wetlands"]            = { 1437 },   -- de memoria, sin comprobar
+    ["Arathi Highlands"]    = { 1417 },   -- de memoria, sin comprobar
 }
 
 function ns.ResolveMapID(place)

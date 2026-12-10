@@ -29,3 +29,4 @@ Data\WailingCaverns.lua
 Data\ShadowfangKeep.lua
 Data\Stockade.lua
 Data\BlackfathomDeeps.lua
+Data\ExcavationSite.lua
