@@ -33,6 +33,20 @@ ns.L = {
     NPC_IN         = "%s, en %s",
     STARTS_ITEM    = "Empieza con el objeto %s (%s). Haz clic derecho sobre él.",
     CHAIN_THIS     = "(esta misión)",
+    STATUS_LINE    = "Estado: %s",
+
+    -- Estado del personaje
+    FILTER_MINE      = "Solo para mi clase y facción",
+    FILTER_HIDE_DONE = "Ocultar completadas",
+    STATUS_DONE      = "Completada",
+    STATUS_ACTIVE    = "En tu registro",
+    STATUS_LOCKED    = "Falta la misión previa",
+    STATUS_AVAILABLE = "Disponible",
+    STATUS_NOT_FOR_YOU = "No es para tu personaje",
+    TAG_DONE         = "(hecha)",
+    TAG_ACTIVE       = "(en tu registro)",
+    TAG_TODO         = "(pendiente)",
+    DONE_COUNT       = "%d/%d hechas",
 
     DUNGEONS       = "Dungeons:",
     LEVELS         = "Niveles %d-%d",

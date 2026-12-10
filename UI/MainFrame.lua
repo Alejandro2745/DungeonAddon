@@ -86,8 +86,12 @@ local function createQuestRow(parent, index)
 
     row.wheres = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     row.wheres:SetPoint("TOPLEFT", 8, -28)
-    row.wheres:SetPoint("TOPRIGHT", -8, -28)
+    row.wheres:SetPoint("TOPRIGHT", -170, -28)
     row.wheres:SetJustifyH("LEFT")
+
+    row.status = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.status:SetPoint("TOPRIGHT", -8, -28)
+    row.status:SetJustifyH("RIGHT")
 
     row:SetScript("OnClick", function(self)
         UI:ShowQuest(self.quest)
@@ -190,8 +194,16 @@ function UI:Create()
         anchor, anchorPoint, gap = cb.label, "RIGHT", 14
     end
 
+    -- Segunda fila: filtros según el personaje.
+    local mine = createFilter(right, "mine", L.FILTER_MINE)
+    mine:SetPoint("TOPLEFT", filtersLabel, "BOTTOMLEFT", -4, -6)
+    table.insert(self.filters, mine)
+    local hideDone = createFilter(right, "hideDone", L.FILTER_HIDE_DONE)
+    hideDone:SetPoint("LEFT", mine.label, "RIGHT", 14, 0)
+    table.insert(self.filters, hideDone)
+
     local questPanel = CreateFrame("Frame", nil, right)
-    questPanel:SetPoint("TOPLEFT", 0, -78)
+    questPanel:SetPoint("TOPLEFT", 0, -104)
     questPanel:SetPoint("BOTTOMRIGHT", 0, 0)
     addBackground(questPanel)
 
@@ -205,7 +217,7 @@ function UI:Create()
     self.emptyText:Hide()
 
     local hint = right:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    hint:SetPoint("BOTTOMRIGHT", questPanel, "TOPRIGHT", -4, 8)
+    hint:SetPoint("TOPRIGHT", right, "TOPRIGHT", -4, -6)
     hint:SetText(L.CLICK_HINT)
 
     -- Ficha de misión: ocupa el mismo lugar que la lista.
@@ -256,8 +268,16 @@ function UI:RefreshDungeons()
         row:SetPoint("TOPLEFT", 0, -y)
         row:SetPoint("TOPRIGHT", 0, -y)
         row.name:SetText(d.name)
+        -- Cuenta solo las misiones que este personaje puede hacer.
+        local total, done = 0, 0
+        for _, q in ipairs(d.quests) do
+            if ns.CanDoQuest(q) then
+                total = total + 1
+                if ns.QuestStatus(q.id) == "done" then done = done + 1 end
+            end
+        end
         row.info:SetText(L.LEVELS:format(d.minLevel, d.maxLevel)
-            .. "  ·  " .. L.QUEST_COUNT:format(#d.quests))
+            .. "  ·  " .. L.DONE_COUNT:format(done, total))
         row.selected:SetShown(d.key == self.selectedKey)
         row:Show()
         y = y + DUNGEON_ROW_H
@@ -266,12 +286,21 @@ function UI:RefreshDungeons()
 end
 
 local function isVisible(q)
-    return ns.db.filters[ns.QuestCategory(q)]
+    local filters = ns.db.filters
+    if not filters[ns.QuestCategory(q)] then return false end
+    if filters.mine and not ns.CanDoQuest(q) then return false end
+    if filters.hideDone and ns.QuestStatus(q.id) == "done" then return false end
+    return true
 end
 
-function UI:RefreshQuests()
-    self.detail:Hide()
-    self.questScroll:Show()
+-- keepView: true cuando se actualiza por un evento del juego, para no
+-- cerrar la ficha abierta ni mover el scroll.
+function UI:RefreshQuests(keepView)
+    if not keepView then
+        self.currentQuest = nil
+        self.detail:Hide()
+        self.questScroll:Show()
+    end
     for _, row in ipairs(self.questRows) do row:Hide() end
     for _, cb in ipairs(self.filters) do cb:SetChecked(ns.db.filters[cb.key]) end
 
@@ -312,16 +341,23 @@ function UI:RefreshQuests()
                 table.insert(tags, ns.WhereTag(w))
             end
             row.wheres:SetText(L.OBJECTIVES_AT .. " " .. table.concat(tags, " "))
+            row.status:SetText(ns.QuestStatusText(q))
             row:Show()
             y = y + QUEST_ROW_H
         end
     end
     self.questChild:SetHeight(math.max(y, 1))
-    self.questScroll:SetVerticalScroll(0)
-    self.emptyText:SetShown(shown == 0)
+    if not keepView then
+        self.questScroll:SetVerticalScroll(0)
+    end
+    self.emptyText:SetShown(shown == 0 and not self.detail:IsShown())
+
+    local ids = {}
+    for _, q in ipairs(d.quests) do table.insert(ids, q.id) end
+    ns.RequestQuestData(ids)
 end
 
-function UI:Refresh()
+function UI:Refresh(keepView)
     if not self.selectedKey then
         local last = ns.db.lastDungeon
         if last and ns.dungeons[last] then
@@ -331,8 +367,29 @@ function UI:Refresh()
         end
     end
     self:RefreshDungeons()
-    self:RefreshQuests()
+    self:RefreshQuests(keepView)
+    if keepView and self.currentQuest then
+        self:RenderQuest(self.currentQuest, true)
+    end
 end
+
+-- Actualiza la ventana poco después de un evento, agrupando varios seguidos.
+function UI:ScheduleRefresh()
+    if self.refreshPending or not (self.frame and self.frame:IsShown()) then return end
+    self.refreshPending = true
+    C_Timer.After(0.5, function()
+        self.refreshPending = false
+        if self.frame:IsShown() then self:Refresh(true) end
+    end)
+end
+
+local events = CreateFrame("Frame")
+for _, event in ipairs({
+    "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED", "QUEST_DATA_LOAD_RESULT",
+}) do
+    events:RegisterEvent(event)
+end
+events:SetScript("OnEvent", function() UI:ScheduleRefresh() end)
 
 ---------------------------------------------------------------------------
 -- Ficha de misión
@@ -357,6 +414,7 @@ local function buildDetailText(q)
     table.insert(lines, ns.Color("title", ns.QuestTitle(q)))
     table.insert(lines, L.QUEST_LEVEL:format(q.level or 0) .. "   "
         .. ns.Color("muted", ns.CategoryLabel(q)))
+    table.insert(lines, L.STATUS_LINE:format(ns.QuestStatusText(q)))
 
     section(lines, L.SEC_START)
     if q.giver then
@@ -370,7 +428,7 @@ local function buildDetailText(q)
     if q.prereq and #q.prereq > 0 then
         section(lines, L.SEC_PREREQ)
         for _, id in ipairs(q.prereq) do
-            table.insert(lines, "- " .. ns.QuestTitleById(id))
+            table.insert(lines, "- " .. ns.QuestTitleById(id) .. " " .. ns.StatusTag(id))
         end
     end
 
@@ -381,7 +439,7 @@ local function buildDetailText(q)
             if id == q.id then
                 line = ns.Color("title", line .. " " .. L.CHAIN_THIS)
             end
-            table.insert(lines, line)
+            table.insert(lines, line .. " " .. ns.StatusTag(id))
         end
     end
 
@@ -411,8 +469,8 @@ local function buildDetailText(q)
     return table.concat(lines, "\n")
 end
 
-function UI:ShowQuest(q)
-    if not q then return end
+-- Dibuja la ficha. keepScroll: no volver arriba (actualización por evento).
+function UI:RenderQuest(q, keepScroll)
     self.questScroll:Hide()
     self.emptyText:Hide()
     self.detail:Show()
@@ -420,10 +478,24 @@ function UI:ShowQuest(q)
     self.detailChild:SetWidth(self.detailScroll:GetWidth())
     self.detailText:SetText(buildDetailText(q))
     self.detailChild:SetHeight(self.detailText:GetStringHeight() + 12)
-    self.detailScroll:SetVerticalScroll(0)
+    if not keepScroll then
+        self.detailScroll:SetVerticalScroll(0)
+    end
+end
+
+function UI:ShowQuest(q)
+    if not q then return end
+    self.currentQuest = q
+    self:RenderQuest(q, false)
+
+    local ids = {}
+    for _, id in ipairs(q.prereq or {}) do table.insert(ids, id) end
+    for _, id in ipairs(q.chain or {}) do table.insert(ids, id) end
+    ns.RequestQuestData(ids)
 end
 
 function UI:HideQuest()
+    self.currentQuest = nil
     self.detail:Hide()
     self.questScroll:Show()
 end

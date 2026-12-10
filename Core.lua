@@ -110,6 +110,69 @@ function ns.QuestCategory(q)
     return "general"
 end
 
+---------------------------------------------------------------------------
+-- Estado del jugador
+---------------------------------------------------------------------------
+
+-- Si la clase y facción del personaje pueden hacer la misión.
+function ns.CanDoQuest(q)
+    if q.faction and q.faction ~= UnitFactionGroup("player") then
+        return false
+    end
+    if q.classes then
+        local _, playerClass = UnitClass("player")
+        for _, c in ipairs(q.classes) do
+            if c == playerClass then return true end
+        end
+        return false
+    end
+    return true
+end
+
+-- "done" (completada), "active" (en tu registro) o "todo".
+function ns.QuestStatus(id)
+    if C_QuestLog.IsQuestFlaggedCompleted(id) then return "done" end
+    if C_QuestLog.GetLogIndexForQuestID(id) then return "active" end
+    return "todo"
+end
+
+function ns.PrereqsMet(q)
+    for _, id in ipairs(q.prereq or {}) do
+        if ns.QuestStatus(id) ~= "done" then return false end
+    end
+    return true
+end
+
+-- Texto de estado con color para la lista y la ficha.
+function ns.QuestStatusText(q)
+    if not ns.CanDoQuest(q) then return color("muted", L.STATUS_NOT_FOR_YOU) end
+    local status = ns.QuestStatus(q.id)
+    if status == "done" then return color("inside", L.STATUS_DONE) end
+    if status == "active" then return color("title", L.STATUS_ACTIVE) end
+    if not ns.PrereqsMet(q) then return color("outside", L.STATUS_LOCKED) end
+    return L.STATUS_AVAILABLE
+end
+
+-- Etiqueta corta para pasos de cadena y requisitos.
+function ns.StatusTag(id)
+    local status = ns.QuestStatus(id)
+    if status == "done" then return color("inside", L.TAG_DONE) end
+    if status == "active" then return color("title", L.TAG_ACTIVE) end
+    return color("muted", L.TAG_TODO)
+end
+
+-- Pide al juego los datos de misiones cuyo nombre aún no conoce.
+-- Cuando llegan, se dispara QUEST_DATA_LOAD_RESULT.
+function ns.RequestQuestData(ids)
+    if not C_QuestLog.RequestLoadQuestByID then return end
+    for _, id in ipairs(ids) do
+        local title = C_QuestLog.GetTitleForQuestID(id)
+        if not title or title == "" then
+            C_QuestLog.RequestLoadQuestByID(id)
+        end
+    end
+end
+
 local function className(token)
     if LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[token] then
         return LOCALIZED_CLASS_NAMES_MALE[token]
@@ -290,7 +353,11 @@ frame:SetScript("OnEvent", function(self, event, name)
     if name ~= ADDON then return end
     DungeonAddonDB = DungeonAddonDB or {}
     ns.db = DungeonAddonDB
-    ns.db.filters = ns.db.filters or { general = true, class = true, faction = true }
+    ns.db.filters = ns.db.filters or {}
+    local defaults = { general = true, class = true, faction = true, mine = true, hideDone = false }
+    for key, value in pairs(defaults) do
+        if ns.db.filters[key] == nil then ns.db.filters[key] = value end
+    end
     ns.Print(L.LOADED)
     self:UnregisterEvent("ADDON_LOADED")
 end)
