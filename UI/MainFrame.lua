@@ -279,11 +279,28 @@ function UI:Create()
     self.detailScroll:SetPoint("TOPLEFT", 4, -34)
     self.detailScroll:SetPoint("BOTTOMRIGHT", -26, 4)
 
-    self.detailText = self.detailChild:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    self.detailText:SetPoint("TOPLEFT", 8, -4)
-    self.detailText:SetPoint("TOPRIGHT", -8, -4)
-    self.detailText:SetJustifyH("LEFT")
-    self.detailText:SetSpacing(3)
+    -- La ficha tiene tres partes: texto de arriba, pasos de la cadena
+    -- (clickeables) y texto de abajo.
+    local function detailFontString()
+        local fs = self.detailChild:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        fs:SetJustifyH("LEFT")
+        fs:SetSpacing(3)
+        return fs
+    end
+
+    self.detailTop = detailFontString()
+    self.detailTop:SetPoint("TOPLEFT", 8, -4)
+    self.detailTop:SetPoint("TOPRIGHT", -8, -4)
+
+    self.chainFrame = CreateFrame("Frame", nil, self.detailChild)
+    self.chainFrame:SetPoint("TOPLEFT", self.detailTop, "BOTTOMLEFT", 0, -4)
+    self.chainFrame:SetPoint("TOPRIGHT", self.detailTop, "BOTTOMRIGHT", 0, -4)
+    self.chainFrame:SetHeight(1)
+    self.chainRows = {}
+
+    self.detailBottom = detailFontString()
+    self.detailBottom:SetPoint("TOPLEFT", self.chainFrame, "BOTTOMLEFT", 0, -10)
+    self.detailBottom:SetPoint("TOPRIGHT", self.chainFrame, "BOTTOMRIGHT", 0, -10)
 
     self.dungeonRows = {}
     self.questRows = {}
@@ -480,7 +497,29 @@ local function chainStep(q, id)
     end
 end
 
-local function buildDetailText(q)
+-- Quién da un paso de la cadena: chainSteps de la misión o, si el paso es una
+-- misión que el addon ya conoce, quien la da según sus propios datos.
+local function stepPlace(q, id)
+    local step = q.chainSteps and q.chainSteps[id]
+    if step and (step.npc or step.item) then return step end
+    local other = ns.quests[id]
+    if other then return other.giver or other.startsFrom end
+end
+
+local function stepNote(q, id)
+    local step = q.chainSteps and q.chainSteps[id]
+    if step and step.note then return step.note end
+    return q.chainNotes and q.chainNotes[id]
+end
+
+-- Primer paso de la cadena que aún no está completado.
+local function nextStep(q)
+    for _, id in ipairs(q.chain or {}) do
+        if ns.QuestStatus(id) ~= "done" then return id end
+    end
+end
+
+local function buildTopText(q)
     local lines = {}
 
     table.insert(lines, ns.Color("title", ns.QuestTitle(q)))
@@ -509,18 +548,14 @@ local function buildDetailText(q)
 
     if q.chain and #q.chain > 1 then
         section(lines, L.SEC_CHAIN)
-        local notes = q.chainNotes or {}
-        for i, id in ipairs(q.chain) do
-            local line = ("%d. %s"):format(i, ns.QuestTitleById(id))
-            if id == q.id then
-                line = ns.Color("title", line .. " " .. L.CHAIN_THIS)
-            end
-            table.insert(lines, line .. " " .. ns.StatusTag(id))
-            if notes[id] then
-                table.insert(lines, "      " .. ns.Color("muted", notes[id]))
-            end
-        end
+        table.insert(lines, ns.Color("muted", L.CHAIN_CLICK))
     end
+
+    return table.concat(lines, "\n")
+end
+
+local function buildBottomText(q)
+    local lines = {}
 
     section(lines, L.SEC_OBJECTIVES)
     for _, o in ipairs(q.objectives or {}) do
@@ -548,6 +583,137 @@ local function buildDetailText(q)
     return table.concat(lines, "\n")
 end
 
+---------------------------------------------------------------------------
+-- Pasos de la cadena: cada uno se despliega para ver dónde se consigue
+---------------------------------------------------------------------------
+
+local CHAIN_HEADER_H = 20
+
+local function createChainRow(parent)
+    local row = CreateFrame("Frame", nil, parent)
+
+    row.header = CreateFrame("Button", nil, row)
+    row.header:SetPoint("TOPLEFT")
+    row.header:SetPoint("TOPRIGHT")
+    row.header:SetHeight(CHAIN_HEADER_H)
+
+    local hl = row.header:CreateTexture(nil, "HIGHLIGHT")
+    hl:SetAllPoints()
+    hl:SetColorTexture(1, 1, 1, 0.08)
+
+    row.arrow = row.header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    row.arrow:SetPoint("RIGHT", -6, 0)
+
+    row.label = row.header:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    row.label:SetPoint("LEFT", 4, 0)
+    row.label:SetPoint("RIGHT", row.arrow, "LEFT", -6, 0)
+    row.label:SetJustifyH("LEFT")
+    row.label:SetWordWrap(false)
+
+    row.info = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.info:SetPoint("TOPLEFT", row.header, "BOTTOMLEFT", 22, -2)
+    row.info:SetPoint("TOPRIGHT", row.header, "BOTTOMRIGHT", -8, -2)
+    row.info:SetJustifyH("LEFT")
+    row.info:SetSpacing(2)
+
+    row.mapButton = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
+    row.mapButton:SetSize(140, 20)
+    row.mapButton:SetPoint("TOPLEFT", row.info, "BOTTOMLEFT", 0, -4)
+    row.mapButton:SetText(L.MAP_STEP)
+    row.mapButton:SetScript("OnClick", function()
+        if row.place then ns.SetWaypoint(row.place, row.place.npc or row.place.item) end
+    end)
+
+    row.header:SetScript("OnClick", function()
+        UI:ToggleChainStep(row.questID)
+    end)
+    return row
+end
+
+-- Arma las filas de la cadena y devuelve su alto total.
+function UI:LayoutChain(q)
+    for _, row in ipairs(self.chainRows) do row:Hide() end
+    if not q.chain or #q.chain < 2 then
+        self.chainFrame:SetHeight(1)
+        return 1
+    end
+
+    local nextId = nextStep(q)
+    local y = 0
+    for i, id in ipairs(q.chain) do
+        local row = self.chainRows[i]
+        if not row then
+            row = createChainRow(self.chainFrame)
+            self.chainRows[i] = row
+        end
+        row.questID = id
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", 0, -y)
+        row:SetPoint("TOPRIGHT", 0, -y)
+
+        local label = ("%d. %s"):format(i, ns.QuestTitleById(id))
+        if id == q.id then
+            label = ns.Color("title", label .. " " .. L.CHAIN_THIS)
+        end
+        label = label .. " " .. ns.StatusTag(id)
+        if id == nextId and id ~= q.id then
+            label = label .. " " .. ns.Color("outside", L.CHAIN_NEXT)
+        end
+        row.label:SetText(label)
+
+        local expanded = (self.expandedStep == id)
+        row.arrow:SetText(expanded and "-" or "+")
+
+        local height = CHAIN_HEADER_H
+        if expanded then
+            local place = stepPlace(q, id)
+            local note = stepNote(q, id)
+            local info = {}
+            if place then
+                local text = L.STEP_GIVER:format(place.npc or place.item, place.zone)
+                if place.x and place.y then
+                    text = text .. L.COORDS:format(place.x, place.y)
+                end
+                table.insert(info, text)
+            else
+                table.insert(info, ns.Color("muted", L.STEP_NO_DATA))
+            end
+            if note then table.insert(info, ns.Color("muted", note)) end
+            row.info:SetText(table.concat(info, "\n"))
+            row.info:Show()
+            height = height + 2 + row.info:GetStringHeight()
+
+            row.place = place
+            if ns.CanWaypoint(place) then
+                row.mapButton:Show()
+                height = height + 4 + 20
+            else
+                row.mapButton:Hide()
+            end
+            height = height + 6
+        else
+            row.info:Hide()
+            row.mapButton:Hide()
+            row.place = nil
+        end
+
+        row:SetHeight(height)
+        row:Show()
+        y = y + height
+    end
+    self.chainFrame:SetHeight(math.max(y, 1))
+    return y
+end
+
+function UI:ToggleChainStep(id)
+    if self.expandedStep == id then
+        self.expandedStep = nil
+    else
+        self.expandedStep = id
+    end
+    if self.currentQuest then self:RenderQuest(self.currentQuest, true) end
+end
+
 -- Dibuja la ficha. keepScroll: no volver arriba (actualización por evento).
 function UI:RenderQuest(q, keepScroll)
     self.questScroll:Hide()
@@ -555,8 +721,11 @@ function UI:RenderQuest(q, keepScroll)
     self.detail:Show()
     -- El ancho se fija antes del texto para que el alto calculado sea correcto.
     self.detailChild:SetWidth(self.detailScroll:GetWidth())
-    self.detailText:SetText(buildDetailText(q))
-    self.detailChild:SetHeight(self.detailText:GetStringHeight() + 12)
+    self.detailTop:SetText(buildTopText(q))
+    local chainHeight = self:LayoutChain(q)
+    self.detailBottom:SetText(buildBottomText(q))
+    self.detailChild:SetHeight(self.detailTop:GetStringHeight() + 4 + chainHeight
+        + 10 + self.detailBottom:GetStringHeight() + 16)
     if not keepScroll then
         self.detailScroll:SetVerticalScroll(0)
     end
@@ -565,6 +734,8 @@ end
 function UI:ShowQuest(q)
     if not q then return end
     self.currentQuest = q
+    -- Al abrir, se despliega el paso que te toca hacer.
+    self.expandedStep = nextStep(q)
     self:RenderQuest(q, false)
 
     -- Si no hay quien la dé (empieza con objeto), el botón de entrega va primero.

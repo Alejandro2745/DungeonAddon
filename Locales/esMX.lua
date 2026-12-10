@@ -37,6 +37,11 @@ ns.L = {
     STARTS_ITEM    = "Empieza con el objeto %s (%s). Haz clic derecho sobre él.",
     CHAIN_THIS     = "(esta misión)",
     CHAIN_STEP_OF  = "(paso %d de la cadena)",
+    CHAIN_CLICK    = "Haz clic en un paso para ver dónde se consigue.",
+    CHAIN_NEXT     = "<- te toca",
+    STEP_GIVER     = "La da: %s - %s",
+    STEP_NO_DATA   = "Todavía no hay datos de quién da este paso.",
+    MAP_STEP       = "Marcar en el mapa",
     STATUS_LINE    = "Estado: %s",
 
     -- Estado del personaje

@@ -65,11 +65,14 @@ ns.RegisterDungeon{
             giver = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4 },
             prereq = { 95198 },
             chain = { 95194, 95196, 95198, 96381 },
-            chainNotes = {
-                [95194] = "Mathias Shaw (Stormwind) te manda a Theramore",
-                [95196] = "Sully McCleary, en la posada de Theramore",
-                [95198] = "Te reúnes con Sully junto al cementerio de Theramore",
-                [96381] = "Entra a la prisión",
+            chainSteps = {
+                [95194] = { npc = "Master Mathias Shaw", zone = "Stormwind", x = 78.4, y = 70.7,
+                            note = "Te manda a Theramore" },
+                [95196] = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 66.3, y = 45.1,
+                            note = "En la posada de Theramore" },
+                [95198] = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4,
+                            note = "Te espera junto al cementerio de Theramore" },
+                [96381] = { note = "Entra a la prisión" },
             },
             objectives = {
                 { text = "15 Soldados Strashaz", where = "inside" },
@@ -121,11 +124,12 @@ ns.RegisterDungeon{
             giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
             prereq = { 95285 },
             chain = { 95283, 95284, 95285, 96332 },
-            chainNotes = {
-                [95283] = "Eitrigg (Orgrimmar) te habla de los Kor'kron desaparecidos",
-                [95284] = "Sigue con Eitrigg",
-                [95285] = "Te lleva hasta el Sargento Ulka en la isla de Alcaz",
-                [96332] = "Entra a la prisión",
+            chainSteps = {
+                [95283] = { npc = "Eitrigg", zone = "Orgrimmar", x = 34.3, y = 39.1,
+                            note = "Te habla de los Kor'kron desaparecidos" },
+                [95284] = { note = "Sigue la pista de los Kor'kron" },
+                [95285] = { note = "Te lleva hasta el Sargento Ulka en la isla de Alcaz" },
+                [96332] = { note = "Entra a la prisión" },
             },
             objectives = {
                 { text = "15 Soldados Strashaz", where = "inside" },
@@ -158,11 +162,11 @@ ns.RegisterDungeon{
             faction = "Horde",
             giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0 },
             chain = { 95309, 95454, 96369, 95483 },
-            chainNotes = {
-                [95309] = "Encuentra a Commander Folkar dentro de la prisión",
-                [95454] = "Folkar te pide derrotar a Zarla y traer la Nota perfumada",
-                [96369] = "Malas noticias para Folkar",
-                [95483] = "Avísale a Thrall en Orgrimmar (32.0, 37.8)",
+            chainSteps = {
+                [95309] = { note = "Encuentra a Commander Folkar dentro de la prisión" },
+                [95454] = { note = "Derrota a Zarla y trae la Nota perfumada" },
+                [96369] = { note = "Malas noticias para Folkar" },
+                [95483] = { note = "Avísale a Thrall en Orgrimmar (32.0, 37.8)" },
             },
             objectives = {
                 { text = "Encontrar a Commander Folkar", where = "inside",
@@ -180,11 +184,11 @@ ns.RegisterDungeon{
             giver = { npc = "Commander Folkar", zone = "Prisión de Alcaz" },
             prereq = { 95309 },
             chain = { 95309, 95454, 96369, 95483 },
-            chainNotes = {
-                [95309] = "Encuentra a Commander Folkar dentro de la prisión",
-                [95454] = "Folkar te pide derrotar a Zarla y traer la Nota perfumada",
-                [96369] = "Malas noticias para Folkar",
-                [95483] = "Avísale a Thrall en Orgrimmar (32.0, 37.8)",
+            chainSteps = {
+                [95309] = { note = "Encuentra a Commander Folkar dentro de la prisión" },
+                [95454] = { note = "Derrota a Zarla y trae la Nota perfumada" },
+                [96369] = { note = "Malas noticias para Folkar" },
+                [95483] = { note = "Avísale a Thrall en Orgrimmar (32.0, 37.8)" },
             },
             objectives = {
                 { text = "Derrotar a Zarla Ober / Blazeroar", where = "inside",
