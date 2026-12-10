@@ -43,7 +43,7 @@ ns.RegisterDungeon{
             title = "Mythology of the Titans",
             level = 28,
             faction = "Alliance",
-            giver = { npc = "Librarian Mae Paledust", zone = "Ironforge" },
+            giver = { npc = "Librarian Mae Paledust", zone = "Ironforge", x = 74.9, y = 12.5 },
             objectives = {
                 { text = "Libro Mitología de los Titanes", where = "inside",
                   hint = "Biblioteca (puerta de más a la derecha): en el piso de un pasillo, bajo una ventana" },

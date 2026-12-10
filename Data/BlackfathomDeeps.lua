@@ -80,7 +80,7 @@ ns.RegisterDungeon{
             title = "Knowledge in the Deeps",
             level = 18,
             faction = "Alliance",
-            giver = { npc = "Gerrig Bonegrip", zone = "Ironforge" },
+            giver = { npc = "Gerrig Bonegrip", zone = "Ironforge", x = 50.8, y = 5.6 },
             objectives = {
                 { text = "Manuscrito de Lorgalis", where = "inside",
                   hint = "En un rincón de la sala de Ghamoo-ra" },

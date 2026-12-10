@@ -183,7 +183,7 @@ ns.RegisterDungeon{
             prereq = { 3702 },
             chain = { 3702, 4341, 4342, 4361 },
             chainSteps = {
-                [3702] = { npc = "Royal Historian Archesonus", zone = "Ironforge",
+                [3702] = { npc = "Royal Historian Archesonus", zone = "Ironforge", x = 38.4, y = 55.2,
                            note = "The Smoldering Ruins of Thaurissan: revisa las reliquias de las Ruinas de Thaurissan (Estepas Ardientes)" },
                 [4342] = { npc = "Kharan Mighthammer", zone = IN, note = "Kharan's Tale: agota su diálogo" },
                 [4361] = { npc = "Kharan Mighthammer", zone = IN, note = "The Bearer of Bad News: habla con Magni en Forjaz" },

@@ -71,7 +71,7 @@ ns.RegisterDungeon{
             title = "Save Techbot's Brain!",
             level = 20,
             faction = "Alliance",
-            giver = { npc = "Tinkmaster Overspark", zone = "Ironforge" },
+            giver = { npc = "Tinkmaster Overspark", zone = "Ironforge", x = 69.6, y = 50.4 },
             objectives = {
                 { text = "Núcleo de memoria de Techbot", where = "outside",
                   hint = "Lo suelta Techbot, en su cuarto de los túneles exteriores" },
@@ -120,7 +120,7 @@ ns.RegisterDungeon{
             title = "Data Rescue",
             level = 25,
             faction = "Alliance",
-            giver = { npc = "Master Mechanic Castpipe", zone = "Ironforge" },
+            giver = { npc = "Master Mechanic Castpipe", zone = "Ironforge", x = 69.9, y = 48.2 },
             objectives = {
                 { text = "Tarjeta perforada blanca", where = "outside",
                   hint = "La sueltan los troggs de los túneles (Caverndeep, Irradiated Invader) y los Addled Leper" },
@@ -141,7 +141,7 @@ ns.RegisterDungeon{
             title = "Essential Artificials",
             level = 24,
             faction = "Alliance",
-            giver = { npc = "Klockmort Spannerspan", zone = "Ironforge" },
+            giver = { npc = "Klockmort Spannerspan", zone = "Ironforge", x = 67.9, y = 46.1 },
             objectives = {
                 { text = "12 Artificiales esenciales", where = "both",
                   hint = "De los Extrapoladores artificiales (desaparecen al usarlos)" },

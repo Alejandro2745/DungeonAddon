@@ -65,7 +65,7 @@ ns.RegisterDungeon{
             title = "The Lost Dwarves",
             level = 35,
             faction = "Alliance",
-            giver = { npc = "Prospector Stormpike", zone = "Ironforge" },
+            giver = { npc = "Prospector Stormpike", zone = "Ironforge", x = 74.6, y = 11.8 },
             turnIn = { npc = "Baelog", zone = "Uldaman" },
             chain = { 2398, 2240 },
             objectives = {
@@ -82,7 +82,7 @@ ns.RegisterDungeon{
             level = 35,
             faction = "Alliance",
             giver = { npc = "Baelog", zone = "Uldaman" },
-            turnIn = { npc = "Prospector Stormpike", zone = "Ironforge" },
+            turnIn = { npc = "Prospector Stormpike", zone = "Ironforge", x = 74.6, y = 11.8 },
             prereq = { 2398 },
             chain = { 2398, 2240 },
             objectives = {
@@ -100,7 +100,7 @@ ns.RegisterDungeon{
             level = 37,
             faction = "Alliance",
             startsFrom = { item = "Collar destrozado", zone = "Uldaman", where = "both" },
-            turnIn = { npc = "Talvash del Kissel", zone = "Ironforge" },
+            turnIn = { npc = "Talvash del Kissel", zone = "Ironforge", x = 36.4, y = 3.6 },
             objectives = {
                 { text = "Llevar el collar a Talvash del Kissel", where = "elsewhere",
                   hint = "Barrio Místico, Ironforge" },
@@ -131,7 +131,7 @@ ns.RegisterDungeon{
             title = "Reclaimed Treasures",
             level = 33,
             faction = "Alliance",
-            giver = { npc = "Krom Stoutarm", zone = "Ironforge" },
+            giver = { npc = "Krom Stoutarm", zone = "Ironforge", x = 74.3, y = 9.5 },
             objectives = {
                 { text = "Tesoro de Krom Stoutarm", where = "outside",
                   hint = "En la excavación justo antes del portal" },
@@ -164,7 +164,7 @@ ns.RegisterDungeon{
             title = "The Lost Tablets of Will",
             level = 35,
             faction = "Alliance",
-            giver = { npc = "Advisor Belgrum", zone = "Ironforge" },
+            giver = { npc = "Advisor Belgrum", zone = "Ironforge", x = 77.3, y = 9.8 },
             objectives = {
                 { text = "Tablilla de la Voluntad", where = "inside",
                   hint = "Junto a Galgann Firehammer" },

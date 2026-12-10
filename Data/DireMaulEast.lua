@@ -83,7 +83,7 @@ ns.RegisterDungeon{
             prereq = { 7494 },
             chain = { 7494, 7488 },
             chainSteps = {
-                [7494] = { npc = "Courier Hammerfall", zone = "Ironforge", note = "Feathermoon Stronghold: ve al Bastión Plumaluna" },
+                [7494] = { npc = "Courier Hammerfall", zone = "Ironforge", x = 57.0, y = 12.3, note = "Feathermoon Stronghold: ve al Bastión Plumaluna" },
             },
             objectives = {
                 { text = "Red de Lethtendris", where = "inside", hint = "La suelta Lethtendris" },
