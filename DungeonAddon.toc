@@ -42,3 +42,4 @@ Data\DireMaulWest.lua
 Data\DireMaulNorth.lua
 Data\StratholmeLive.lua
 Data\StratholmeUndead.lua
+Data\Scholomance.lua

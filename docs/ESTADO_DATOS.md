@@ -32,6 +32,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | La Masacre: Norte | `Data/DireMaulNorth.lua` | `dmn` | 4 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Stratholme: Entrada principal | `Data/StratholmeLive.lua` | `strat` | 6 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever |
 | Stratholme: Entrada de servicio | `Data/StratholmeUndead.lua` | `stratud` | 8 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever |
+| Scholomance | `Data/Scholomance.lua` | `scholo` | 12 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
@@ -138,6 +139,8 @@ Todo tiene `verified = false`.
     Escarlata para el Bastión; la wiki solo tiene la versión de Cataclysm.
   - Stratholme: Entrada de servicio: sin coordenadas; The Flesh Does Not Lie pide 10 o
     20 muestras; requisito exacto de Ramstein y de Dead Man's Plea.
+  - Scholomance: sin coordenadas; Krastinov's Bag 5515 o 5383; requisitos de Imp
+    Delivery; faltan las misiones de Darkreaver (paladín y chamán) sin IDs comprobados.
   - Cumbre de Roca Negra inferior: sin coordenadas; invocación de Urok y lugar de
     Vaelan salieron de un resumen; faltan Hot Fiery Death (herrería) y el conjunto 0.5.
   - Bastión Faucenegra: Gorn One Eye puesto en Felwood (el Bastión Fauces de Madera
