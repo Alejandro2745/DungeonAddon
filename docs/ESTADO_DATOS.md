@@ -100,7 +100,7 @@ Todo tiene `verified = false`.
     en ZONE_MAPS; inicio de la cadena de In the Name of the Light (6141 según
     Warcraft Tavern, 261 según Method); faltan A Brother In Need (paladín) y The Eye
     of Bhossca (pícaro), sin objetivos en las fuentes.
-  - Uldaman: ID de mapa de Badlands (1418, de memoria); las entradas (44, 12) y
+  - Uldaman: las entradas (44, 12) y
     (66, 43) vienen sin decir de qué mapa; sin coordenadas de NPCs; niveles que
     no coinciden con Method (Lost Tablets, Agmond's Fate, Reagent Run de Alianza);
     faltan los pasos de The Platinum Discs y Power Stones (2418).
