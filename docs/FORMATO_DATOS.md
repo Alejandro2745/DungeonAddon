@@ -12,6 +12,7 @@ datos y avisa en el chat si falta algo.
 | `name`      | texto    | Nombre visible |
 | `aliases`   | lista    | Otros nombres aceptados por `/da` (en minúsculas) |
 | `minLevel`, `maxLevel` | número | Rango de niveles recomendado |
+| `faction`   | texto    | `"Alliance"` o `"Horde"` si solo una facción puede entrar (ej. Sima Ígnea). Se muestra "Solo Horda"/"Solo Alianza" en la lista. Sin campo = ambas |
 | `entrance`  | lugar    | Zona y coordenadas de la entrada. Puede llevar `note`: cómo entrar (ej. qué puerta es cada ala); se muestra en el botón **Cómo entrar** y en `/da <key>` |
 | `quests`    | lista    | Misiones (ver abajo) |
 

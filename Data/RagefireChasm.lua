@@ -23,6 +23,7 @@ ns.RegisterDungeon{
     aliases = { "sima ignea", "sima", "ragefire chasm", "ragefire", "rfc" },
     minLevel = 13,
     maxLevel = 18,
+    faction = "Horde",  -- la entrada está dentro de Orgrimmar
     entrance = { npc = "Hendedura de la Sombra", zone = "Orgrimmar", x = 52.8, y = 49.6,
                  note = "En la Hendedura de la Sombra de Orgrimmar, junto a la tienda de Neeru "
                      .. "Fireblade. Solo para la Horda; no hace falta llave." },

@@ -18,12 +18,22 @@ local COLOR = {
     trivial   = "ff808080",
     difficult = "ffff8040",
     impossible = "ffff1a1a",
+    Horde     = "ffe05050",
+    Alliance  = "ff4a9eff",
 }
 
 local function color(key, text)
     return "|c" .. COLOR[key] .. text .. "|r"
 end
 ns.Color = color
+
+-- Facción de una dungeon que solo una facción puede hacer, con su color:
+-- "Horda" (corto, para la lista) o "Solo Horda" (con long, para el encabezado). nil si son las dos.
+function ns.DungeonFactionTag(d, long)
+    if not d.faction then return nil end
+    local name = d.faction == "Alliance" and L.ALLIANCE or L.HORDE
+    return color(d.faction, long and L.ONLY_FACTION:format(name) or name)
+end
 
 -- Color del nombre de una dungeon según el nivel del personaje:
 -- gris si ya la superaste, amarillo si estás en su rango, naranja si te faltan
@@ -105,6 +115,10 @@ function ns.RegisterDungeon(d)
     if type(d.key) ~= "string" or ns.dungeons[d.key] then
         warn("dungeon con clave inválida o repetida: %s", tostring(d.key))
         return
+    end
+    if d.faction and not VALID_FACTION[d.faction] then
+        warn("dungeon %s: facción inválida '%s'", d.key, tostring(d.faction))
+        d.faction = nil
     end
     d.quests = d.quests or {}
     for _, q in ipairs(d.quests) do

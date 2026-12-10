@@ -329,7 +329,11 @@ function UI:Create()
 
     self.dungeonRows = {}
     self.questRows = {}
-    f:SetScript("OnShow", function() UI:Refresh() end)
+    f:SetScript("OnShow", function()
+        UI:Refresh()
+        -- Al siguiente frame, cuando el scroll ya conoce su alto.
+        C_Timer.After(0, function() UI:ScrollDungeonsToLevel() end)
+    end)
     f:Hide()
 
     self.frame = f
@@ -361,13 +365,33 @@ function UI:RefreshDungeons()
                 if ns.QuestStatus(q.id) == "done" then done = done + 1 end
             end
         end
-        row.info:SetText(L.LEVELS:format(d.minLevel, d.maxLevel)
-            .. "  ·  " .. L.DONE_COUNT:format(done, total))
+        local info = L.LEVELS:format(d.minLevel, d.maxLevel)
+        local factionTag = ns.DungeonFactionTag(d)
+        if factionTag then info = info .. "  ·  " .. factionTag end
+        row.info:SetText(info .. "  ·  " .. L.DONE_COUNT:format(done, total))
         row.selected:SetShown(d.key == self.selectedKey and self.searchText == "")
         row:Show()
         y = y + DUNGEON_ROW_H
     end
     self.dungeonChild:SetHeight(math.max(y, 1))
+end
+
+-- Mueve la lista de dungeons hasta las de tu rango de nivel (amarillas). Si no
+-- hay ninguna en tu rango, a donde estarían: justo arriba de las grises.
+function UI:ScrollDungeonsToLevel()
+    local target, firstTrivial
+    for i, d in ipairs(ns.dungeonOrder) do
+        local key = ns.DungeonColorKey(d)
+        if key == "title" then target = i break end
+        if key == "trivial" and not firstTrivial then firstTrivial = i end
+    end
+    if not target then
+        target = firstTrivial and math.max(firstTrivial - 1, 1) or #ns.dungeonOrder
+    end
+    -- Deja una fila arriba para que se vea que la lista sigue.
+    local offset = math.max(target - 2, 0) * DUNGEON_ROW_H
+    local range = self.dungeonScroll:GetVerticalScrollRange() or 0
+    self.dungeonScroll:SetVerticalScroll(math.min(offset, range))
 end
 
 local function isVisible(q)
@@ -409,6 +433,8 @@ function UI:RefreshQuests(keepView)
         list = d.quests
         self.header:SetText(d.name)
         local sub = L.LEVELS:format(d.minLevel, d.maxLevel)
+        local factionTag = ns.DungeonFactionTag(d, true)
+        if factionTag then sub = sub .. "   " .. factionTag end
         if d.entrance and d.entrance.x then
             sub = sub .. "   " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y)
         end

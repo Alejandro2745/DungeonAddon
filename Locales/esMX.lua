@@ -111,6 +111,7 @@ ns.L = {
 
     ALLIANCE       = "Alianza",
     HORDE          = "Horda",
+    ONLY_FACTION   = "Solo %s",
 
     POS            = "Zona: %s (mapa %d) - %.1f, %.1f",
     POS_NONE       = "No hay coordenadas disponibles aquí (dentro de instancias el juego no las da).",
