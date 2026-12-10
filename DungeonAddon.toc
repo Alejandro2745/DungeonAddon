@@ -28,3 +28,4 @@ Data\Uldaman.lua
 Data\WailingCaverns.lua
 Data\ShadowfangKeep.lua
 Data\Stockade.lua
+Data\BlackfathomDeeps.lua

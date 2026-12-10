@@ -1,0 +1,186 @@
+-- Cavernas de Brazanegra (Blackfathom Deeps) - Vallefresno, Playa de Zoram
+-- Fuentes de Forever: Warcraft Tavern (blackfathom-deeps-quests y blackfathom-deeps) y
+-- Method. Warcraft Tavern dice que la dungeon y sus misiones no cambiaron respecto a
+-- Classic, salvo botín y recompensas.
+-- - IDs: Warcraft Tavern enlaza IDs 789xx (parecen de Season of Discovery) que dan 404
+--   en Wowhead Forever; se usan los de Method, que sí existen en Wowhead Forever.
+-- - `level` es el nivel REQUERIDO de Warcraft Tavern.
+-- - Entrada: Warcraft Tavern da (14.5, 14.6) sin decir de qué mapa. Ninguna fuente da
+--   coordenadas de NPCs.
+-- - The Orb of Soran'ruk (brujo) está en Data/ShadowfangKeep.lua y The Test of
+--   Righteousness (paladín) en Data/Deadmines.lua: una misión solo puede estar en
+--   una dungeon.
+--
+-- Afuera: se nada por un estanque y una cueva estrecha llena de nagas élite hasta el
+-- portal; en las paredes de esa cueva están los Zafiros de Aku'mai.
+-- Jefes: Ghamoo-ra, Lady Sarevess, Gelihast (opcional), Lorgus Jett, Baron Aquanis
+-- (se invoca), Old Serra'kis (bajo el agua), Twilight Lord Kelris y Aku'mai.
+local _, ns = ...
+
+ns.RegisterDungeon{
+    key = "bfd",
+    name = "Cavernas de Brazanegra",
+    aliases = { "cavernas de brazanegra", "brazanegra", "blackfathom deeps", "blackfathom" },
+    minLevel = 24,
+    maxLevel = 32,
+    entrance = { npc = "Ruinas hundidas de la Playa de Zoram", zone = "Ashenvale", x = 14.5, y = 14.6,
+                 note = "La entrada está en unas ruinas élficas hundidas en la costa noroeste "
+                     .. "de Vallefresno. Bucea por el estanque del fondo y sigue la cueva "
+                     .. "estrecha (nagas élite) hasta el portal. En sus paredes están los "
+                     .. "Zafiros de Aku'mai." },
+
+    quests = {
+        -- Alianza
+        {
+            id = 1198,
+            title = "In Search of Thaelrid",
+            level = 20,
+            faction = "Alliance",
+            giver = { npc = "Dawnwatcher Shaedlass", zone = "Darnassus" },
+            turnIn = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
+            chain = { 1198, 1200 },
+            objectives = {
+                { text = "Encontrar a Argent Guard Thaelrid", where = "inside",
+                  hint = "En un rincón de la sala de Ghamoo-ra" },
+            },
+            summary = "Shaedlass está en la Terraza de los Artesanos de Darnassus. Al "
+                .. "entregarla, Thaelrid da Blackfathom Villainy.",
+            verified = false,
+        },
+        {
+            id = 1200,
+            title = "Blackfathom Villainy",
+            level = 18,
+            faction = "Alliance",
+            giver = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
+            turnIn = { npc = "Dawnwatcher Selgorm", zone = "Darnassus" },
+            prereq = { 1198 },
+            chain = { 1198, 1200 },
+            objectives = {
+                { text = "Cabeza de Kelris", where = "inside", hint = "La suelta Twilight Lord Kelris" },
+            },
+            summary = "Se entrega a Selgorm en Darnassus.",
+            verified = false,
+        },
+        {
+            id = 1199,
+            title = "Twilight Falls",
+            level = 20,
+            faction = "Alliance",
+            giver = { npc = "Argent Guard Manados", zone = "Darnassus" },
+            objectives = {
+                { text = "10 Colgantes crepusculares", where = "inside",
+                  hint = "Los sueltan los cultistas Twilight (acólitos, aquamantes, elementalistas, saqueadores...)" },
+            },
+            summary = "Manados está en la Terraza de los Artesanos de Darnassus.",
+            verified = false,
+        },
+        {
+            id = 971,
+            title = "Knowledge in the Deeps",
+            level = 18,
+            faction = "Alliance",
+            giver = { npc = "Gerrig Bonegrip", zone = "Ironforge" },
+            objectives = {
+                { text = "Manuscrito de Lorgalis", where = "inside",
+                  hint = "En un rincón de la sala de Ghamoo-ra" },
+            },
+            summary = "Gerrig está en la Caverna Olvidada de Ironforge. Method da nivel 10.",
+            verified = false,
+        },
+        {
+            id = 1275,
+            title = "Researching the Corruption",
+            level = 18,
+            faction = "Alliance",
+            giver = { npc = "Gershala Nightwhisper", zone = "Darkshore" },
+            prereq = { 3765 },
+            objectives = {
+                { text = "8 Tallos cerebrales corruptos", where = "both",
+                  hint = "Los sueltan nagas Blackfathom y sátiros Fallenroot, afuera y adentro, y Lady Sarevess" },
+            },
+            summary = "Gershala está en Auberdine. Antes va The Corruption Abroad, de Argos "
+                .. "Nightwhisper en Stormwind (aviso opcional según Warcraft Tavern).",
+            verified = false,
+        },
+
+        -- Horda
+        {
+            id = 6563,
+            title = "The Essence of Aku'mai",
+            level = 18,
+            faction = "Horde",
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            objectives = {
+                { text = "20 Zafiros de Aku'mai", where = "outside",
+                  hint = "Cristales en las paredes de la cueva que lleva al portal" },
+            },
+            summary = "Je'neu está en el Puesto de Zoram'gar. Aviso opcional: Trouble in the "
+                .. "Deeps, de Tsunaman (Sierra Espolón). Hazla antes de entrar. Se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 6565,
+            title = "Allegiance to the Old Gods",
+            level = 17,
+            faction = "Horde",
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            prereq = { 6564 },
+            chain = { 6564, 6565 },
+            chainSteps = {
+                [6564] = { npc = "Nota húmeda", zone = "Ashenvale",
+                           note = "La suelta una Blackfathom Tide Priestess afuera de la dungeon; llévasela a Je'neu" },
+            },
+            objectives = {
+                { text = "Matar a Lorgus Jett", where = "inside" },
+            },
+            summary = "Je'neu está en el Puesto de Zoram'gar. No se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 6921,
+            title = "Amongst the Ruins",
+            level = 21,
+            faction = "Horde",
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            chain = { 6921, 6922 },
+            objectives = {
+                { text = "Núcleo de las profundidades", where = "inside",
+                  hint = "Bajo el agua: tocar la piedra invoca a Baron Aquanis; al matarlo, cada uno toca la piedra" },
+            },
+            summary = "Je'neu está en el Puesto de Zoram'gar. Baron Aquanis suelta el Globo de "
+                .. "agua extraño, que inicia la siguiente. Se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 6922,
+            title = "Baron Aquanis",
+            level = 21,
+            faction = "Horde",
+            startsFrom = { item = "Globo de agua extraño", zone = "Cavernas de Brazanegra" },
+            turnIn = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            prereq = { 6921 },
+            chain = { 6921, 6922 },
+            objectives = {
+                { text = "Llevar el globo a Je'neu Sancrea", where = "elsewhere",
+                  hint = "Puesto de Zoram'gar" },
+            },
+            summary = "El globo lo suelta Baron Aquanis. No se puede compartir.",
+            verified = false,
+        },
+        {
+            id = 6561,
+            title = "Blackfathom Villainy",
+            level = 18,
+            faction = "Horde",
+            giver = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
+            turnIn = { npc = "Bashana Runetotem", zone = "Thunder Bluff" },
+            objectives = {
+                { text = "Cabeza de Kelris", where = "inside", hint = "La suelta Twilight Lord Kelris" },
+            },
+            summary = "Thaelrid está en un rincón de la sala de Ghamoo-ra. Se entrega a Bashana "
+                .. "en Cima del Trueno. Se puede compartir.",
+            verified = false,
+        },
+    },
+}
