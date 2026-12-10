@@ -135,7 +135,7 @@ ns.RegisterDungeon{
                 { text = "Cargamento de mineral refinado de Bailor", where = "elsewhere",
                   hint = "Bailor Stonehand, en Thelsamar (Loch Modan)" },
                 { text = "Martillo de herrería de Jordan", where = "elsewhere",
-                  hint = "Dentro del Castillo de Shadowfang" },
+                  hint = "Castillo de Colmillo Oscuro: sobre un cajón en los establos" },
                 { text = "Gema de Kor", where = "elsewhere",
                   hint = "La sueltan las sacerdotisas Brazanegra en Zoram Strand (Ashenvale)" },
             },
@@ -182,14 +182,18 @@ ns.RegisterDungeon{
             faction = "Horde",
             classes = { "PALADIN" },
             giver = { npc = "Lumina Windsinger", zone = "Silverpine Forest" },
+            turnIn = { npc = "Trevan Rol", zone = "Silverpine Forest" },
             objectives = {
                 { text = "Madera de roble Piedrablanca", where = "inside",
                   hint = "La sueltan los Goblins tallistas en el aserradero de la dungeon" },
+                { text = "Lingote de plata encantado", where = "elsewhere",
+                  hint = "Castillo de Colmillo Oscuro: en la mesa frente a Archmage Arugal" },
             },
-            summary = "Misión de paladín de la Horda, nueva en Forever. Empieza en Bandarion Keep "
-                .. "(Tirisfal Glades) y se entrega a Lumina Windsinger en The Sepulcher (Silverpine). "
-                .. "Las guías solo confirman la madera de esta dungeon; el resto de objetivos no "
-                .. "está documentado.",
+            summary = "Misión de paladín de la Horda, nueva en Forever. La cadena empieza con "
+                .. "Diplomatic Incident en Bandarion Keep (Tirisfal Glades). Lumina la da y Trevan "
+                .. "Rol la recibe, los dos en el Sepulcro (Silverpine). Pide la madera de aquí y el "
+                .. "lingote del Castillo de Colmillo Oscuro (según su guía de Forever); puede que "
+                .. "falten otros objetivos.",
             verified = false,
         },
     },

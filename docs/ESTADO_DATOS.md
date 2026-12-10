@@ -18,6 +18,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Monasterio Escarlata | `Data/ScarletMonastery.lua` | `sm` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Uldaman | `Data/Uldaman.lua` | `ulda` | 13 | Forever (Warcraft Tavern, Method); casi igual a Classic |
 | Cuevas de los Lamentos | `Data/WailingCaverns.lua` | `wc` | 7 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
+| Castillo de Colmillo Oscuro | `Data/ShadowfangKeep.lua` | `sfk` | 5 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -49,7 +50,8 @@ Todo tiene `verified = false`.
 - **Dudas abiertas:**
   - Nivel de *Destruction in Deadmines* (9, 14 o 18 según la guía).
   - Quién da *Blood Red Bandanas* (Eitrigg o alguien en el Valle de la Sabiduría).
-  - Objetivos de *A Moon-Kissed Blade* (solo se confirma la madera de Deadmines).
+  - Objetivos de *A Moon-Kissed Blade*: se confirman la madera de Deadmines y el
+    lingote de Colmillo Oscuro; puede haber más.
   - Las 4 piezas de *The Test of Righteousness* vienen de Classic.
   - Si el *Cetro de Celebras* sigue sirviendo de llave en Forever.
   - Rango de niveles de Maraudon (las guías no coinciden).
@@ -84,6 +86,9 @@ Todo tiene `verified = false`.
   - Cuevas de los Lamentos: sin coordenadas de NPCs; nivel de Leaders of the Fang
     (10 o 15); ID de In Nightmares (3369 o 3370), sin cargar; cantidades de Deviate
     Hides y Smart Drinks sin leer textual en la guía.
+  - Castillo de Colmillo Oscuro: sin coordenadas de NPCs; dónde está el Cuerno de
+    Xelthos (pícaro); las dos de paladín viven en Deadmines.lua (una misión solo
+    puede estar en una dungeon).
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
