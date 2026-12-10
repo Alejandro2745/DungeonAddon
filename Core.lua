@@ -3,7 +3,7 @@ local ADDON, ns = ...
 local L = ns.L
 
 ns.dungeons = {}      -- por clave: ns.dungeons["dm"]
-ns.dungeonOrder = {}  -- en orden de registro
+ns.dungeonOrder = {}  -- de mayor a menor nivel
 ns.quests = {}        -- por ID de misión, de todas las dungeons
 
 local COLOR = {
@@ -14,12 +14,27 @@ local COLOR = {
     elsewhere = "ff66b3ff",
     muted     = "ff9d9d9d",
     title     = "ffffd100",
+    -- Dificultad de una dungeon según el nivel del personaje (colores de WoW).
+    trivial   = "ff808080",
+    difficult = "ffff8040",
+    impossible = "ffff1a1a",
 }
 
 local function color(key, text)
     return "|c" .. COLOR[key] .. text .. "|r"
 end
 ns.Color = color
+
+-- Color del nombre de una dungeon según el nivel del personaje:
+-- gris si ya la superaste, amarillo si estás en su rango, naranja si te faltan
+-- hasta 4 niveles para entrar y rojo si te faltan más.
+function ns.DungeonColorKey(d)
+    local level = UnitLevel("player") or 0
+    if d.maxLevel and level > d.maxLevel then return "trivial" end
+    if not d.minLevel or level >= d.minLevel then return "title" end
+    if d.minLevel - level <= 4 then return "difficult" end
+    return "impossible"
+end
 
 function ns.Print(msg)
     print(color("addon", L.ADDON_NAME .. ":") .. " " .. msg)
@@ -76,6 +91,15 @@ local function validateQuest(dungeonKey, q)
     end
 end
 
+-- Orden de la lista: de mayor a menor nivel (máximo, luego mínimo, luego nombre).
+local function compareDungeons(a, b)
+    local aMax, bMax = a.maxLevel or 0, b.maxLevel or 0
+    if aMax ~= bMax then return aMax > bMax end
+    local aMin, bMin = a.minLevel or 0, b.minLevel or 0
+    if aMin ~= bMin then return aMin > bMin end
+    return (a.name or a.key) < (b.name or b.key)
+end
+
 -- Lo llaman los archivos de Data/ para añadir una dungeon.
 function ns.RegisterDungeon(d)
     if type(d.key) ~= "string" or ns.dungeons[d.key] then
@@ -92,6 +116,7 @@ function ns.RegisterDungeon(d)
     end
     ns.dungeons[d.key] = d
     table.insert(ns.dungeonOrder, d)
+    table.sort(ns.dungeonOrder, compareDungeons)
 end
 
 ---------------------------------------------------------------------------

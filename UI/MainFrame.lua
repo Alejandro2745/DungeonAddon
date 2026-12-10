@@ -352,7 +352,7 @@ function UI:RefreshDungeons()
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", 0, -y)
         row:SetPoint("TOPRIGHT", 0, -y)
-        row.name:SetText(d.name)
+        row.name:SetText(ns.Color(ns.DungeonColorKey(d), d.name))
         -- Cuenta solo las misiones que este personaje puede hacer.
         local total, done = 0, 0
         for _, q in ipairs(d.quests) do
@@ -502,6 +502,7 @@ end
 local events = CreateFrame("Frame")
 for _, event in ipairs({
     "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED", "QUEST_DATA_LOAD_RESULT",
+    "PLAYER_LEVEL_UP",  -- cambia el color de los nombres de las dungeons
 }) do
     events:RegisterEvent(event)
 end
