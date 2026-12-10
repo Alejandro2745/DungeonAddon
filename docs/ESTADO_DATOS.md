@@ -22,6 +22,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Las Mazmorras de Ventormenta | `Data/Stockade.lua` | `stocks` | 6 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | Cavernas de Brazanegra | `Data/BlackfathomDeeps.lua` | `bfd` | 10 | Forever (Warcraft Tavern, Method); igual a Classic salvo recompensas |
 | Sitio de Excavación: Los Humedales | `Data/ExcavationSite.lua` | `excav` | 10 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
+| Ciudad de Dalaran | `Data/CityOfDalaran.lua` | `dala` | 8 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Todo tiene `verified = false`.
@@ -99,9 +100,12 @@ Todo tiene `verified = false`.
   - Cavernas de Brazanegra: IDs de Method/Wowhead Forever (los 789xx de Warcraft
     Tavern dan 404); entrada (14.5, 14.6) sin decir de qué mapa; sin coordenadas de
     NPCs; si los Zafiros de Aku'mai están afuera (la guía dice las dos cosas).
-  - Sitio de Excavación: IDs de mapa de Wetlands (1437) y Arathi Highlands (1417), de
-    memoria; Dorin Songblade en (25.6, 46.6) o (30.8, 46.6); rango 26-33 o 26-32;
+  - Sitio de Excavación: Dorin Songblade en (25.6, 46.6) o (30.8, 46.6); rango 26-33 o 26-32;
     inicio de la cadena de Rethiel (The Greenwarden, 463, según Method).
+  - Ciudad de Dalaran: coordenadas de Stormwind (Andromath en (48.9, 87.7) o (37.6,
+    81.6), Shylamiir) sin saber de qué mapa; quién baja el escudo del Fel Ancient
+    (Fansy Goodbringer o Grindle Firespark); cantidad de Esclavos elementales en
+    Dalaran Patrols (12 u 8); rango 28-35 o 28-34.
   - Número de interfaz del `.toc` (16001, según una guía; el addon carga).
 
 ## Ideas que el usuario dejó para después
