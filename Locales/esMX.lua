@@ -33,6 +33,7 @@ ns.L = {
     NPC_IN         = "%s, en %s",
     STARTS_ITEM    = "Empieza con el objeto %s (%s). Haz clic derecho sobre él.",
     CHAIN_THIS     = "(esta misión)",
+    CHAIN_STEP_OF  = "(paso %d de la cadena)",
     STATUS_LINE    = "Estado: %s",
 
     -- Estado del personaje

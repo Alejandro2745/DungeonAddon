@@ -408,6 +408,13 @@ local function placeText(place)
     return text
 end
 
+-- Número de paso de una misión dentro de la cadena de q, si está en ella.
+local function chainStep(q, id)
+    for i, chainId in ipairs(q.chain or {}) do
+        if chainId == id then return i end
+    end
+end
+
 local function buildDetailText(q)
     local lines = {}
 
@@ -428,18 +435,25 @@ local function buildDetailText(q)
     if q.prereq and #q.prereq > 0 then
         section(lines, L.SEC_PREREQ)
         for _, id in ipairs(q.prereq) do
-            table.insert(lines, "- " .. ns.QuestTitleById(id) .. " " .. ns.StatusTag(id))
+            local line = "- " .. ns.QuestTitleById(id)
+            local step = chainStep(q, id)
+            if step then line = line .. " " .. L.CHAIN_STEP_OF:format(step) end
+            table.insert(lines, line .. " " .. ns.StatusTag(id))
         end
     end
 
     if q.chain and #q.chain > 1 then
         section(lines, L.SEC_CHAIN)
+        local notes = q.chainNotes or {}
         for i, id in ipairs(q.chain) do
             local line = ("%d. %s"):format(i, ns.QuestTitleById(id))
             if id == q.id then
                 line = ns.Color("title", line .. " " .. L.CHAIN_THIS)
             end
             table.insert(lines, line .. " " .. ns.StatusTag(id))
+            if notes[id] then
+                table.insert(lines, "      " .. ns.Color("muted", notes[id]))
+            end
         end
     end
 

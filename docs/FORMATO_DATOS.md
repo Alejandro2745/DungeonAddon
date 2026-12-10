@@ -29,6 +29,7 @@ datos y avisa en el chat si falta algo.
 | `turnIn`     | lugar   | A quién se entrega, si es distinto de quien la da |
 | `prereq`     | lista   | IDs de misiones que hay que completar antes |
 | `chain`      | lista   | Toda la cadena en orden, incluida esta misión |
+| `chainNotes` | tabla   | Nota corta por paso, `[id] = "texto"`. Útil cuando varias partes se llaman igual |
 | `objectives` | lista   | Objetivos (ver abajo) |
 | `summary`    | texto   | Explicación clara de cómo completarla |
 | `verified`   | sí/no   | `true` cuando se comprobó en WoW Forever |

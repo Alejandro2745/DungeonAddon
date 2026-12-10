@@ -76,6 +76,16 @@ ns.RegisterDungeon{
             giver = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5 },
             prereq = { 155 },
             chain = { 65, 132, 135, 141, 142, 155, 166 },
+            -- Todas las partes se llaman igual, así que cada paso lleva una nota.
+            chainNotes = {
+                [65]  = "Gryan te manda con Wiley the Black en Lakeshire (Redridge)",
+                [132] = "Wiley te manda de regreso con Gryan",
+                [135] = "Gryan te manda con Mathias Shaw (SI:7, Ciudad Vieja de Stormwind)",
+                [141] = "Shaw te manda de regreso con Gryan",
+                [142] = "Gryan te manda a hablar con el Traidor Defias",
+                [155] = "Escolta al Traidor Defias hasta Moonbrook",
+                [166] = "Mata a Edwin VanCleef dentro de la dungeon",
+            },
             objectives = {
                 { text = "Cabeza de Edwin VanCleef", where = "inside",
                   hint = "Último jefe, en el barco al final de la dungeon" },
