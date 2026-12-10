@@ -24,19 +24,18 @@ Todo tiene `verified = false`.
 - **Stormwind:** la guía de Forever pone a Mathias Shaw en (78.4, 70.7), que es el
   mapa **moderno** de Stormwind. Las coordenadas de Classic de Wilder Thistlenettle,
   Shoni the Shilent y Baros Alexston probablemente estén mal.
-- **Mapas sin ID conocido:** Dalaran (tiene coordenadas: Lan'dalock, Timear, Ranath).
-  Sin coordenadas todavía: Alterac Mountains, Azshara, Darnassus, Felwood, Feralas,
-  Swamp of Sorrows, Tanaris, The Hinterlands, Thunder Bluff, Un'Goro Crater y
-  Western Plaguelands. Riverglades = 2548 (dato del usuario).
-  El botón de mapa avisa en las zonas sin ID.
-- **IDs de mapa de memoria:** Tirisfal Glades (18/1420), Silverpine Forest (21/1421)
-  Undercity (90/1458), Stranglethorn Vale (224/1434), Hillsbrad Foothills (25/1424)
-  Mulgore (7/1412) y The Barrens (solo Classic, 1413). Las coordenadas de Ruinas de Lordaeron son de la wiki en
-  mapas de Forever (Stormwind y Entrañas pueden no coincidir con el mapa del juego).
+- **IDs de mapa:** todas las zonas de los datos tienen ID. El usuario comprobó en el
+  juego: Riverglades 2548, Alterac Mountains 1416 (Dalaran no tiene mapa propio y usa
+  este), Darnassus 1457, Azshara 1447, Felwood 1448, Feralas 1444, Swamp of Sorrows
+  1435, Tanaris 1446, The Hinterlands 1425, Thunder Bluff 1456, Un'Goro Crater 1449,
+  Western Plaguelands 1422 y Tirisfal Glades 1420; también confirmó Silverpine Forest,
+  Undercity, Stranglethorn Vale, Hillsbrad Foothills, Mulgore y The Barrens. Las
+  coordenadas de Ruinas de Lordaeron son de la wiki en mapas de Forever (Stormwind y
+  Entrañas pueden no coincidir con el mapa del juego).
 - **Sin coordenadas:** Talendria, Keeper Marandis, Vark Battlescar, Selendra,
   Archmage Tervosh, Uthel'nay, Wiley the Black, Traidor Defias, Alba Fairmoon,
   Woodwyrd, Olana Brighthoof, Lumina Windsinger. **Todo el Templo Sumergido**
-  (NPCs y entrada; falta el ID de mapa de Swamp of Sorrows y demás zonas nuevas).
+  (NPCs y entrada).
 - **Cadenas incompletas** (pasos sin quién los da): Destruction in Deadmines
   (pasos 2-6), A Little Payback (pasos 2-3), No Orc Left Behind (pasos 3-4).
   En el Templo Sumergido las cadenas largas (Brohann, Fel'zerul, Muigin/Larion,

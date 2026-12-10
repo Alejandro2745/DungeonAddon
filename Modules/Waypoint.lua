@@ -27,6 +27,19 @@ local ZONE_MAPS = {
     -- Solo el de Classic: en el mapa moderno Los Baldíos están divididos en dos.
     ["The Barrens"] = { 1413 },
     ["Riverglades"] = { 2548 },   -- zona nueva de Forever (dato del usuario)
+    -- IDs comprobados en el juego por el usuario.
+    ["Alterac Mountains"]   = { 1416 },
+    ["Dalaran"]             = { 1416 },   -- no tiene mapa propio: va en Montañas de Alterac
+    ["Darnassus"]           = { 1457 },
+    ["Azshara"]             = { 1447 },
+    ["Felwood"]             = { 1448 },
+    ["Feralas"]             = { 1444 },
+    ["Swamp of Sorrows"]    = { 1435 },
+    ["Tanaris"]             = { 1446 },
+    ["The Hinterlands"]     = { 1425 },
+    ["Thunder Bluff"]       = { 1456 },
+    ["Un'Goro Crater"]      = { 1449 },
+    ["Western Plaguelands"] = { 1422 },
 }
 
 function ns.ResolveMapID(place)
