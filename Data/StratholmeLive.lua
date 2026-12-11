@@ -22,6 +22,7 @@ local IN = "Stratholme: Entrada principal"
 ns.RegisterDungeon{
     key = "strat",
     name = "Stratholme: Entrada principal",
+    names = { enUS = "Stratholme: Main Gate" },
     aliases = { "stratholme entrada principal", "stratholme", "strat", "strat live",
                 "stratholme living", "main gate", "bastion escarlata" },
     minLevel = 58,

@@ -7,6 +7,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "dm",
     name = "Las Minas de la Muerte",
+    names = { enUS = "The Deadmines" },
     aliases = { "deadmines", "minas", "vc" },
     minLevel = 17,
     maxLevel = 26,

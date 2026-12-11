@@ -25,6 +25,7 @@ local IN = "Profundidades de Roca Negra"
 ns.RegisterDungeon{
     key = "brd",
     name = "Profundidades de Roca Negra",
+    names = { enUS = "Blackrock Depths" },
     aliases = { "profundidades de roca negra", "profundidades", "roca negra", "blackrock depths", "brd" },
     minLevel = 52,
     maxLevel = 60,

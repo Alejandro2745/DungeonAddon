@@ -20,6 +20,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "ulda",
     name = "Uldaman",
+    names = { enUS = "Uldaman" },
     aliases = { "uldaman", "ulda" },
     minLevel = 41,
     maxLevel = 51,

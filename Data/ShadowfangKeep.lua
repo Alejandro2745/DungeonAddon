@@ -18,6 +18,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "sfk",
     name = "Castillo de Colmillo Oscuro",
+    names = { enUS = "Shadowfang Keep" },
     aliases = { "castillo de colmillo oscuro", "colmillo oscuro", "colmillo",
                 "shadowfang keep", "shadowfang" },
     minLevel = 20,

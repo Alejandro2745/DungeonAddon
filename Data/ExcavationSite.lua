@@ -20,6 +20,7 @@ local RAPTORS = "Raptores Thicket (Hunter, Lurker, Matriarch) en la zona de Shad
 ns.RegisterDungeon{
     key = "excav",
     name = "Sitio de Excavación: Los Humedales",
+    names = { enUS = "Excavation Site: Wetlands" },
     aliases = { "sitio de excavacion", "sitio de excavación", "excavacion", "excavación",
                 "excavation site", "excavation" },
     -- Warcraft Tavern y Method: 26-33; la wiki: 26-32.

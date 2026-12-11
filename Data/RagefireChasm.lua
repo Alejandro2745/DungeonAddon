@@ -20,6 +20,7 @@ local NEERU = { npc = "Neeru Fireblade", zone = "Orgrimmar", x = 49.6, y = 50.6 
 ns.RegisterDungeon{
     key = "rfc",
     name = "Sima Ígnea",
+    names = { enUS = "Ragefire Chasm" },
     aliases = { "sima ignea", "sima", "ragefire chasm", "ragefire", "rfc" },
     minLevel = 13,
     maxLevel = 18,

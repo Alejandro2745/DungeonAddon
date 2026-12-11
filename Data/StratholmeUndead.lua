@@ -22,6 +22,7 @@ local IN = "Stratholme: Entrada de servicio"
 ns.RegisterDungeon{
     key = "stratud",
     name = "Stratholme: Entrada de servicio",
+    names = { enUS = "Stratholme: Service Entrance" },
     aliases = { "stratholme entrada de servicio", "strat undead", "stratholme undead",
                 "service gate", "baron", "rivendare" },
     minLevel = 58,

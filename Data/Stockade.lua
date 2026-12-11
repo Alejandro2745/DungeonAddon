@@ -15,6 +15,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "stocks",
     name = "Las Mazmorras de Ventormenta",
+    names = { enUS = "The Stockade" },
     aliases = { "mazmorras de ventormenta", "las mazmorras", "mazmorras", "stockade",
                 "the stockade", "stocks" },
     minLevel = 24,

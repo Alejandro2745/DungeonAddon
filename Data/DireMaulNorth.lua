@@ -24,6 +24,7 @@ local IN = "La Masacre: Norte"
 ns.RegisterDungeon{
     key = "dmn",
     name = "La Masacre: Norte",
+    names = { enUS = "Dire Maul: North" },
     aliases = { "la masacre norte", "masacre norte", "dire maul north", "dmn", "tributo" },
     minLevel = 56,
     maxLevel = 60,

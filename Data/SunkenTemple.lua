@@ -19,6 +19,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "st",
     name = "El Templo Sumergido",
+    names = { enUS = "Sunken Temple" },
     aliases = { "templo sumergido", "templo", "sunken temple", "atal'hakkar", "atalhakkar" },
     minLevel = 50,
     maxLevel = 60,

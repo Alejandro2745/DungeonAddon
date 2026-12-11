@@ -27,6 +27,15 @@ local function color(key, text)
 end
 ns.Color = color
 
+-- Nombre de la dungeon en el idioma del cliente. En español se usa `name`; en
+-- otro idioma, `names[idioma]` y si no hay, el de inglés. `name` sigue siendo
+-- el nombre interno (por ejemplo, para comparar con la zona de un lugar).
+local LOCALE = GetLocale and GetLocale() or "esMX"
+function ns.DungeonName(d)
+    if LOCALE:sub(1, 2) == "es" or not d.names then return d.name end
+    return d.names[LOCALE] or d.names.enUS or d.name
+end
+
 -- Facción de una dungeon que solo una facción puede hacer, con su color:
 -- "Horda" (corto, para la lista) o "Solo Horda" (con long, para el encabezado). nil si son las dos.
 function ns.DungeonFactionTag(d, long)
@@ -107,7 +116,7 @@ local function compareDungeons(a, b)
     if aMax ~= bMax then return aMax > bMax end
     local aMin, bMin = a.minLevel or 0, b.minLevel or 0
     if aMin ~= bMin then return aMin > bMin end
-    return (a.name or a.key) < (b.name or b.key)
+    return ns.DungeonName(a) < ns.DungeonName(b)
 end
 
 -- Lo llaman los archivos de Data/ para añadir una dungeon.
@@ -336,7 +345,7 @@ local function printDungeonList()
     ns.Print(L.DUNGEONS)
     for _, d in ipairs(ns.dungeonOrder) do
         print(("  %s %s - %s"):format(
-            color("title", d.key), d.name, L.LEVELS:format(d.minLevel, d.maxLevel)))
+            color("title", d.key), ns.DungeonName(d), L.LEVELS:format(d.minLevel, d.maxLevel)))
     end
 end
 
@@ -370,6 +379,9 @@ local function findDungeon(arg)
     if ns.dungeons[arg] then return ns.dungeons[arg] end
     for _, d in ipairs(ns.dungeonOrder) do
         if d.name:lower() == arg then return d end
+        for _, localName in pairs(d.names or {}) do
+            if localName:lower() == arg then return d end
+        end
         for _, alias in ipairs(d.aliases or {}) do
             if alias == arg then return d end
         end
@@ -377,7 +389,7 @@ local function findDungeon(arg)
 end
 
 local function printDungeon(d)
-    ns.Print(("%s - %s"):format(color("title", d.name), L.LEVELS:format(d.minLevel, d.maxLevel)))
+    ns.Print(("%s - %s"):format(color("title", ns.DungeonName(d)), L.LEVELS:format(d.minLevel, d.maxLevel)))
     if d.entrance and d.entrance.x then
         print("  " .. L.ENTRANCE:format(d.entrance.zone, d.entrance.x, d.entrance.y))
     end

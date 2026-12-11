@@ -27,6 +27,7 @@ local THREE_WINGS = {
 ns.RegisterDungeon{
     key = "sm",
     name = "Monasterio Escarlata",
+    names = { enUS = "Scarlet Monastery" },
     aliases = { "monasterio escarlata", "monasterio", "escarlata", "scarlet monastery", "scarlet" },
     minLevel = 30,
     maxLevel = 46,

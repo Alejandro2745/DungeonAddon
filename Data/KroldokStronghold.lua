@@ -18,6 +18,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "kroldok",
     name = "Bastión de Krol'dok",
+    names = { enUS = "Krol'dok Stronghold" },
     aliases = { "bastion de krol'dok", "bastión de krol'dok", "bastion de kroldok",
                 "krol'dok", "kroldok", "krol dok", "krol'dok stronghold" },
     -- Warcraft Tavern dice 40-47; Method y la wiki 40-45.

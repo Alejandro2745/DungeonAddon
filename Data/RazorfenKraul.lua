@@ -15,6 +15,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "rfk",
     name = "Zahúrda Rajacieno",
+    names = { enUS = "Razorfen Kraul" },
     aliases = { "zahurda rajacieno", "zahúrda rajacieno", "zahurda", "zahúrda",
                 "rajacieno", "razorfen kraul", "kraul" },
     minLevel = 29,

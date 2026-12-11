@@ -20,6 +20,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "bfd",
     name = "Cavernas de Brazanegra",
+    names = { enUS = "Blackfathom Deeps" },
     aliases = { "cavernas de brazanegra", "brazanegra", "blackfathom deeps", "blackfathom" },
     minLevel = 24,
     maxLevel = 32,

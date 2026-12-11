@@ -19,6 +19,7 @@ local IN = "El Bancal del Creador"
 ns.RegisterDungeon{
     key = "bancal",
     name = "El Bancal del Creador",
+    names = { enUS = "Shaper's Terrace" },
     aliases = { "el bancal del creador", "bancal del creador", "bancal", "shaper's terrace", "shapers terrace" },
     minLevel = 58,
     maxLevel = 60,

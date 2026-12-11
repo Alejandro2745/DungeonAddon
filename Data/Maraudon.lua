@@ -14,6 +14,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "mara",
     name = "Maraudon",
+    names = { enUS = "Maraudon" },
     aliases = { "maraudon" },
     -- Las guías de Forever no coinciden (46-55, o 45-53 y 48-57 para el interior).
     minLevel = 45,

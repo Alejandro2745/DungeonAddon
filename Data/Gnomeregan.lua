@@ -23,6 +23,7 @@ local IN = "Gnomeregan"
 ns.RegisterDungeon{
     key = "gnomer",
     name = "Gnomeregan",
+    names = { enUS = "Gnomeregan" },
     aliases = { "gnomeregan", "gnomer" },
     minLevel = 29,
     maxLevel = 38,

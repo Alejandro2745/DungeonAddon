@@ -18,6 +18,7 @@ local QUESTIONER_HINT = "The Questioner está tras la puerta con barrotes a la d
 ns.RegisterDungeon{
     key = "alcaz",
     name = "Prisión de Alcaz",
+    names = { enUS = "Alcaz Island Prison" },
     aliases = { "alcaz", "prision", "prisión", "alcaz prison" },
     minLevel = 48,
     maxLevel = 55,

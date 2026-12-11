@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: DungeonAddon
+## Title: Dungeon Briefing
 ## Notes: Guía de misiones para dungeons: dónde conseguirlas, cadenas y si se hacen dentro o fuera.
 ## Author: Alejandro2745
 ## Version: @project-version@

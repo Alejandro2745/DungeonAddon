@@ -21,6 +21,7 @@ local IN = "Ciudad de Dalaran"
 ns.RegisterDungeon{
     key = "dala",
     name = "Ciudad de Dalaran",
+    names = { enUS = "City of Dalaran" },
     aliases = { "ciudad de dalaran", "dalaran", "city of dalaran" },
     -- Warcraft Tavern y Method: 28-35; la wiki: 28-34.
     minLevel = 28,

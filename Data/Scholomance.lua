@@ -32,6 +32,7 @@ local DEEDS = {
 ns.RegisterDungeon{
     key = "scholo",
     name = "Scholomance",
+    names = { enUS = "Scholomance" },
     aliases = { "scholomance", "scholo", "escolomancia" },
     minLevel = 58,
     maxLevel = 60,

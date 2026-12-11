@@ -18,6 +18,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "wc",
     name = "Cuevas de los Lamentos",
+    names = { enUS = "Wailing Caverns" },
     aliases = { "cuevas de los lamentos", "cueva de los lamentos", "lamentos",
                 "wailing caverns", "wailing" },
     minLevel = 15,

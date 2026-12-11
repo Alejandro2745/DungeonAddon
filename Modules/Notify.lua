@@ -14,7 +14,7 @@ frame:SetScript("OnEvent", function(_, _, arg1, arg2)
     if not q then return end
     local d = ns.dungeons[q.dungeon]
 
-    ns.Print(L.NOTIFY_QUEST:format(d.name, ns.Color("title", ns.QuestTitle(q))))
+    ns.Print(L.NOTIFY_QUEST:format(ns.DungeonName(d), ns.Color("title", ns.QuestTitle(q))))
     for _, o in ipairs(q.objectives or {}) do
         local line = "   " .. ns.WhereTag(o.where) .. " " .. o.text
         if o.hint then line = line .. ns.Color("muted", " - " .. o.hint) end

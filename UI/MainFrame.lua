@@ -246,7 +246,7 @@ function UI:Create()
     self.entranceButton:SetText(L.MAP_ENTRANCE)
     self.entranceButton:SetScript("OnClick", function()
         local d = ns.dungeons[UI.selectedKey]
-        if d then ns.SetWaypoint(d.entrance, d.name) end
+        if d then ns.SetWaypoint(d.entrance, ns.DungeonName(d)) end
     end)
 
     -- Nota de la entrada (ej. qué puerta es cada ala): tooltip y, al hacer clic, chat.
@@ -356,7 +356,7 @@ function UI:RefreshDungeons()
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", 0, -y)
         row:SetPoint("TOPRIGHT", 0, -y)
-        row.name:SetText(ns.Color(ns.DungeonColorKey(d), d.name))
+        row.name:SetText(ns.Color(ns.DungeonColorKey(d), ns.DungeonName(d)))
         -- Cuenta solo las misiones que este personaje puede hacer.
         local total, done = 0, 0
         for _, q in ipairs(d.quests) do
@@ -431,7 +431,7 @@ function UI:RefreshQuests(keepView)
         self.entranceHelp:Hide()
     elseif d then
         list = d.quests
-        self.header:SetText(d.name)
+        self.header:SetText(ns.DungeonName(d))
         local sub = L.LEVELS:format(d.minLevel, d.maxLevel)
         local factionTag = ns.DungeonFactionTag(d, true)
         if factionTag then sub = sub .. "   " .. factionTag end
@@ -472,7 +472,7 @@ function UI:RefreshQuests(keepView)
             row:SetPoint("TOPRIGHT", 0, -y)
             row.title:SetText(ns.QuestTitle(q))
             -- En resultados de búsqueda se muestra la dungeon en vez de la categoría.
-            local metaLabel = searching and ns.dungeons[q.dungeon].name or ns.CategoryLabel(q)
+            local metaLabel = searching and ns.DungeonName(ns.dungeons[q.dungeon]) or ns.CategoryLabel(q)
             row.meta:SetText(L.QUEST_LEVEL:format(q.level or 0) .. "   "
                 .. ns.Color("muted", metaLabel))
 

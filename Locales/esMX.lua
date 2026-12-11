@@ -3,7 +3,7 @@
 local _, ns = ...
 
 ns.L = {
-    ADDON_NAME     = "DungeonAddon",
+    ADDON_NAME     = "Dungeon Briefing",
     LOADED         = "cargado. |cffffd100/da|r abre la ventana, |cffffd100/da ayuda|r muestra los comandos.",
 
     HELP_TITLE     = "Comandos:",
@@ -17,7 +17,7 @@ ns.L = {
     HELP_POS       = "|cffffd100/da pos|r - muestra tu zona y coordenadas (para verificar datos)",
 
     -- Ventana
-    WINDOW_TITLE   = "DungeonAddon - Misiones de dungeons",
+    WINDOW_TITLE   = "Dungeon Briefing - Misiones de dungeons",
     SELECT_DUNGEON = "Elige una dungeon de la lista.",
     FILTERS        = "Mostrar:",
     NO_QUESTS      = "No hay misiones con estos filtros.",

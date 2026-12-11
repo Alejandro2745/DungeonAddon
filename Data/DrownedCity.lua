@@ -24,6 +24,7 @@ local TABLETS_HINT = "1) Pasando el primer jefe, junto a la calavera troll gigan
 ns.RegisterDungeon{
     key = "anegada",
     name = "La Ciudad Anegada",
+    names = { enUS = "The Drowned City" },
     aliases = { "ciudad anegada", "anegada", "drowned city", "the drowned city", "drowned" },
     -- Warcraft Tavern y la wiki dicen 35-42; Method 35-40.
     minLevel = 35,

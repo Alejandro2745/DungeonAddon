@@ -21,6 +21,7 @@ local IN = "Cumbre de Roca Negra superior"
 ns.RegisterDungeon{
     key = "ubrs",
     name = "Cumbre de Roca Negra superior",
+    names = { enUS = "Upper Blackrock Spire" },
     aliases = { "cumbre de roca negra superior", "cumbre superior", "upper blackrock spire", "ubrs" },
     minLevel = 59,
     maxLevel = 60,

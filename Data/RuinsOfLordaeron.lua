@@ -13,6 +13,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "rol",
     name = "Ruinas de Lordaeron",
+    names = { enUS = "Ruins of Lordaeron" },
     aliases = { "ruinas de lordaeron", "ruinas", "lordaeron", "ruins of lordaeron" },
     -- Method dice 15-22; Rankedboost 15-20.
     minLevel = 15,

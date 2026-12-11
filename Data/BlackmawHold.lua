@@ -21,6 +21,7 @@ local IN = "Bastión Faucenegra"
 ns.RegisterDungeon{
     key = "faucenegra",
     name = "Bastión Faucenegra",
+    names = { enUS = "Blackmaw Hold" },
     aliases = { "bastion faucenegra", "faucenegra", "blackmaw hold", "blackmaw", "bmh" },
     minLevel = 55,
     maxLevel = 60,

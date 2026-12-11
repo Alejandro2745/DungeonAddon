@@ -20,6 +20,7 @@ local IN = "Horado Rajacieno"
 ns.RegisterDungeon{
     key = "rfd",
     name = "Horado Rajacieno",
+    names = { enUS = "Razorfen Downs" },
     aliases = { "horado rajacieno", "horado", "razorfen downs", "downs" },
     minLevel = 37,
     maxLevel = 46,

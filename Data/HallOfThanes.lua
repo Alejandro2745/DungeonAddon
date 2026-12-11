@@ -14,6 +14,7 @@ local _, ns = ...
 ns.RegisterDungeon{
     key = "thanes",
     name = "Salón de los Señores Feudales",
+    names = { enUS = "Hall of Thanes" },
     aliases = { "salon de los señores feudales", "salón de los señores feudales",
                 "señores feudales", "senores feudales", "hall of thanes", "thanes" },
     minLevel = 13,

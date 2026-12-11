@@ -21,6 +21,7 @@ local IN = "Zul'Farrak"
 ns.RegisterDungeon{
     key = "zf",
     name = "Zul'Farrak",
+    names = { enUS = "Zul'Farrak" },
     aliases = { "zul'farrak", "zulfarrak", "zul farrak", "zf" },
     minLevel = 44,
     maxLevel = 54,
