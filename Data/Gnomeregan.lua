@@ -154,7 +154,7 @@ ns.RegisterDungeon{
             title = "Gyrodrillmatic Excavationators",
             level = 20,
             faction = "Alliance",
-            giver = { npc = "Shoni the Shilent", zone = "Stormwind" },
+            giver = { npc = "Shoni the Shilent", zone = "Stormwind", x = 62.6, y = 34.1 },
             objectives = {
                 { text = "24 Tripas robomecánicas", where = "inside", hint = "Las sueltan los robots de adentro" },
             },
