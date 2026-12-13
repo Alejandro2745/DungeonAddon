@@ -28,7 +28,7 @@ ns.RegisterDungeon{
             id = 1221,
             title = "Blueleaf Tubers",
             level = 20,
-            giver = { npc = "Mebok Mizzyrix", zone = "The Barrens" },
+            giver = { npc = "Mebok Mizzyrix", zone = "The Barrens", x = 62.4, y = 37.6 },
             objectives = {
                 { text = "6 Tubérculos de hoja azul", where = "inside",
                   hint = "Saca la tuza con la Caja con agujeros y usa la Vara de mando para que busque" },

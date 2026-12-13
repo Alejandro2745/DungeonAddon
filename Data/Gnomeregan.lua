@@ -181,7 +181,7 @@ ns.RegisterDungeon{
             title = "Rig Wars",
             level = 25,
             faction = "Horde",
-            giver = { npc = "Nogg", zone = "Orgrimmar" },
+            giver = { npc = "Nogg", zone = "Orgrimmar", x = 76.0, y = 25.4 },
             objectives = {
                 { text = "Planos de la plataforma", where = "inside", hint = "En la caja fuerte de Thermaplugg" },
                 { text = "Combinación de la caja fuerte de Thermaplugg", where = "inside",
@@ -197,7 +197,7 @@ ns.RegisterDungeon{
             title = "Chief Engineer Scooty",
             level = 25,
             faction = "Horde",
-            giver = { npc = "Sovik", zone = "Orgrimmar" },
+            giver = { npc = "Sovik", zone = "Orgrimmar", x = 75.5, y = 25.3 },
             turnIn = { npc = "Scooty", zone = "Stranglethorn Vale" },
             objectives = {
                 { text = "Hablar con Scooty", where = "elsewhere", hint = "Bahía del Botín (barco desde Ratchet)" },

@@ -94,7 +94,7 @@ ns.RegisterDungeon{
             title = "Researching the Corruption",
             level = 18,
             faction = "Alliance",
-            giver = { npc = "Gershala Nightwhisper", zone = "Darkshore" },
+            giver = { npc = "Gershala Nightwhisper", zone = "Darkshore", x = 38.3, y = 43.0 },
             prereq = { 3765 },
             objectives = {
                 { text = "8 Tallos cerebrales corruptos", where = "both",

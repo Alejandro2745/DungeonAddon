@@ -61,7 +61,8 @@ ns.RegisterDungeon{
             title = "Important Heirlooms",
             level = 10,
             faction = "Alliance",
-            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside" },
+            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside",
+                      mapID = 1455, x = 32.2, y = 44.4 },
             objectives = {
                 { text = "8 Reliquias enanas", where = "inside",
                   hint = "En plataformas elevadas con velas, en los pasillos de toda la dungeon" },

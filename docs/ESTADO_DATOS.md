@@ -51,12 +51,19 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 - **IDs de mapa:** las zonas que tienen coordenadas tienen ID, comprobado en el
   juego por el usuario (Riverglades 2548; Dalaran no tiene mapa propio y usa el de
-  Alterac Mountains, 1416). Faltan los de Thousand Needles, Darkshore, Durotar y
-  Winterspring, que todavía no tienen coordenadas.
+  Alterac Mountains, 1416). Darkshore 1439, Durotar 1411 y Winterspring 1452 salen
+  de la guía RestedXP, sin comprobar. Falta Thousand Needles.
 - **Stormwind:** el juego usa el mapa 1453, pero con la forma **moderna** de la
   ciudad (Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
   (62.6, 34.1)). Las coordenadas de Classic que queden en Stormwind probablemente
   estén mal; las tomadas del mapa moderno (Mathias Shaw) deberían servir.
+- **Guía RestedXP de Forever** (addon RXPGuides, carpeta `Guides/forever`): trae
+  coordenadas de mundo de NPCs y los IDs de las misiones hasta nivel ~22. Se
+  convierten a % del mapa con los pasos que traen los dos formatos (`--c:`), que dan
+  exacto en lo comprobado (Magni, Farsen, Kristof). En Stormwind los `--c:` son del
+  mapa de Classic, así que ahí se convierte con dos puntos del juego (Shoni y
+  Nightingale); con eso Mathias Shaw da (78.2, 70.7), igual que la guía de Forever.
+  Coordenadas de esa guía: sin comprobar en el juego.
 - **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
   (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
   por ahora; queda con las fuentes web.
@@ -74,9 +81,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
     Colmillo Oscuro como objetivos; puede pedir más cosas.
   - *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
     confirmar en Forever.
-- **Coordenadas que faltan:** Alba Fairmoon, Lumina Windsinger, Trevan Rol.
-- **Coordenadas de Classic en Stormwind, probablemente mal:** Wilder Thistlenettle
-  (65.4, 21.2) y Baros Alexston (49.2, 30.2).
+- **Coordenadas que faltan:** Lumina Windsinger, Trevan Rol.
+- **Coordenadas de la guía RestedXP, sin comprobar:** Wilder Thistlenettle (70.2,
+  40.8) y Baros Alexston (57.7, 47.9) en Stormwind; Wiley the Black, el Traidor Defias
+  y Alba Fairmoon.
 
 ### Maraudon
 
@@ -101,6 +109,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Nombre en español** de la dungeon en el cliente.
 - **Horda:** si puede hacer *The Restless Dead* y *An Ancient Grudge* (Method dice
   que sí, Warcraft Tavern que no).
+- **Thom Filch:** la guía RestedXP lo pone en el mapa de Ironforge (32.2, 44.4); se
+  cargó con `mapID = 1455`, sin comprobar. Afadra Dunwall sale en (32.7, 47.7) del
+  mismo mapa: hay que ver si eso es dentro de la dungeon o afuera.
 
 ### Ruinas de Lordaeron
 
@@ -108,14 +119,15 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   pueden hacer desde el 16 en grupo de 5.
 - Qué enemigos sueltan las **Extremidades intactas**.
 - Qué completa *A Frightened Request*.
-- **IDs que faltan:** *Unending Torment* (partes 2 a 5, Horda). *Remember That I
-  Love You* (2) es 95161 y se entrega a Avette Bosquevil en Bosque del Ocaso; faltan
+- ***Unending Torment*:** la cadena 97288 a 97292 sale de la guía RestedXP. *Remember
+  That I Love You* (2) es 95161 y se entrega a Avette Bosquevil en Bosque del Ocaso; faltan
   sus coordenadas, su nombre en inglés y saber si la cadena sigue.
 - **Coordenadas:** las de la wiki usan mapas de Forever; en Stormwind y Entrañas
   pueden no coincidir. La Matrona Nightingale estaba en (47.2, 38.4) según la wiki y
   una guía de misiones en el juego la pone en (56.3, 54.0) del mapa 1453: se usa
-  esa. Faltan comprobar Lady Dena Kennedy y General Marcus Jonathan. La entrada ya está comprobada (puerta de Entrañas en
-  Tirisfal, 62.0, 64.7).
+  esa. Lady Dena Kennedy (68.5, 28.2) y General Marcus Jonathan (69.1, 82.7) salen
+  de la guía RestedXP, sin comprobar. La entrada ya está comprobada (puerta de
+  Entrañas en Tirisfal, 62.0, 64.7).
 
 ### La Ciudad Anegada
 
@@ -130,8 +142,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Falfindel:** si está en Thalanaar o en Tierras Bajas Salvajes.
 - **Diario de Lonebrow:** si está en Mil Agujas o en Sierra Espolón.
 - **Misiones de guerrero:** faltan los IDs de los pasos previos.
-- **Coordenadas que faltan:** Mebok Mizzyrix, Treshala Fallowbrook, Falfindel
-  Waywarder, Auld Stonespire, Varimathras, Thun'grim Firegaze.
+- **Coordenadas que faltan:** Treshala Fallowbrook, Falfindel Waywarder, Auld Stonespire, Varimathras, Thun'grim Firegaze.
 
 ### Bastión de Krol'dok
 
@@ -165,16 +176,17 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 ### Cuevas de los Lamentos
 
 - **Nivel de *Leaders of the Fang*:** 10 o 15.
-- ***In Nightmares*:** el ID puede ser 3369 o 3370; todavía no está cargada.
+- ***In Nightmares*:** el ID es 3369 según la guía RestedXP; todavía no está cargada.
 - **Cantidades de *Deviate Hides* y *Smart Drinks*:** no se leyeron textuales en la guía.
-- **Coordenadas que faltan:** Crane Operator Bigglefuzz, Mebok Mizzyrix,
-  Apothecary Zamah, Nara Wildmane.
+- **Coordenadas:** Bigglefuzz, Mebok, Zamah, Nara Wildmane, Hamuul, Tonga y Falla
+  Sagewind (arriba de la entrada, en el mapa de Los Baldíos) salen de la guía
+  RestedXP, sin comprobar. Faltan Ebru y Nalpak (la guía los da en el mapa de Kalimdor).
 
 ### Castillo de Colmillo Oscuro
 
 - Dónde está el **Cuerno de Xelthos** (pícaro).
 - Las dos misiones de paladín están en Las Minas de la Muerte.
-- **Coordenadas que faltan:** High Executor Hadrec, Keeper Bel'dugur, Dalar
+- **Coordenadas que faltan:** High Executor Hadrec, Dalar
   Dawnweaver, Doan Karhan, Dead Drop.
 
 ### Las Mazmorras de Ventormenta
@@ -222,7 +234,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   comprobar en Wowhead: 2841, 2922, 2924, 2926, 2928, 2929, 2930 y 2962.
 - **Entrada (24, 40):** no dice de qué mapa (Dun Morogh usa primero el moderno, 27).
 - **Falta la repetible *The Sparklematic 5200!*.**
-- **Coordenadas que faltan:** Scooty, Nogg, Sovik.
+- **Coordenadas que faltan:** Scooty. Nogg y Sovik salen de la guía RestedXP.
 
 ### Zul'Farrak
 
@@ -314,8 +326,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 ### Sima Ígnea
 
 - **Nivel requerido:** 9 según las guías (la wiki de Classic dice 15-16).
-- **Coordenadas de Rahauro, Varimathras y Thrall:** son de la wiki de Classic.
-- Qué NPC da los pasos 5727 y 5729 de *Hidden Enemies*.
+- **Coordenadas de Rahauro y Thrall:** son de la wiki de Classic; la guía RestedXP
+  las confirma. Varimathras se cambió a la de esa guía.
+- *Hidden Enemies*: según la guía RestedXP, Thrall da 5727, 5728 y 5729, y Neeru
+  Fireblade da 5730.
 
 ### El Templo Sumergido
 

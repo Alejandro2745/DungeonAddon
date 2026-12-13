@@ -5,7 +5,8 @@
 --   da 15-16.
 -- - Hidden Enemies: el orden 5726 → 5727 → 5728 → 5729 → 5730 es el de Wowhead; Warcraft
 --   Tavern se salta el 5727. Las armas son del último paso (Wowhead), no del 5728.
--- - Coordenadas: entrada y Neeru de Warcraft Tavern/wiki; Rahauro, Varimathras y Thrall de
+-- - Coordenadas: entrada y Neeru de Warcraft Tavern/wiki; Varimathras de la guía RestedXP
+--   de Forever (convertida a % del mapa); Rahauro y Thrall de
 --   la wiki de Classic.
 --
 -- Jefes: Oggleflint, Taragaman the Hungerer, Jergosh the Invoker y Bazzalan (el último).
@@ -68,7 +69,7 @@ ns.RegisterDungeon{
             title = "The Power to Destroy...",
             level = 9,
             faction = "Horde",
-            giver = { npc = "Varimathras", zone = "Undercity", x = 56.6, y = 92.4 },
+            giver = { npc = "Varimathras", zone = "Undercity", x = 56.2, y = 96.2 },
             objectives = {
                 { text = "Spells of Shadow", where = "inside", hint = "Lo sueltan los Searing Blade Cultist y Warlock" },
                 { text = "Incantations from the Nether", where = "inside", hint = "Lo sueltan los Searing Blade Cultist y Warlock" },
@@ -101,6 +102,7 @@ ns.RegisterDungeon{
                            note = "Trae una Insignia de teniente de la Roca del Cráneo (Burning Blade), al este de Orgrimmar" },
                 [5727] = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8,
                            note = "Muéstrale la insignia a Neeru Fireblade y vuelve con Thrall" },
+                [5728] = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8 },
                 [5729] = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8, note = "Habla con Neeru Fireblade" },
                 [5730] = { npc = "Neeru Fireblade", zone = "Orgrimmar", x = 49.6, y = 50.6,
                            note = "Cuéntale a Thrall lo que sabes; da el arma de Orgrimmar" },

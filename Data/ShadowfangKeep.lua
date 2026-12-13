@@ -49,7 +49,7 @@ ns.RegisterDungeon{
             title = "The Book of Ur",
             level = 16,
             faction = "Horde",
-            giver = { npc = "Keeper Bel'dugur", zone = "Undercity" },
+            giver = { npc = "Keeper Bel'dugur", zone = "Undercity", x = 53.7, y = 54.5 },
             objectives = {
                 { text = "El Libro de Ur", where = "inside",
                   hint = "En un estante de la biblioteca redonda donde está Fenrus the Devourer" },

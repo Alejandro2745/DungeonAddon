@@ -45,7 +45,7 @@ ns.RegisterDungeon{
             level = 22,
             faction = "Alliance",
             startsFrom = { item = "Cresta de Lordaeron", zone = "Ruinas de Lordaeron" },
-            turnIn = { npc = "Lady Dena Kennedy", zone = "Stormwind", x = 70.2, y = 29.8 },
+            turnIn = { npc = "Lady Dena Kennedy", zone = "Stormwind", x = 68.5, y = 28.2 },
             objectives = {
                 { text = "Encontrar la Cresta de Lordaeron", where = "inside",
                   hint = "Aparece en un lugar al azar: tras una puerta cerca del Barón, en un cuarto en la ruta de Bjork o al final de los techos con gárgolas" },
@@ -61,7 +61,7 @@ ns.RegisterDungeon{
             level = 22,
             faction = "Alliance",
             startsFrom = { item = "Insignia ensangrentada", zone = "Ruinas de Lordaeron" },
-            turnIn = { npc = "General Marcus Jonathan", zone = "Stormwind", x = 63.8, y = 75.4 },
+            turnIn = { npc = "General Marcus Jonathan", zone = "Stormwind", x = 69.1, y = 82.7 },
             objectives = {
                 { text = "10 Insignias ensangrentadas", where = "inside",
                   hint = "Las sueltan los Esqueletos (según Method)" },
@@ -151,12 +151,23 @@ ns.RegisterDungeon{
             faction = "Horde",
             startsFrom = { item = "Cabeza abominable", zone = "Ruinas de Lordaeron" },
             turnIn = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4 },
+            chain = { 97288, 97289, 97290, 97291, 97292 },
+            chainSteps = {
+                [97289] = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4,
+                            note = "Se entrega a la Abominación inacabada, cerca de Faranell" },
+                [97290] = { npc = "Unfinished Abomination", zone = "Undercity", x = 45.9, y = 61.8,
+                            note = "Vuelve con Faranell" },
+                [97291] = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4,
+                            note = "Saca la Blisterweed de la maceta detrás de Martha Alliestar" },
+                [97292] = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4,
+                            note = "Usa el Hissing Serum junto al gusano del piso de arriba" },
+            },
             objectives = {
                 { text = "Llevar la Cabeza abominable al Maestro boticario Faranell", where = "elsewhere",
                   hint = "Entrañas" },
             },
             summary = "La cabeza la suelta The Baron. Es la primera de una cadena de 5 partes "
-                .. "(las demás sin ID conocido). Pide nivel 15 desde una corrección del 6 de "
+                .. "(97288 a 97292, según la guía RestedXP de Forever). Pide nivel 15 desde una corrección del 6 de "
                 .. "noviembre.",
             verified = false,
         },

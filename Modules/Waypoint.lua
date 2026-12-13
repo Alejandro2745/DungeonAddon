@@ -48,6 +48,10 @@ local ZONE_MAPS = {
     ["Searing Gorge"]       = { 1427 },
     ["Duskwood"]            = { 1431 },
     ["Eastern Plaguelands"] = { 1423 },
+    -- De la guía RestedXP de Forever, sin comprobar en el juego.
+    ["Darkshore"]           = { 1439 },
+    ["Durotar"]             = { 1411 },
+    ["Winterspring"]        = { 1452 },
 }
 
 function ns.ResolveMapID(place)

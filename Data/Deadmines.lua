@@ -34,7 +34,7 @@ ns.RegisterDungeon{
             title = "Collecting Memories",
             level = 14,
             faction = "Alliance",
-            giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 65.4, y = 21.2 },
+            giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 70.2, y = 40.8 },
             objectives = {
                 { text = "4 Tarjetas del sindicato minero", where = "outside",
                   hint = "Las sueltan los mineros no-muertos del túnel ANTES del portal" },
@@ -49,7 +49,7 @@ ns.RegisterDungeon{
             title = "Oh Brother. . .",
             level = 15,
             faction = "Alliance",
-            giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 65.4, y = 21.2 },
+            giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 70.2, y = 40.8 },
             objectives = {
                 { text = "Insignia de la Liga de Expedicionarios de Thistlenettle", where = "outside",
                   hint = "La suelta el Capataz Thistlenettle (élite), al final de la zona no-muerta antes del portal" },
@@ -85,7 +85,7 @@ ns.RegisterDungeon{
             chainSteps = {
                 [65]  = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Ve con Wiley the Black en Lakeshire (Redridge)" },
-                [132] = { npc = "Wiley the Black", zone = "Redridge",
+                [132] = { npc = "Wiley the Black", zone = "Redridge", x = 26.5, y = 45.3,
                           note = "Está en Lakeshire. Te manda de regreso con Gryan" },
                 [135] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Ve con Mathias Shaw (SI:7, Stormwind)" },
@@ -93,7 +93,7 @@ ns.RegisterDungeon{
                           note = "Te manda de regreso con Gryan" },
                 [142] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Habla con el Traidor Defias" },
-                [155] = { npc = "Traidor Defias", zone = "Westfall",
+                [155] = { npc = "Traidor Defias", zone = "Westfall", x = 55.7, y = 47.5,
                           note = "Escóltalo hasta Moonbrook; ahí revela la entrada" },
                 [166] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Mata a Edwin VanCleef dentro de la dungeon" },
@@ -114,7 +114,7 @@ ns.RegisterDungeon{
             level = 16,
             faction = "Alliance",
             startsFrom = { item = "Una carta sin enviar", zone = "Las Minas de la Muerte" },
-            turnIn = { npc = "Baros Alexston", zone = "Stormwind", x = 49.2, y = 30.2 },
+            turnIn = { npc = "Baros Alexston", zone = "Stormwind", x = 57.7, y = 47.9 },
             objectives = {
                 { text = "Entregar la carta a Baros Alexston", where = "elsewhere",
                   hint = "Plaza de la Catedral, Stormwind" },
@@ -154,11 +154,11 @@ ns.RegisterDungeon{
             title = "Destruction in Deadmines",
             level = 14,
             faction = "Alliance",
-            giver = { npc = "Alba Fairmoon", zone = "Westfall" },
+            giver = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0 },
             prereq = { 92752 },
             chain = { 92742, 92744, 92745, 92747, 92749, 92752, 92753 },
             chainSteps = {
-                [92742] = { npc = "Alba Fairmoon", zone = "Westfall",
+                [92742] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
                             note = "Empieza en Sentinel Hill: probar los pozos de Westfall" },
                 [92744] = { note = "Agallas de múrloc" },
                 [92745] = { note = "Revisar el estado de las minas" },
