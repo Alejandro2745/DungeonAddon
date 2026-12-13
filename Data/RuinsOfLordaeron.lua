@@ -5,6 +5,7 @@
 --   la Cresta, las Insignias y la Carta. Warcraft Tavern no tiene guía (404).
 -- - `level` es el nivel de la misión según la wiki (21-22); Method dice 16. Según el
 --   usuario, se pueden hacer desde el 16 en grupo de 5.
+-- - Las misiones de Alianza las comprobó el usuario en el juego (verified = true).
 -- - Las coordenadas son las de la wiki en los mapas de Forever. La entrada la comprobó
 --   el usuario: es la puerta principal de Entrañas en Tirisfal; la dungeon está
 --   apenas se entra, a la izquierda.
@@ -37,7 +38,7 @@ ns.RegisterDungeon{
             },
             summary = "Captain Truman está dentro de la dungeon y recibe la cabeza ahí mismo. "
                 .. "Recógela al entrar.",
-            verified = false,
+            verified = true,
         },
         {
             id = 95189,
@@ -53,7 +54,7 @@ ns.RegisterDungeon{
             },
             summary = "La cresta inicia la misión. Las coordenadas de Stormwind son del mapa "
                 .. "de Forever según la wiki.",
-            verified = false,
+            verified = true,
         },
         {
             id = 95195,
@@ -67,7 +68,7 @@ ns.RegisterDungeon{
                   hint = "Las sueltan los Esqueletos (según Method)" },
             },
             summary = "La primera insignia inicia la misión. Se entrega en Stormwind.",
-            verified = false,
+            verified = true,
         },
         {
             id = 92415,
@@ -87,7 +88,7 @@ ns.RegisterDungeon{
             },
             summary = "La carta está cerca de Rath'mael (Method). Sigue con una segunda parte "
                 .. "(95161, dato del usuario) que se entrega a Avette Bosquevil en Bosque del Ocaso.",
-            verified = false,
+            verified = true,
         },
 
         -- Horda

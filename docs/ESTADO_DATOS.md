@@ -40,7 +40,12 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
-Todo tiene `verified = false`.
+Todo tiene `verified = false`, salvo las misiones de Alianza del Salón de los Señores
+Feudales y de Ruinas de Lordaeron, que el usuario comprobó en el juego.
+
+Las guías RestedXP también traen ubicaciones dentro de las dungeons: no se usan para
+cambiar lo que ya estaba anotado como DENTRO o AFUERA. Para eso manda la wiki y lo
+anotado, salvo que el usuario lo confirme distinto en el juego.
 
 ## Pendiente de verificar en el juego
 
@@ -109,9 +114,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Nombre en español** de la dungeon en el cliente.
 - **Horda:** si puede hacer *The Restless Dead* y *An Ancient Grudge* (Method dice
   que sí, Warcraft Tavern que no).
-- **Thom Filch:** la guía RestedXP lo pone en el mapa de Ironforge (32.2, 44.4); se
-  cargó con `mapID = 1455`, sin comprobar. Afadra Dunwall sale en (32.7, 47.7) del
-  mismo mapa: hay que ver si eso es dentro de la dungeon o afuera.
+- **Afadra Dunwall:** los datos dicen que está adentro, subiendo unas escaleras al
+  principio; el usuario cree que está afuera, cerca de la entrada. Sin cambiar hasta
+  confirmarlo.
 
 ### Ruinas de Lordaeron
 

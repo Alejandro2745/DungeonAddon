@@ -4,6 +4,7 @@
 -- actualizada el 17 de noviembre de 2026). Los IDs coinciden en las dos.
 -- - El nombre en español es el que usa el usuario; falta ver cómo lo llama el cliente.
 -- - Única coordenada: Earthseer Farsen (Warcraft Tavern). La entrada no tiene.
+-- - Las misiones de Alianza las comprobó el usuario en el juego (verified = true).
 -- - Horda: Warcraft Tavern dice que no tiene misiones; Method dice que puede hacer
 --   The Restless Dead y An Ancient Grudge. Esas dos quedan sin facción.
 --
@@ -39,7 +40,7 @@ ns.RegisterDungeon{
             summary = "Afadra está adentro, subiendo unas escaleras al principio. Se entrega a "
                 .. "ella misma. Warcraft Tavern la marca solo para Alianza; Method dice que "
                 .. "la Horda también puede hacerla. Se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 96395,
@@ -52,7 +53,7 @@ ns.RegisterDungeon{
             summary = "El Asistente fantasmal está en la segunda sala. Se puede entregar a la "
                 .. "salida. Warcraft Tavern la marca solo para Alianza; Method dice que la "
                 .. "Horda también puede hacerla. Se puede compartir.",
-            verified = false,
+            verified = true,
         },
 
         -- Alianza
@@ -61,15 +62,14 @@ ns.RegisterDungeon{
             title = "Important Heirlooms",
             level = 10,
             faction = "Alliance",
-            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside",
-                      mapID = 1455, x = 32.2, y = 44.4 },
+            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside" },
             objectives = {
                 { text = "8 Reliquias enanas", where = "inside",
                   hint = "En plataformas elevadas con velas, en los pasillos de toda la dungeon" },
             },
             summary = "Thom Filch está AFUERA, junto al puente que lleva a la entrada. Se "
                 .. "entrega a él mismo. Se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 96393,
@@ -91,7 +91,7 @@ ns.RegisterDungeon{
             },
             summary = "Farsen está en la Cantera de Gol'Bolar (Dun Morogh). Se entrega al Rey "
                 .. "Magni en Ironforge. Se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 98423,
@@ -106,7 +106,7 @@ ns.RegisterDungeon{
             },
             summary = "Empieza en la tablilla del Tratado, detrás de una puerta de bóveda en la "
                 .. "sala del último jefe. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
     },
 }
