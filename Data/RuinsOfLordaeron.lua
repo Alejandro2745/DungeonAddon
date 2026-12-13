@@ -76,12 +76,17 @@ ns.RegisterDungeon{
             faction = "Alliance",
             startsFrom = { item = "Papel arrugado", zone = "Ruinas de Lordaeron" },
             turnIn = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 47.2, y = 38.4 },
+            chain = { 92415, 95161 },
+            chainSteps = {
+                [95161] = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 47.2, y = 38.4,
+                            note = "Lleva la carta a Avette Bosquevil, en Bosque del Ocaso" },
+            },
             objectives = {
                 { text = "Llevar la Carta manchada de sangre a la Matrona Nightingale", where = "elsewhere",
                   hint = "Stormwind" },
             },
-            summary = "La carta está cerca de Rath'mael (Method). Sigue con una segunda parte, "
-                .. "Remember That I Love You (2), sin ID conocido.",
+            summary = "La carta está cerca de Rath'mael (Method). Sigue con una segunda parte "
+                .. "(95161, dato del usuario) que se entrega a Avette Bosquevil en Bosque del Ocaso.",
             verified = false,
         },
 

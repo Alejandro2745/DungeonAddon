@@ -108,8 +108,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   pueden hacer desde el 16 en grupo de 5.
 - Qué enemigos sueltan las **Extremidades intactas**.
 - Qué completa *A Frightened Request*.
-- **IDs que faltan:** *Remember That I Love You* (parte 2, Alianza) y *Unending
-  Torment* (partes 2 a 5, Horda).
+- **IDs que faltan:** *Unending Torment* (partes 2 a 5, Horda). *Remember That I
+  Love You* (2) es 95161 y se entrega a Avette Bosquevil en Bosque del Ocaso; faltan
+  sus coordenadas, su nombre en inglés y saber si la cadena sigue.
 - **Coordenadas:** las de la wiki usan mapas de Forever; en Stormwind y Entrañas
   pueden no coincidir. La entrada ya está comprobada (puerta de Entrañas en
   Tirisfal, 62.0, 64.7).
