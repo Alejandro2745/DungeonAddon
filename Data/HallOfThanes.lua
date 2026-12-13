@@ -85,9 +85,11 @@ ns.RegisterDungeon{
             chainSteps = {
                 [96392] = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5,
                             note = "Farsen's Watch: habla con Farsen para mirar con su pájaro" },
-                [96391] = { note = "Underground Map: mata Espías Hierro Negro cerca de (76.7, 60.7) hasta que "
-                                .. "uno suelte el Mapa Hierro Negro; úsalo y vuelve con Farsen. Nip 'Em in "
-                                .. "the Bud (96390, matar 10 espías) es opcional" },
+                [96391] = { item = "Mapa Hierro Negro (lo suelta un Espía Hierro Negro)",
+                            zone = "Dun Morogh", x = 76.7, y = 60.7,
+                            note = "Underground Map: mata espías en esa zona hasta que uno suelte el mapa; "
+                                .. "úsalo y vuelve con Farsen. Nip 'Em in the Bud (96390, matar 10 "
+                                .. "espías) es opcional" },
             },
             objectives = {
                 { text = "Cabeza de Durgen Dirgehammer", where = "inside",
