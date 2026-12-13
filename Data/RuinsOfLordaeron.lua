@@ -3,8 +3,11 @@
 -- - warcraft.wiki.gg (páginas de cada misión): objetivos, niveles, NPCs y coordenadas.
 -- - Method (wow-forever/dungeons/ruins-of-lordaeron): rango de niveles, de dónde salen
 --   la Cresta, las Insignias y la Carta. Warcraft Tavern no tiene guía (404).
--- - `level` es el nivel de la misión según la wiki (21-22); Method dice 16.
--- - Las coordenadas son las de la wiki en los mapas de Forever; la entrada no tiene.
+-- - `level` es el nivel de la misión según la wiki (21-22); Method dice 16. Según el
+--   usuario, se pueden hacer desde el 16 en grupo de 5.
+-- - Las coordenadas son las de la wiki en los mapas de Forever. La entrada la comprobó
+--   el usuario: es la puerta principal de Entrañas en Tirisfal; la dungeon está
+--   apenas se entra, a la izquierda.
 --
 -- Jefes (orden de Method, no confirmado como orden de pelea): Witherfang, The Baron,
 -- Viktor the Vile, The Abandoned, Bjork y Rath'mael (en la zona del cementerio).
@@ -18,7 +21,7 @@ ns.RegisterDungeon{
     -- Method dice 15-22; Rankedboost 15-20.
     minLevel = 15,
     maxLevel = 22,
-    entrance = { npc = "Ruinas sobre Entrañas", zone = "Tirisfal Glades" },
+    entrance = { npc = "Puerta de Entrañas (al entrar, a la izquierda)", zone = "Tirisfal Glades", x = 62.0, y = 64.7 },
 
     quests = {
         -- Alianza

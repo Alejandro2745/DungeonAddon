@@ -57,6 +57,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   ciudad (Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
   (62.6, 34.1)). Las coordenadas de Classic que queden en Stormwind probablemente
   estén mal; las tomadas del mapa moderno (Mathias Shaw) deberían servir.
+- **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
+  (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
+  por ahora; queda con las fuentes web.
 - **Número de interfaz del `.toc`:** 16001, según una guía; el addon carga.
 - Con Sima Ígnea están todas las dungeons de la lista de Method y warcraft.wiki.gg
   (sin raids).
@@ -101,13 +104,15 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### Ruinas de Lordaeron
 
-- **Nivel de las misiones:** la wiki dice 21-22 y Method 16.
+- **Nivel de las misiones:** la wiki dice 21-22 y Method 16. Según el usuario, se
+  pueden hacer desde el 16 en grupo de 5.
 - Qué enemigos sueltan las **Extremidades intactas**.
 - Qué completa *A Frightened Request*.
-- **IDs que faltan:** *Remember That I Love You* (parte 2) y *Unending Torment*
-  (partes 2 a 5).
+- **IDs que faltan:** *Remember That I Love You* (parte 2, Alianza) y *Unending
+  Torment* (partes 2 a 5, Horda).
 - **Coordenadas:** las de la wiki usan mapas de Forever; en Stormwind y Entrañas
-  pueden no coincidir. Falta la entrada (Ruinas sobre Entrañas).
+  pueden no coincidir. La entrada ya está comprobada (puerta de Entrañas en
+  Tirisfal, 62.0, 64.7).
 
 ### La Ciudad Anegada
 
