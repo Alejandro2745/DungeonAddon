@@ -78,18 +78,23 @@ ns.RegisterDungeon{
             faction = "Alliance",
             giver = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5 },
             turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
-            prereq = { 96390, 96391 },
-            chain = { 96390, 96391, 96393 },
+            -- Según el usuario, Nip 'Em in the Bud (96390) no hace falta: basta Farsen's
+            -- Watch y el mapa que suelta un espía. ID 96392 de la guía RestedXP.
+            prereq = { 96391 },
+            chain = { 96392, 96391, 96393 },
             chainSteps = {
-                [96390] = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5,
-                            note = "Nip 'Em in the Bud: matar 10 Espías Hierro Negro cerca de (76.7, 60.7)" },
-                [96391] = { note = "Underground Map: usa el Mapa Hierro Negro que suelta un espía y vuelve con Farsen" },
+                [96392] = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5,
+                            note = "Farsen's Watch: habla con Farsen para mirar con su pájaro" },
+                [96391] = { note = "Underground Map: mata Espías Hierro Negro cerca de (76.7, 60.7) hasta que "
+                                .. "uno suelte el Mapa Hierro Negro; úsalo y vuelve con Farsen. Nip 'Em in "
+                                .. "the Bud (96390, matar 10 espías) es opcional" },
             },
             objectives = {
                 { text = "Cabeza de Durgen Dirgehammer", where = "inside",
                   hint = "La suelta Durgen Dirgehammer, el último jefe" },
             },
-            summary = "Farsen está en la Cantera de Gol'Bolar (Dun Morogh). Se entrega al Rey "
+            summary = "Farsen está en la Cantera de Gol'Bolar (Dun Morogh). Empieza con Farsen's "
+                .. "Watch; después solo hace falta el mapa que suelta un espía. Se entrega al Rey "
                 .. "Magni en Ironforge. Se puede compartir.",
             verified = true,
         },
