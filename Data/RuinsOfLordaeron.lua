@@ -75,10 +75,10 @@ ns.RegisterDungeon{
             level = 22,
             faction = "Alliance",
             startsFrom = { item = "Papel arrugado", zone = "Ruinas de Lordaeron" },
-            turnIn = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 47.2, y = 38.4 },
+            turnIn = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 56.3, y = 54.0 },
             chain = { 92415, 95161 },
             chainSteps = {
-                [95161] = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 47.2, y = 38.4,
+                [95161] = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 56.3, y = 54.0,
                             note = "Lleva la carta a Avette Bosquevil, en Bosque del Ocaso" },
             },
             objectives = {

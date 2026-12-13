@@ -112,7 +112,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   Love You* (2) es 95161 y se entrega a Avette Bosquevil en Bosque del Ocaso; faltan
   sus coordenadas, su nombre en inglés y saber si la cadena sigue.
 - **Coordenadas:** las de la wiki usan mapas de Forever; en Stormwind y Entrañas
-  pueden no coincidir. La entrada ya está comprobada (puerta de Entrañas en
+  pueden no coincidir. La Matrona Nightingale estaba en (47.2, 38.4) según la wiki y
+  una guía de misiones en el juego la pone en (56.3, 54.0) del mapa 1453: se usa
+  esa. Faltan comprobar Lady Dena Kennedy y General Marcus Jonathan. La entrada ya está comprobada (puerta de Entrañas en
   Tirisfal, 62.0, 64.7).
 
 ### La Ciudad Anegada
