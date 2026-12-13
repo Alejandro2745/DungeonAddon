@@ -10,7 +10,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); coordenadas de Classic |
 | Maraudon | `Data/Maraudon.lua` | `mara` | 13 | Guía de Forever basada en Classic (no estaba en la beta) |
 | Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
-| Salón de los Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
+| El Salón de Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
 | Ruinas de Lordaeron | `Data/RuinsOfLordaeron.lua` | `rol` | 10 | Exclusiva de Forever (warcraft.wiki.gg, Method) |
 | La Ciudad Anegada | `Data/DrownedCity.lua` | `anegada` | 9 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
 | Zahúrda Rajacieno | `Data/RazorfenKraul.lua` | `rfk` | 9 | Forever (Warcraft Tavern, Method); casi igual a Classic |
@@ -40,7 +40,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
-Todo tiene `verified = false`, salvo las misiones de Alianza del Salón de los Señores
+Todo tiene `verified = false`, salvo las misiones de Alianza de El Salón de Señores
 Feudales y de Ruinas de Lordaeron, que el usuario comprobó en el juego.
 
 Las guías RestedXP también traen ubicaciones dentro de las dungeons: no se usan para
@@ -109,12 +109,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Cadenas incompletas** (falta quién da algunos pasos): *A Little Payback*
   (pasos 2-3) y *No Orc Left Behind* (pasos 3-4).
 
-### Salón de los Señores Feudales
+### El Salón de Señores Feudales
 
 Misiones de Alianza comprobadas en el juego.
 
-- **Nombre en español:** el addon usa "Salón de los Señores Feudales"; falta ver si
-  el cliente la llama exactamente así.
 - **No se puede comprobar con la Alianza:** si la Horda puede hacer *The Restless
   Dead* y *An Ancient Grudge* (Method dice que sí, Warcraft Tavern que no).
 

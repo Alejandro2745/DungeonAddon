@@ -1,8 +1,8 @@
--- Salón de los Señores Feudales (Hall of Thanes) - Ironforge antigua
+-- El Salón de Señores Feudales (Hall of Thanes) - Ironforge antigua
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (hall-of-thanes-quests,
 -- IDs de forever.warcraftdb.com) y Method (wow-forever/dungeons/hall-of-thanes,
 -- actualizada el 17 de noviembre de 2026). Los IDs coinciden en las dos.
--- - El nombre en español es el que usa el usuario; falta ver cómo lo llama el cliente.
+-- - Nombre en español: "El Salón de Señores Feudales", como lo llama el cliente (usuario).
 -- - Única coordenada: Earthseer Farsen (Warcraft Tavern). La entrada no tiene.
 -- - Las misiones de Alianza las comprobó el usuario en el juego (verified = true).
 -- - Horda: Warcraft Tavern dice que no tiene misiones; Method dice que puede hacer
@@ -14,9 +14,11 @@ local _, ns = ...
 
 ns.RegisterDungeon{
     key = "thanes",
-    name = "Salón de los Señores Feudales",
+    name = "El Salón de Señores Feudales",
     names = { enUS = "Hall of Thanes" },
-    aliases = { "salon de los señores feudales", "salón de los señores feudales",
+    aliases = { "el salón de señores feudales", "el salon de señores feudales",
+                "salón de señores feudales", "salon de señores feudales", "salon de senores feudales",
+                "salón de los señores feudales", "salon de los señores feudales",
                 "señores feudales", "senores feudales", "hall of thanes", "thanes" },
     minLevel = 13,
     maxLevel = 20,
@@ -30,7 +32,7 @@ ns.RegisterDungeon{
             id = 96394,
             title = "The Restless Dead",
             level = 10,
-            giver = { npc = "Afadra Dunwall", zone = "Salón de los Señores Feudales", where = "outside" },
+            giver = { npc = "Afadra Dunwall", zone = "El Salón de Señores Feudales", where = "outside" },
             objectives = {
                 { text = "Matar 15 Apariciones enfurecidas", where = "inside",
                   hint = "Fantasmas de las primeras salas" },
@@ -46,7 +48,7 @@ ns.RegisterDungeon{
             id = 96395,
             title = "An Ancient Grudge",
             level = 10,
-            giver = { npc = "Ghostly Attendant", zone = "Salón de los Señores Feudales" },
+            giver = { npc = "Ghostly Attendant", zone = "El Salón de Señores Feudales" },
             objectives = {
                 { text = "Derrotar a Faldrim Anvilmar", where = "inside", hint = "El primer jefe" },
             },
@@ -62,7 +64,7 @@ ns.RegisterDungeon{
             title = "Important Heirlooms",
             level = 10,
             faction = "Alliance",
-            giver = { npc = "Thom Filch", zone = "Salón de los Señores Feudales", where = "outside" },
+            giver = { npc = "Thom Filch", zone = "El Salón de Señores Feudales", where = "outside" },
             objectives = {
                 { text = "8 Reliquias enanas", where = "inside",
                   hint = "En plataformas elevadas con velas, en los pasillos de toda la dungeon" },
@@ -105,7 +107,7 @@ ns.RegisterDungeon{
             title = "The Treaty of Understanding",
             level = 9,
             faction = "Alliance",
-            startsFrom = { item = "Tratado de Entendimiento", zone = "Salón de los Señores Feudales" },
+            startsFrom = { item = "Tratado de Entendimiento", zone = "El Salón de Señores Feudales" },
             turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             objectives = {
                 { text = "Llevar el Tratado al Rey Magni", where = "elsewhere",
