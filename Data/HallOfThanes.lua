@@ -30,14 +30,14 @@ ns.RegisterDungeon{
             id = 96394,
             title = "The Restless Dead",
             level = 10,
-            giver = { npc = "Afadra Dunwall", zone = "Salón de los Señores Feudales" },
+            giver = { npc = "Afadra Dunwall", zone = "Salón de los Señores Feudales", where = "outside" },
             objectives = {
                 { text = "Matar 15 Apariciones enfurecidas", where = "inside",
                   hint = "Fantasmas de las primeras salas" },
                 { text = "Matar 10 Almas atormentadas", where = "inside",
                   hint = "Fantasmas de las primeras salas" },
             },
-            summary = "Afadra está adentro, subiendo unas escaleras al principio. Se entrega a "
+            summary = "Afadra está AFUERA, cerca de la entrada (comprobado en el juego). Se entrega a "
                 .. "ella misma. Warcraft Tavern la marca solo para Alianza; Method dice que "
                 .. "la Horda también puede hacerla. Se puede compartir.",
             verified = true,

@@ -80,14 +80,15 @@ ns.RegisterDungeon{
             chain = { 92415, 95161 },
             chainSteps = {
                 [95161] = { npc = "Orphan Matron Nightingale", zone = "Stormwind", x = 56.3, y = 54.0,
-                            note = "Lleva la carta a Avette Bosquevil, en Bosque del Ocaso" },
+                            note = "Llévale la carta a Avette Fellwood (Avette Bosquevil), en Villa Oscura, Bosque del Ocaso (73.0, 44.5)" },
             },
             objectives = {
                 { text = "Llevar la Carta manchada de sangre a la Matrona Nightingale", where = "elsewhere",
                   hint = "Stormwind" },
             },
             summary = "La carta está cerca de Rath'mael (Method). Sigue con una segunda parte "
-                .. "(95161, dato del usuario) que se entrega a Avette Bosquevil en Bosque del Ocaso.",
+                .. "(95161) que se entrega a Avette Fellwood en Villa Oscura, Bosque del Ocaso (73.0, 44.5). "
+                .. "La wiki no muestra más partes después.",
             verified = true,
         },
 

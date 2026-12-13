@@ -111,28 +111,21 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### Salón de los Señores Feudales
 
-- **Nombre en español** de la dungeon en el cliente.
-- **Horda:** si puede hacer *The Restless Dead* y *An Ancient Grudge* (Method dice
-  que sí, Warcraft Tavern que no).
-- **Afadra Dunwall:** los datos dicen que está adentro, subiendo unas escaleras al
-  principio; el usuario cree que está afuera, cerca de la entrada. Sin cambiar hasta
-  confirmarlo.
+Misiones de Alianza comprobadas en el juego.
+
+- **Nombre en español:** el addon usa "Salón de los Señores Feudales"; falta ver si
+  el cliente la llama exactamente así.
+- **No se puede comprobar con la Alianza:** si la Horda puede hacer *The Restless
+  Dead* y *An Ancient Grudge* (Method dice que sí, Warcraft Tavern que no).
 
 ### Ruinas de Lordaeron
 
-- **Nivel de las misiones:** la wiki dice 21-22 y Method 16. Según el usuario, se
-  pueden hacer desde el 16 en grupo de 5.
-- Qué enemigos sueltan las **Extremidades intactas**.
-- Qué completa *A Frightened Request*.
-- ***Unending Torment*:** la cadena 97288 a 97292 sale de la guía RestedXP. *Remember
-  That I Love You* (2) es 95161 y se entrega a Avette Bosquevil en Bosque del Ocaso; faltan
-  sus coordenadas, su nombre en inglés y saber si la cadena sigue.
-- **Coordenadas:** las de la wiki usan mapas de Forever; en Stormwind y Entrañas
-  pueden no coincidir. La Matrona Nightingale estaba en (47.2, 38.4) según la wiki y
-  una guía de misiones en el juego la pone en (56.3, 54.0) del mapa 1453: se usa
-  esa. Lady Dena Kennedy (68.5, 28.2) y General Marcus Jonathan (69.1, 82.7) salen
-  de la guía RestedXP, sin comprobar. La entrada ya está comprobada (puerta de
-  Entrañas en Tirisfal, 62.0, 64.7).
+Misiones de Alianza comprobadas en el juego.
+
+- **Coordenadas de la guía RestedXP, sin comprobar:** Lady Dena Kennedy (68.5, 28.2)
+  y General Marcus Jonathan (69.1, 82.7), en Stormwind.
+- **No se puede comprobar con la Alianza:** qué enemigos sueltan las Extremidades
+  intactas (*Light's Justice*) y qué completa *A Frightened Request*.
 
 ### La Ciudad Anegada
 
