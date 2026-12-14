@@ -41,7 +41,8 @@ ns.RegisterDungeon{
             },
             summary = "No entres a la instancia sin tenerla: las tarjetas se consiguen en la mina "
                 .. "de Moonbrook, en el túnel que lleva al portal. Dentro de la dungeon no salen, "
-                .. "y el Capataz Thistlenettle tampoco las suelta.",
+                .. "y el Capataz Thistlenettle tampoco las suelta. Da menos experiencia que una "
+                .. "misión normal de mazmorra: el grupo puede decidir saltársela.",
             verified = false,
         },
         {
@@ -153,28 +154,45 @@ ns.RegisterDungeon{
         {
             id = 92753,
             title = "Destruction in Deadmines",
-            level = 14,
+            level = 18,
             faction = "Alliance",
             giver = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0 },
             prereq = { 92752 },
-            chain = { 92742, 92744, 92745, 92747, 92749, 92752, 92753 },
+            chain = { 92742, 92744, 92745, 92747, 92748, 92749, 92750, 92751, 92752, 92753 },
+            -- Orden y quién da cada paso: comprobado en el juego por el usuario.
             chainSteps = {
                 [92742] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
-                            note = "Empieza en Sentinel Hill: probar los pozos de Westfall" },
-                [92744] = { note = "Agallas de múrloc" },
-                [92745] = { note = "Revisar el estado de las minas" },
-                [92747] = { note = "Espiar en Moonbrook" },
-                [92749] = { note = "El plan con dinamita" },
-                [92752] = { note = "Consulta sobre los explosivos" },
-                [92753] = { note = "Volar la forja dentro de la dungeon" },
+                            note = "Testing the Wells: muestras de agua de los pozos de Westfall" },
+                [92744] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
+                            note = "Murloc Gills: agallas de los múrlocs de la costa" },
+                [92745] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
+                            note = "The State of the Mines: mata kobolds y gnolls mineros" },
+                [92747] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
+                            note = "Moonbrook Espionage: los suministros son cajitas amarillas "
+                                .. "dentro de las casas de Moonbrook" },
+                [92748] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
+                            note = "Explosive Consultation: ve con Sprite Jumpsprocket (Duendy "
+                                .. "RuedaDentada), en el Barrio de los Enanos de Stormwind" },
+                [92749] = { npc = "Sprite Jumpsprocket", zone = "Stormwind", x = 61.9, y = 30.8,
+                            note = "A Dynamite Plan: consigue 10 Dinamitas toscas" },
+                [92750] = { npc = "Sprite Jumpsprocket", zone = "Stormwind", x = 61.9, y = 30.8,
+                            note = "Detonation at a Distance: habla con Jasper Fel (Jasper Vil) "
+                                .. "en el SI:7" },
+                [92751] = { npc = "Jasper Fel", zone = "Stormwind", x = 80.1, y = 70.0,
+                            note = "Detonation at a Distance: lleva el detonador a Sprite" },
+                [92752] = { npc = "Sprite Jumpsprocket", zone = "Stormwind", x = 61.9, y = 30.8,
+                            note = "Explosive Consultation: vuelve con Alba Fairmoon en Westfall" },
+                [92753] = { npc = "Alba Fairmoon", zone = "Westfall", x = 52.5, y = 53.0,
+                            note = "Volar la forja dentro de la dungeon" },
             },
             objectives = {
                 { text = "Colocar los Explosivos extradestructivos en la forja", where = "inside",
                   hint = "La forja goblin, cerca de la sala de Gilnid" },
             },
-            summary = "Misión nueva de Forever. Alba Fairmoon está en Sentinel Hill. La cadena "
-                .. "previa se hace en Westfall; la última parte se completa dentro, en la forja de "
-                .. "Gilnid. Las guías no coinciden en el nivel (9, 14 o 18). No se puede compartir.",
+            summary = "Misión nueva de Forever, nivel 18. Alba Fairmoon está en Sentinel Hill. La "
+                .. "cadena previa se hace en Westfall y en Stormwind (Sprite Jumpsprocket y el "
+                .. "SI:7); la última parte se completa dentro, en la forja de Gilnid. No se puede "
+                .. "compartir.",
             verified = false,
         },
         {

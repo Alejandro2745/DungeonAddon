@@ -78,18 +78,18 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### Las Minas de la Muerte
 
-- **Nivel de *Destruction in Deadmines*:** la guía dice 9, 14 o 18 en distintos lugares.
-- **Cadena de *Destruction in Deadmines*:** falta quién da los pasos 2 a 6.
 - **Misiones de paladín** (también se usan en Castillo de Colmillo Oscuro, pero
   viven en este archivo porque una misión solo puede estar en una dungeon):
-  - *A Moon-Kissed Blade*: se confirman la madera de Deadmines y el lingote de
-    Colmillo Oscuro como objetivos; puede pedir más cosas.
-  - *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
-    confirmar en Forever.
-- **Coordenadas que faltan:** Lumina Windsinger, Trevan Rol.
-- **Coordenadas de la guía RestedXP, sin comprobar:** Wilder Thistlenettle (70.2,
-  40.8) y Baros Alexston (57.7, 47.9) en Stormwind; Wiley the Black, el Traidor Defias
-  y Alba Fairmoon.
+  *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
+  confirmar en Forever.
+- **Jasper Fel:** el usuario lo vio como Jasper Vil (80.1, 70.0, SI:7); el nombre en
+  inglés es deducido. Falta saber si da *Detonation at a Distance* 92750 o 92751
+  (anotado: Sprite da la 92750 y Jasper la 92751).
+- **Coordenadas de la guía RestedXP, sin comprobar:** Baros Alexston (57.7, 47.9) en
+  Stormwind; Wiley the Black, el Traidor Defias y Alba Fairmoon.
+- **No se puede comprobar con la Alianza:** *A Moon-Kissed Blade* (paladín de la
+  Horda: puede pedir más que la madera y el lingote) y las coordenadas de Lumina
+  Windsinger y Trevan Rol.
 
 ### Maraudon
 
