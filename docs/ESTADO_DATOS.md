@@ -81,15 +81,11 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Misiones de paladín** (también se usan en Castillo de Colmillo Oscuro, pero
   viven en este archivo porque una misión solo puede estar en una dungeon):
   *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
-  confirmar en Forever.
-- **Jasper Fel:** el usuario lo vio como Jasper Vil (80.1, 70.0, SI:7); el nombre en
-  inglés es deducido. Falta saber si da *Detonation at a Distance* 92750 o 92751
-  (anotado: Sprite da la 92750 y Jasper la 92751).
-- **Coordenadas de la guía RestedXP, sin comprobar:** Baros Alexston (57.7, 47.9) en
-  Stormwind; Wiley the Black, el Traidor Defias y Alba Fairmoon.
+  confirmar en Forever. La guía RestedXP de Forever no trae esta misión.
 - **No se puede comprobar con la Alianza:** *A Moon-Kissed Blade* (paladín de la
   Horda: puede pedir más que la madera y el lingote) y las coordenadas de Lumina
-  Windsinger y Trevan Rol.
+  Windsinger y Trevan Rol. La guía RestedXP de Forever tampoco trae esta misión ni
+  a esos NPCs.
 
 ### Maraudon
 

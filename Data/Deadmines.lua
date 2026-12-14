@@ -86,8 +86,9 @@ ns.RegisterDungeon{
             chainSteps = {
                 [65]  = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Ve con Wiley the Black en Lakeshire (Redridge)" },
-                [132] = { npc = "Wiley the Black", zone = "Redridge", x = 26.5, y = 45.3,
-                          note = "Está en Lakeshire. Te manda de regreso con Gryan" },
+                [132] = { npc = "Wiley the Black", zone = "Redridge", x = 21.8, y = 44.9,
+                          note = "Está en la taberna de Lakeshire, en el segundo piso. Te manda "
+                              .. "de regreso con Gryan" },
                 [135] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Ve con Mathias Shaw (SI:7, Stormwind)" },
                 [141] = { npc = "Master Mathias Shaw", zone = "Stormwind", x = 78.4, y = 70.7,
