@@ -120,8 +120,6 @@ Misiones de Alianza comprobadas en el juego.
 
 Misiones de Alianza comprobadas en el juego.
 
-- **Coordenadas de la guía RestedXP, sin comprobar:** Lady Dena Kennedy (68.5, 28.2)
-  y General Marcus Jonathan (69.1, 82.7), en Stormwind.
 - **No se puede comprobar con la Alianza:** qué enemigos sueltan las Extremidades
   intactas (*Light's Justice*) y qué completa *A Frightened Request*.
 

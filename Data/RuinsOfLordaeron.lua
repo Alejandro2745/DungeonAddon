@@ -46,7 +46,7 @@ ns.RegisterDungeon{
             level = 22,
             faction = "Alliance",
             startsFrom = { item = "Cresta de Lordaeron", zone = "Ruinas de Lordaeron" },
-            turnIn = { npc = "Lady Dena Kennedy", zone = "Stormwind", x = 68.5, y = 28.2 },
+            turnIn = { npc = "Lady Dena Kennedy", zone = "Stormwind", x = 69.1, y = 27.5 },
             objectives = {
                 { text = "Encontrar la Cresta de Lordaeron", where = "inside",
                   hint = "Aparece en un lugar al azar: tras una puerta cerca del Barón, en un cuarto en la ruta de Bjork o al final de los techos con gárgolas" },
@@ -62,7 +62,7 @@ ns.RegisterDungeon{
             level = 22,
             faction = "Alliance",
             startsFrom = { item = "Insignia ensangrentada", zone = "Ruinas de Lordaeron" },
-            turnIn = { npc = "General Marcus Jonathan", zone = "Stormwind", x = 69.1, y = 82.7 },
+            turnIn = { npc = "General Marcus Jonathan", zone = "Stormwind", x = 69.6, y = 84.5 },
             objectives = {
                 { text = "10 Insignias ensangrentadas", where = "inside",
                   hint = "Las sueltan los Esqueletos (según Method)" },
