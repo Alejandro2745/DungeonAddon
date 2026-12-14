@@ -94,7 +94,8 @@ ns.RegisterDungeon{
                 [142] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Habla con el Traidor Defias" },
                 [155] = { npc = "Traidor Defias", zone = "Westfall", x = 55.7, y = 47.5,
-                          note = "Escóltalo hasta Moonbrook; ahí revela la entrada" },
+                          note = "Escóltalo hasta Moonbrook; ahí revela la entrada. "
+                              .. "Si no está, espera a que aparezca (otro jugador lo puede estar escoltando)" },
                 [166] = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5,
                           note = "Mata a Edwin VanCleef dentro de la dungeon" },
             },
