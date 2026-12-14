@@ -199,22 +199,29 @@ ns.RegisterDungeon{
         {
             id = 95036,
             title = "A Moon-Kissed Blade",
-            level = 20,
+            level = 25,
             faction = "Horde",
             classes = { "PALADIN" },
-            giver = { npc = "Lumina Windsinger", zone = "Silverpine Forest" },
-            turnIn = { npc = "Trevan Rol", zone = "Silverpine Forest" },
+            -- Coordenadas de warcraft.wiki.gg, sin comprobar en el juego.
+            giver = { npc = "Lumina Windsinger", zone = "Silverpine Forest", x = 43.2, y = 41.0 },
+            turnIn = { npc = "Trevan Rol", zone = "Silverpine Forest", x = 43.4, y = 41.1 },
+            prereq = { 95034 },
             objectives = {
                 { text = "Madera de roble Piedrablanca", where = "inside",
                   hint = "La sueltan los Goblins tallistas en el aserradero de la dungeon" },
                 { text = "Lingote de plata encantado", where = "elsewhere",
-                  hint = "Castillo de Colmillo Oscuro: en la mesa frente a Archmage Arugal" },
+                  hint = "Castillo de Colmillo Oscuro: en la mesa junto al Archimago Arugal" },
+                { text = "Gema de Kor purificada", where = "elsewhere",
+                  hint = "Recompensa de Seeking the Kor Gem (Ulric Frostveil, Zoram'gar, "
+                      .. "Ashenvale), que pide una Gema de Kor corrupta de los Oráculos y "
+                      .. "Sacerdotisas Brazanegra" },
             },
-            summary = "Misión de paladín de la Horda, nueva en Forever. La cadena empieza con "
-                .. "Diplomatic Incident en Bandarion Keep (Tirisfal Glades). Lumina la da y Trevan "
-                .. "Rol la recibe, los dos en el Sepulcro (Silverpine). Pide la madera de aquí y el "
-                .. "lingote del Castillo de Colmillo Oscuro (según su guía de Forever); puede que "
-                .. "falten otros objetivos.",
+            summary = "Misión de paladín de la Horda, nueva en Forever (nivel 25, se toma desde el "
+                .. "20). Lumina la da y Trevan Rol la recibe, los dos en el Sepulcro (Silverpine); "
+                .. "Trevan te da sus notas del arma al hablar con él. Viene después de The Debt "
+                .. "(95034), en la cadena que empieza con Diplomatic Incident (Bandarion Keep, "
+                .. "Tirisfal Glades), y sigue con An Underrated Talent (95111) hasta The "
+                .. "Moonsilver Blade. Objetivos según Wowhead Forever y warcraft.wiki.gg.",
             verified = false,
         },
     },

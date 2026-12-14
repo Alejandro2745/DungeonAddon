@@ -83,9 +83,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
   confirmar en Forever. La guía RestedXP de Forever no trae esta misión.
 - **No se puede comprobar con la Alianza:** *A Moon-Kissed Blade* (paladín de la
-  Horda: puede pedir más que la madera y el lingote) y las coordenadas de Lumina
-  Windsinger y Trevan Rol. La guía RestedXP de Forever tampoco trae esta misión ni
-  a esos NPCs.
+  Horda). Sus 4 objetivos (notas de Trevan, madera, lingote y Gema de Kor purificada)
+  y las coordenadas de Lumina Windsinger (43.2, 41.0) y Trevan Rol (43.4, 41.1) salen
+  de Wowhead Forever y warcraft.wiki.gg; la cadena de *Seeking the Kor Gem* no tiene
+  página en la wiki. La guía RestedXP de Forever no trae esta misión.
 
 ### Maraudon
 
