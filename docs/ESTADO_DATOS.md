@@ -155,10 +155,7 @@ Misiones de Alianza comprobadas en el juego.
 
 ### Uldaman
 
-- **Entrada principal:** el usuario la vio en Loch Modan (1432) en "3, 87"; falta
-  confirmar la x (la conversión de la guía RestedXP da cerca de 35, 86). En los datos
-  sigue la de Warcraft Tavern, (44, 12) en Badlands. La trasera (66, 43) no dice de
-  qué mapa.
+- **Entrada trasera (66, 43):** de Warcraft Tavern, sin comprobar.
 - **Niveles que no coinciden con Method:** *Lost Tablets*, *Agmond's Fate* y
   *Reagent Run* de la Alianza.
 - **Faltan los pasos** de *The Platinum Discs* y *Power Stones* (2418).

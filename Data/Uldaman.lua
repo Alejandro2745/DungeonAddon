@@ -4,8 +4,9 @@
 -- misiones son casi las mismas de Classic, con algunas recompensas nuevas.
 -- - `level` es el nivel REQUERIDO de Warcraft Tavern; Method da otros niveles en
 --   algunas (se dice en el `summary`).
--- - Ninguna fuente da coordenadas de NPCs. Las de las entradas son de Warcraft Tavern,
---   sin decir de qué mapa.
+-- - Ninguna fuente da coordenadas de NPCs. Entrada principal: (43, 87) en el mapa de
+--   Loch Modan, comprobada en el juego. La trasera (66, 43) es de Warcraft Tavern, sin
+--   decir de qué mapa.
 -- - No se agregó Power Stones (2418): solo Method la lista, sin objetivos, y se hace
 --   en las Tierras Inhóspitas.
 --
@@ -24,12 +25,12 @@ ns.RegisterDungeon{
     aliases = { "uldaman", "ulda" },
     minLevel = 41,
     maxLevel = 51,
-    entrance = { npc = "Entrada principal, cerca de Loch Modan", zone = "Badlands", x = 44.0, y = 12.0,
-                 note = "Hay dos entradas. La principal está al norte de las Tierras Inhóspitas, "
-                     .. "cerca del camino a Loch Modan (44, 12): pasa por túneles de excavación "
-                     .. "llenos de élites, donde están varios objetivos AFUERA. La trasera está "
-                     .. "en una cueva con trogg élite en la Quebrada Alapolvo (66, 43). "
-                     .. "Coordenadas según Warcraft Tavern." },
+    entrance = { npc = "Entrada principal, al sur de Loch Modan", zone = "Loch Modan", x = 43.0, y = 87.0,
+                 note = "Hay dos entradas. La principal está en el borde sur de Loch Modan, "
+                     .. "pegada a las Tierras Inhóspitas (43, 87 en el mapa de Loch Modan): pasa "
+                     .. "por túneles de excavación llenos de élites, donde están varios objetivos "
+                     .. "AFUERA. La trasera está en una cueva con trogg élite en la Quebrada "
+                     .. "Alapolvo (66, 43 en las Tierras Inhóspitas, según Warcraft Tavern)." },
 
     quests = {
         -- General (ambas facciones)
