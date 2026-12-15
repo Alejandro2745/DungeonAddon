@@ -45,9 +45,25 @@ Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
 Todo tiene `verified = false`, salvo las misiones de Alianza de El Salón de Señores
 Feudales y de Ruinas de Lordaeron, que el usuario comprobó en el juego.
 
-Las guías RestedXP también traen ubicaciones dentro de las dungeons: no se usan para
-cambiar lo que ya estaba anotado como DENTRO o AFUERA. Para eso manda la wiki y lo
-anotado, salvo que el usuario lo confirme distinto en el juego.
+## A tener en cuenta
+
+- **Stormwind:** el juego usa el mapa 1453, pero con la forma **moderna** de la
+  ciudad (Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
+  (62.6, 34.1)). Las coordenadas de Classic que queden en Stormwind probablemente
+  estén mal; las tomadas del mapa moderno (Mathias Shaw) deberían servir.
+- **Guía RestedXP de Forever** (addon RXPGuides, carpeta `Guides/forever`): trae
+  coordenadas de mundo de NPCs y los IDs de las misiones hasta nivel ~22. Se
+  convierten a % del mapa con los pasos que traen los dos formatos (`--c:`), que dan
+  exacto en lo comprobado (Magni, Farsen, Kristof). En Stormwind los `--c:` son del
+  mapa de Classic, así que ahí se convierte con dos puntos del juego (Shoni y
+  Nightingale); con eso Mathias Shaw da (78.2, 70.7), igual que la guía de Forever.
+  Coordenadas de esa guía: sin comprobar en el juego. Como también trae ubicaciones
+  dentro de las dungeons, no se usa para cambiar lo anotado como DENTRO o AFUERA:
+  para eso manda la wiki y lo anotado, salvo que el usuario lo confirme distinto en
+  el juego.
+- **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
+  (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
+  por ahora; queda con las fuentes web.
 
 ## Pendiente de verificar en el juego
 
@@ -61,20 +77,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   Dustwallow Marsh, Orgrimmar, Moonglade, Silverpine, Undercity, Stranglethorn,
   Hillsbrad y Mulgore todavía prueban primero el ID del mapa moderno y luego el de
   Classic; Dun Morogh, Loch Modan y Tirisfal ya usan solo el comprobado.
-- **Stormwind:** el juego usa el mapa 1453, pero con la forma **moderna** de la
-  ciudad (Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
-  (62.6, 34.1)). Las coordenadas de Classic que queden en Stormwind probablemente
-  estén mal; las tomadas del mapa moderno (Mathias Shaw) deberían servir.
-- **Guía RestedXP de Forever** (addon RXPGuides, carpeta `Guides/forever`): trae
-  coordenadas de mundo de NPCs y los IDs de las misiones hasta nivel ~22. Se
-  convierten a % del mapa con los pasos que traen los dos formatos (`--c:`), que dan
-  exacto en lo comprobado (Magni, Farsen, Kristof). En Stormwind los `--c:` son del
-  mapa de Classic, así que ahí se convierte con dos puntos del juego (Shoni y
-  Nightingale); con eso Mathias Shaw da (78.2, 70.7), igual que la guía de Forever.
-  Coordenadas de esa guía: sin comprobar en el juego.
-- **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
-  (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
-  por ahora; queda con las fuentes web.
 
 ### Las Minas de la Muerte
 
