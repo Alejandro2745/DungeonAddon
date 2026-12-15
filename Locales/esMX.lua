@@ -1,5 +1,5 @@
 -- Textos de la interfaz (español latinoamericano).
--- Se usan para cualquier idioma del cliente mientras no haya otras traducciones.
+-- Son la base: en un cliente que no esté en español, enUS.lua los reemplaza.
 local _, ns = ...
 
 ns.L = {

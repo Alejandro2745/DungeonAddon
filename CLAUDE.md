@@ -19,7 +19,10 @@ Textos para el usuario en **español latinoamericano**.
 - `UI/Minimap.lua`: botón del minimapa y menú de addons.
 - `Modules/Waypoint.lua`: puntos en el mapa; `ZONE_MAPS` con IDs de mapa por zona.
 - `Modules/Notify.lua`: aviso al aceptar una misión conocida.
-- `Locales/esMX.lua`: todos los textos de la interfaz.
+- `Locales/esMX.lua`: todos los textos de la interfaz (la base).
+- `Locales/enUS.lua`: los mismos textos en inglés; reemplazan a los de español si
+  el cliente no está en español. Una clave nueva va en los dos archivos. Los datos
+  de las dungeons siguen solo en español.
 - `Data/*.lua`: una dungeon por archivo, listadas en `DungeonAddon.toc`.
 
 ## Cómo se trabaja

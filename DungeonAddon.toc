@@ -1,6 +1,8 @@
 ## Interface: 16001
 ## Title: Dungeon Briefing
-## Notes: Guía de misiones para dungeons: dónde conseguirlas, cadenas y si se hacen dentro o fuera.
+## Notes: Dungeon quest guide: where to get them, quest chains and whether they are done inside or outside.
+## Notes-esMX: Guía de misiones para dungeons: dónde conseguirlas, cadenas y si se hacen dentro o fuera.
+## Notes-esES: Guía de misiones para dungeons: dónde conseguirlas, cadenas y si se hacen dentro o fuera.
 ## Author: Alejandro2745
 ## Version: @project-version@
 ## X-Curse-Project-ID: 1864788
@@ -9,6 +11,7 @@
 ## AddonCompartmentFunc: DungeonAddon_OnAddonCompartmentClick
 
 Locales\esMX.lua
+Locales\enUS.lua
 Core.lua
 UI\MainFrame.lua
 UI\Minimap.lua

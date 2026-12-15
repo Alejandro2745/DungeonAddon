@@ -430,7 +430,8 @@ SLASH_DUNGEONADDON2 = "/dungeonaddon"
 SlashCmdList.DUNGEONADDON = function(msg)
     local arg = strtrim(msg or ""):lower()
     local chatArg = arg:match("^chat%s+(.+)$")
-    local searchArg = arg:match("^buscar%s+(.+)$")
+    -- Cada comando acepta su nombre en español y en inglés.
+    local searchArg = arg:match("^buscar%s+(.+)$") or arg:match("^search%s+(.+)$")
     if arg == "" then
         ns.UI:Toggle()
     elseif arg == "ayuda" or arg == "help" then
@@ -439,9 +440,9 @@ SlashCmdList.DUNGEONADDON = function(msg)
         printDungeonList()
     elseif arg == "pos" then
         printPosition()
-    elseif arg == "minimapa" then
+    elseif arg == "minimapa" or arg == "minimap" then
         ns.ToggleMinimapButton()
-    elseif arg == "avisos" then
+    elseif arg == "avisos" or arg == "alerts" then
         ns.ToggleNotify()
     elseif searchArg then
         ns.UI:Search(searchArg)
