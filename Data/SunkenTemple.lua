@@ -4,7 +4,7 @@
 -- así que todo sigue sin verificar en el juego.
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
--- - Ninguna fuente da coordenadas (ni de NPCs ni de la entrada): quedan vacías.
+-- - Entrada (70, 52), comprobada en el juego. Ninguna fuente da coordenadas de NPCs.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
 --
@@ -23,8 +23,7 @@ ns.RegisterDungeon{
     aliases = { "templo sumergido", "templo", "sunken temple", "atal'hakkar", "atalhakkar" },
     minLevel = 50,
     maxLevel = 60,
-    -- En el centro del lago del Pantano de las Penas; sin coordenadas en las fuentes.
-    entrance = { npc = "Centro del lago", zone = "Swamp of Sorrows" },
+    entrance = { npc = "Centro del lago", zone = "Swamp of Sorrows", x = 70.0, y = 52.0 },
 
     quests = {
         -- General (ambas facciones)

@@ -24,7 +24,8 @@ ns.RegisterDungeon{
     aliases = { "cumbre de roca negra inferior", "cumbre inferior", "lower blackrock spire", "lbrs" },
     minLevel = 55,
     maxLevel = 60,
-    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge",
+    -- Entrada general a la Montaña Roca Negra (dato del usuario).
+    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge", x = 34.6, y = 85.9,
                  note = "Dentro de la Montaña Roca Negra hay dos caminos al portal: la puerta junto "
                      .. "a la piedra de encuentro, subiendo entre élites, o subir la gran cadena, "
                      .. "seguir el muro hasta el balcón del gnomo Bodley y saltar: caes frente al "

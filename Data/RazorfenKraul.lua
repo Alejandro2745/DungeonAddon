@@ -4,7 +4,7 @@
 -- no trae las dos misiones de guerrero). Warcraft Tavern dice que en Forever la
 -- dungeon casi no cambió respecto a Classic, salvo botín y recompensas.
 -- - `level` es el nivel REQUERIDO; ninguna fuente da el nivel de la misión.
--- - Entrada: Warcraft Tavern da "alrededor de 43, 90" sin decir qué mapa usa.
+-- - Entrada: (45.5, 89.6) en el mapa 1413, comprobada en el juego.
 -- - Las fuentes no dan coordenadas de ningún NPC.
 --
 -- Jefes (el orden cambia según la fuente): Roogug, Aggem Thorncurse, Death Speaker
@@ -20,7 +20,7 @@ ns.RegisterDungeon{
                 "rajacieno", "razorfen kraul", "kraul" },
     minLevel = 29,
     maxLevel = 38,
-    entrance = { npc = "Junto al Gran Elevador", zone = "The Barrens", x = 43.0, y = 90.0 },
+    entrance = { npc = "Junto al Gran Elevador", zone = "The Barrens", x = 45.5, y = 89.6 },
 
     quests = {
         -- General (ambas facciones)

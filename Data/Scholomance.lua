@@ -36,7 +36,8 @@ ns.RegisterDungeon{
     aliases = { "scholomance", "scholo", "escolomancia" },
     minLevel = 58,
     maxLevel = 60,
-    entrance = { npc = "Isla de Caer Darrow", zone = "Western Plaguelands",
+    -- Entrada general, comprobada en el juego.
+    entrance = { npc = "Isla de Caer Darrow", zone = "Western Plaguelands", x = 68.5, y = 80.0,
                  note = "Está en la isla de Caer Darrow, en el sureste de las Tierras de la Peste "
                      .. "del Oeste. La puerta se abre con la Llave esqueleto (misión The Key to "
                      .. "Scholomance). Eva Sarkhoff y Magistrate Marduke son fantasmas de la isla: "

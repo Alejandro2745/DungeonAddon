@@ -5,8 +5,8 @@
 -- - IDs: Warcraft Tavern enlaza IDs 789xx (parecen de Season of Discovery) que dan 404
 --   en Wowhead Forever; se usan los de Method, que sí existen en Wowhead Forever.
 -- - `level` es el nivel REQUERIDO de Warcraft Tavern.
--- - Entrada: Warcraft Tavern da (14.5, 14.6) sin decir de qué mapa. Ninguna fuente da
---   coordenadas de NPCs.
+-- - Entrada: (14.5, 14.6) en el mapa de Vallefresno, comprobada en el juego. Ninguna
+--   fuente da coordenadas de NPCs.
 -- - The Orb of Soran'ruk (brujo) está en Data/ShadowfangKeep.lua y The Test of
 --   Righteousness (paladín) en Data/Deadmines.lua: una misión solo puede estar en
 --   una dungeon.

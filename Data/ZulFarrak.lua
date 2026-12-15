@@ -5,8 +5,8 @@
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
--- - Entrada: "alrededor de 39, 20" sin decir de qué mapa. Ninguna fuente da coordenadas
---   de NPCs.
+-- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Ninguna
+--   fuente da coordenadas de NPCs.
 -- - The Prophecy of Mosh'aru sigue en El Templo Sumergido (The God Hakkar, 3528).
 --
 -- Jefes: Zerillis (raro), Antu'sul (cueva tras una pared agrietada junto a Theka),

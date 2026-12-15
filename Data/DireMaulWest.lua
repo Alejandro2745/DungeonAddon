@@ -26,7 +26,8 @@ ns.RegisterDungeon{
     aliases = { "la masacre oeste", "masacre oeste", "dire maul west", "dmw" },
     minLevel = 56,
     maxLevel = 60,
-    entrance = { npc = "La Masacre, patio central", zone = "Feralas",
+    -- Entrada general a La Masacre (comprobada en el juego), no la de esta ala.
+    entrance = { npc = "La Masacre, patio central", zone = "Feralas", x = 59.0, y = 44.0,
                  note = "Se entra por el muro oeste del patio central de La Masacre. La guía de "
                      .. "Forever pide la Llave creciente, que suelta Pusillin en La Masacre: Este. "
                      .. "Adentro hay que apagar 5 pilones para llegar a Immol'thar; el Ateneo "

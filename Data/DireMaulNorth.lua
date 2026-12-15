@@ -28,7 +28,8 @@ ns.RegisterDungeon{
     aliases = { "la masacre norte", "masacre norte", "dire maul north", "dmn", "tributo" },
     minLevel = 56,
     maxLevel = 60,
-    entrance = { npc = "La Masacre, patio central", zone = "Feralas",
+    -- Entrada general a La Masacre (comprobada en el juego), no la de esta ala.
+    entrance = { npc = "La Masacre, patio central", zone = "Feralas", x = 59.0, y = 44.0,
                  note = "Se entra por el muro norte del patio central de La Masacre con la Llave "
                      .. "creciente (la suelta Pusillin en La Masacre: Este). Para la ruta del "
                      .. "tributo lleva 1 Aceite de escarcha, 1 Artilugio de torio, 8 Cuero basto, "

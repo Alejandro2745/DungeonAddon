@@ -4,8 +4,8 @@
 -- cambiaron respecto a Classic, salvo recompensas. Las dos The Coldbringer's Eye son
 -- nuevas: solo las lista Method y sus IDs existen en Wowhead Forever.
 -- - `level` es el único nivel que dan las fuentes (requerido según Warcraft Tavern).
--- - Entrada: Warcraft Tavern da "alrededor de 49, 95" sin decir de qué mapa. Ninguna
---   fuente da coordenadas de NPCs (Lan'dalock se toma de Prisión de Alcaz).
+-- - Entrada: (44, 90.1) en el mapa 1413, comprobada en el juego. Ninguna fuente da
+--   coordenadas de NPCs (Lan'dalock se toma de Prisión de Alcaz).
 -- - An Unholy Alliance: el primer paso (6522, el Pergamino pequeño que suelta Charlga
 --   Razorflank) está en Data/RazorfenKraul.lua. Warcraft Tavern dice aquí que el
 --   pergamino lo suelta Amnennar; la guía de Zahúrda dice Charlga.
@@ -24,7 +24,7 @@ ns.RegisterDungeon{
     aliases = { "horado rajacieno", "horado", "razorfen downs", "downs" },
     minLevel = 37,
     maxLevel = 46,
-    entrance = { npc = "Rincón sureste de Los Baldíos", zone = "The Barrens", x = 49.0, y = 95.0,
+    entrance = { npc = "Rincón sureste de Los Baldíos", zone = "The Barrens", x = 44.0, y = 90.1,
                  note = "Está en el extremo sur de Los Baldíos, frente a Zahúrda Rajacieno. Para "
                      .. "llegar al portal se cruza un laberinto de zarzas con jabaespines élite; "
                      .. "ahí afuera están Myriam Moonsinger (A Host of Evil) y el Embajador "

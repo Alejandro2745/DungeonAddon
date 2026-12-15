@@ -3,8 +3,8 @@
 -- shapers-terrace), Method, warcraft.wiki.gg (Shaper's_Terrace_(instance)) y Wowhead
 -- Forever (todos los IDs existen). Las cuatro coinciden en misiones, IDs y cantidades.
 -- - `level` es el nivel requerido (55 en todas). Sin cadenas ni requisitos (Method).
--- - Coordenadas de Warcraft Tavern. Entrada: (48.1, 6.1) según Warcraft Tavern; la
---   wiki la pone junto al pilón norte en (56, 12).
+-- - Coordenadas de Warcraft Tavern. Entrada: se marca el inicio del camino (56, 12,
+--   de la wiki); el portal está en (48.1, 6.1) y se ve en el mapa (usuario).
 -- - Crystalline Elements: qué panel corresponde a cada cristal es deducido del nombre
 --   (la guía solo dice "donde pones los Cristales de poder de su color").
 --
@@ -23,9 +23,11 @@ ns.RegisterDungeon{
     aliases = { "el bancal del creador", "bancal del creador", "bancal", "shaper's terrace", "shapers terrace" },
     minLevel = 58,
     maxLevel = 60,
-    entrance = { npc = "Colina sobre el Refugio del Mariscal", zone = "Un'Goro Crater", x = 48.1, y = 6.1,
-                 note = "Está en una colina sobre el Refugio del Mariscal, por un camino al norte "
-                     .. "del Pilón de cristal del norte (la wiki lo pone en 56, 12). No hace falta "
+    entrance = { npc = "Inicio del camino, junto al Pilón de cristal del norte", zone = "Un'Goro Crater",
+                 x = 56.0, y = 12.0,
+                 note = "El punto marca dónde empieza el camino, al norte del Pilón de cristal "
+                     .. "del norte. El portal está arriba, en una colina sobre el Refugio del "
+                     .. "Mariscal (48.1, 6.1), y ya sale en el mapa del juego. No hace falta "
                      .. "llave. Adentro, junta 15 Cristales de poder de cada color para los cuatro "
                      .. "paneles; con los cuatro listos aparece Nanaya en el pilar central." },
 

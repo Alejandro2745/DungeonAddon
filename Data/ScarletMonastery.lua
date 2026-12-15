@@ -3,7 +3,8 @@
 -- IDs de forever.warcraftdb.com) y Method (una página por ala). Warcraft Tavern dice
 -- que las misiones son casi las mismas de Classic, salvo botín y recompensas.
 -- - `level` es el nivel REQUERIDO de Warcraft Tavern.
--- - Ninguna fuente da coordenadas de la entrada ni de los NPCs.
+-- - Entrada general (82.6, 32.6), comprobada en el juego. Ninguna fuente da coordenadas
+--   de los NPCs.
 -- - No se agregaron A Brother In Need (paladín, 79946) ni The Eye of Bhossca (pícaro,
 --   78676): solo Method las menciona y no da sus objetivos.
 --
@@ -31,7 +32,7 @@ ns.RegisterDungeon{
     aliases = { "monasterio escarlata", "monasterio", "escarlata", "scarlet monastery", "scarlet" },
     minLevel = 30,
     maxLevel = 46,
-    entrance = { npc = "Rincón noreste", zone = "Tirisfal Glades",
+    entrance = { npc = "Rincón noreste", zone = "Tirisfal Glades", x = 82.6, y = 32.6,
                  note = "Dentro del edificio principal hay cuatro puertas. De izquierda a "
                      .. "derecha: Cementerio, Catedral, Armería y Biblioteca. Armería y "
                      .. "Catedral se abren con la Llave escarlata (cofre detrás de Arcanist "

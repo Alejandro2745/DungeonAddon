@@ -25,7 +25,8 @@ ns.RegisterDungeon{
     aliases = { "cumbre de roca negra superior", "cumbre superior", "upper blackrock spire", "ubrs" },
     minLevel = 59,
     maxLevel = 60,
-    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge",
+    -- Entrada general a la Montaña Roca Negra (dato del usuario).
+    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge", x = 34.6, y = 85.9,
                  note = "Se entra por el mismo portal que la Cumbre inferior y la puerta está "
                      .. "subiendo a la izquierda. Alguien del grupo debe tener el Sello de "
                      .. "Ascensión (misión Seal of Ascension, de Vaelan en la Cumbre inferior, y "

@@ -6,8 +6,8 @@
 -- de Grark Lorkrub.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - `level` es el que da la guía. Sin coordenadas de NPCs ni de la entrada, salvo
---   Jalinda Sprig (83, 68, de la wiki).
+-- - `level` es el que da la guía. Entrada aproximada del usuario (29, 64). Sin
+--   coordenadas de NPCs, salvo Jalinda Sprig (83, 68, de la wiki).
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
 --
 -- Recorrido: Bloque de Detención (Gerstahn suelta la Llave de celda; Lord Roccor,
@@ -29,7 +29,8 @@ ns.RegisterDungeon{
     aliases = { "profundidades de roca negra", "profundidades", "roca negra", "blackrock depths", "brd" },
     minLevel = 52,
     maxLevel = 60,
-    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge",
+    -- Coordenada aproximada del usuario: no está seguro de que sea la entrada exacta.
+    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge", x = 29.0, y = 64.0,
                  note = "Entra a la Montaña Roca Negra por la Garganta de Fuego o las Estepas "
                      .. "Ardientes, sube por la gran cadena al centro, baja por la Tumba de "
                      .. "Forjador y otra cadena, cruza la Cantera y entra a la Mampostería: el "

@@ -20,7 +20,8 @@ ns.RegisterDungeon{
     aliases = { "la masacre este", "masacre este", "la masacre", "dire maul east", "dme" },
     minLevel = 54,
     maxLevel = 60,
-    entrance = { npc = "La Masacre, patio central", zone = "Feralas",
+    -- Entrada general a La Masacre (comprobada en el juego), no la de esta ala.
+    entrance = { npc = "La Masacre, patio central", zone = "Feralas", x = 59.0, y = 44.0,
                  note = "Se entra por el muro este del patio central de La Masacre o desde la "
                      .. "Hilera de Eldreth, sin llave. Hay una puerta trasera escondida en el "
                      .. "Pabellón de Lariss (al noreste del Campamento Mojache) que se abre con la "

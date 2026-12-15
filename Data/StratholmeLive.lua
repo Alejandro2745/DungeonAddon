@@ -27,7 +27,8 @@ ns.RegisterDungeon{
                 "stratholme living", "main gate", "bastion escarlata" },
     minLevel = 58,
     maxLevel = 60,
-    entrance = { npc = "Puerta principal de Stratholme", zone = "Eastern Plaguelands",
+    -- Comprobada en el juego.
+    entrance = { npc = "Puerta principal de Stratholme", zone = "Eastern Plaguelands", x = 26.0, y = 14.0,
                  note = "La entrada principal está en el noroeste de las Tierras de la Peste del "
                      .. "Este. Según la guía de Forever, para el Bastión Escarlata alguien del "
                      .. "grupo necesita la Llave Escarlata (cofre de Arcanist Doan, en la "

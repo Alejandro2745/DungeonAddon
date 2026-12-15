@@ -7,8 +7,8 @@
 -- - `level` es el nivel requerido de Warcraft Tavern; Method da otro en dos.
 -- - Parte de la guía de Warcraft Tavern (Essential Artificials, Gyrodrillmatic, Grand
 --   Betrayal, las de Horda y las neutrales) salió de un resumen, no del texto.
--- - Entrada: Warcraft Tavern da "alrededor de 24, 40" sin decir de qué mapa. Ninguna
---   fuente da coordenadas de NPCs.
+-- - Entrada: (24, 40) en el mapa 1426, comprobada en el juego. Ninguna fuente da
+--   coordenadas de NPCs.
 -- - No se agregó la repetible The Sparklematic 5200! (su ID de Warcraft Tavern da 404).
 --
 -- Afuera (antes del portal): túneles exteriores con troggs irradiados, Techbot en su

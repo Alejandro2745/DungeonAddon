@@ -40,6 +40,8 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
 | El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
 
+Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
+
 Todo tiene `verified = false`, salvo las misiones de Alianza de El Salón de Señores
 Feudales y de Ruinas de Lordaeron, que el usuario comprobó en el juego.
 
@@ -54,10 +56,11 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### General
 
-- **IDs de mapa:** las zonas que tienen coordenadas tienen ID, comprobado en el
-  juego por el usuario (Riverglades 2548; Dalaran no tiene mapa propio y usa el de
-  Alterac Mountains, 1416). Darkshore 1439, Durotar 1411 y Winterspring 1452 salen
-  de la guía RestedXP, sin comprobar. Falta Thousand Needles.
+- **IDs de mapa sin comprobar:** Darkshore 1439, Durotar 1411 y Winterspring 1452
+  (de la guía RestedXP). Westfall, Ironforge, Redridge, Elwynn, Ashenvale, Desolace,
+  Dustwallow Marsh, Orgrimmar, Moonglade, Silverpine, Undercity, Stranglethorn,
+  Hillsbrad y Mulgore todavía prueban primero el ID del mapa moderno y luego el de
+  Classic; Dun Morogh, Loch Modan y Tirisfal ya usan solo el comprobado.
 - **Stormwind:** el juego usa el mapa 1453, pero con la forma **moderna** de la
   ciudad (Shoni estaba en (55.5, 12.5) de Classic y el usuario la encontró en
   (62.6, 34.1)). Las coordenadas de Classic que queden en Stormwind probablemente
@@ -72,9 +75,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
   (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
   por ahora; queda con las fuentes web.
-- **Número de interfaz del `.toc`:** 16001, según una guía; el addon carga.
-- Con Sima Ígnea están todas las dungeons de la lista de Method y warcraft.wiki.gg
-  (sin raids).
 
 ### Las Minas de la Muerte
 
@@ -129,7 +129,6 @@ Misiones de Alianza comprobadas en el juego.
 
 ### Zahúrda Rajacieno
 
-- **Entrada (43, 90):** no dice de qué mapa.
 - **Falfindel:** si está en Thalanaar o en Tierras Bajas Salvajes.
 - **Diario de Lonebrow:** si está en Mil Agujas o en Sierra Espolón.
 - **Misiones de guerrero:** faltan los IDs de los pasos previos.
@@ -137,7 +136,6 @@ Misiones de Alianza comprobadas en el juego.
 
 ### Bastión de Krol'dok
 
-- **Entrada:** (37.5, 37.5) según Warcraft Tavern o (39, 39) según la wiki.
 - **Rango de niveles:** 40-45 o 40-47.
 - **Coordenadas por comprobar:** Krom'rosh, Kreza y Tran'gul.
 - Dónde está **Zalfan Moonshadow**.
@@ -151,13 +149,16 @@ Misiones de Alianza comprobadas en el juego.
   Tavern, 261 según Method.
 - **Faltan *A Brother In Need*** (paladín) y ***The Eye of Bhossca*** (pícaro): las
   fuentes no dicen sus objetivos.
-- **Coordenadas que faltan:** la entrada (rincón noreste de Tirisfal), Magus Olvek,
+- **Coordenadas que faltan:** Magus Olvek,
   Raleigh the Devout, Monika Sengutz, Varimathras, Sage Truthseeker, Parqual
   Fintallas, Tabetha.
 
 ### Uldaman
 
-- **Entradas (44, 12) y (66, 43):** no dicen de qué mapa.
+- **Entrada principal:** el usuario la vio en Loch Modan (1432) en "3, 87"; falta
+  confirmar la x (la conversión de la guía RestedXP da cerca de 35, 86). En los datos
+  sigue la de Warcraft Tavern, (44, 12) en Badlands. La trasera (66, 43) no dice de
+  qué mapa.
 - **Niveles que no coinciden con Method:** *Lost Tablets*, *Agmond's Fate* y
   *Reagent Run* de la Alianza.
 - **Faltan los pasos** de *The Platinum Discs* y *Power Stones* (2418).
@@ -190,7 +191,6 @@ Misiones de Alianza comprobadas en el juego.
 
 - **IDs:** se usaron los de Method y Wowhead Forever (los 789xx de Warcraft Tavern
   dan 404).
-- **Entrada (14.5, 14.6):** no dice de qué mapa.
 - **Zafiros de Aku'mai:** si están afuera (la guía dice las dos cosas).
 - **Coordenadas que faltan:** Dawnwatcher Shaedlass, Dawnwatcher Selgorm, Argent
   Guard Manados, Je'neu Sancrea, Bashana Runetotem.
@@ -211,7 +211,6 @@ Misiones de Alianza comprobadas en el juego.
 
 ### Horado Rajacieno
 
-- **Entrada (49, 95):** no dice de qué mapa.
 - Dónde aparece el **Embajador Malcin**.
 - Quién suelta el **Pergamino pequeño**: Charlga según la guía de Zahúrda,
   Amnennar según la de Horado.
@@ -221,13 +220,11 @@ Misiones de Alianza comprobadas en el juego.
 
 - **IDs:** se usaron los de Method (los 80xxx de Warcraft Tavern dan 404); sin
   comprobar en Wowhead: 2841, 2922, 2924, 2926, 2928, 2929, 2930 y 2962.
-- **Entrada (24, 40):** no dice de qué mapa (Dun Morogh usa primero el moderno, 27).
 - **Falta la repetible *The Sparklematic 5200!*.**
 - **Coordenadas que faltan:** Scooty. Nogg y Sovik salen de la guía RestedXP.
 
 ### Zul'Farrak
 
-- **Entrada (39, 20):** no dice de qué mapa.
 - La wiki dice que Gahz'rilla **"ya no" pide el mazo**: puede ser un cambio
   posterior a Classic.
 - **Coordenadas que faltan:** Yeh'kinya, Tran'rek, Trenton Lighthammer, Tabetha,
@@ -236,7 +233,8 @@ Misiones de Alianza comprobadas en el juego.
 ### Profundidades de Roca Negra
 
 - ***Precarious Predicament*** (4121): sin comprobar que sea requisito de Angerforge.
-- **Coordenadas que faltan:** la entrada (Montaña Roca Negra), Yuka Screwspigot,
+- **Entrada (29, 64):** aproximada; el usuario no está seguro de que sea esa.
+- **Coordenadas que faltan:** Yuka Screwspigot,
   Maxwort Uberglint, Cyrus Therepentous, Oralius, Shadowmage Vivian Lagrave,
   Thunderheart, Galamav the Marksman, Thrall, el Cartel de SE BUSCA, Warlord
   Goretooth, Lotwil Veriatus.
@@ -244,26 +242,25 @@ Misiones de Alianza comprobadas en el juego.
 ### La Masacre: Este
 
 - **Falta la cadena de Isalien:** sin IDs.
-- **Coordenadas que faltan:** la entrada (patio central), Azj'Tordin, Rabine
+- **Coordenadas que faltan:** Azj'Tordin, Rabine
   Saturna, Lorekeeper Lydros, Latronicus Moonspear, Talo Thornhoof.
 
 ### La Masacre: Oeste
 
 - **Llave creciente:** si en Forever sigue haciendo falta.
 - **Faltan** los libros de clase, la herrería, la cadena de Falrin y la montura de brujo.
-- **Coordenadas que faltan:** la entrada (patio central), Scholar Runethorn, Sage Korolusk.
+- **Coordenadas que faltan:** Scholar Runethorn, Sage Korolusk.
 
 ### La Masacre: Norte
 
 - **Faltan *The Gordok Taste Test* y *King of the Gordok*:** los IDs de la wiki dan
   404 en Wowhead Forever.
-- **Coordenadas que faltan:** la entrada (patio central).
 
 ### Stratholme: Entrada principal
 
 - **Llave Escarlata:** si en Forever hace falta para entrar al Bastión (la wiki solo
   tiene la versión de Cataclysm).
-- **Coordenadas que faltan:** la entrada (puerta principal), Smokey LaRue, Duke
+- **Coordenadas que faltan:** Smokey LaRue, Duke
   Nicholas Zverenhoff, Artist Renfray, Tirion Fordring, Egan.
 
 ### Stratholme: Entrada de servicio
@@ -279,12 +276,11 @@ Misiones de Alianza comprobadas en el juego.
 - ***Krastinov's Bag*:** ID 5515 o 5383.
 - **Requisitos de *Imp Delivery*.**
 - **Faltan las misiones de Darkreaver** (paladín y chamán): sin IDs comprobados.
-- **Coordenadas que faltan:** la entrada (Isla de Caer Darrow), Betina Bigglezink,
+- **Coordenadas que faltan:** Betina Bigglezink,
   Gorzeeki Wildeyes, Alchemist Arbington, Weldon Barov, Apothecary Dithers, Alexi Barov.
 
 ### El Bancal del Creador
 
-- **Entrada:** (48.1, 6.1) o (56, 12).
 - ***Crystalline Elements*:** el color de cada cristal se dedujo del nombre.
 
 ### Cumbre de Roca Negra superior
@@ -292,7 +288,7 @@ Misiones de Alianza comprobadas en el juego.
 - **Tamaño del grupo en Forever:** la guía dice 10.
 - **Quién da *Eitrigg's Wisdom*** y los pasos opcionales 4766 y 4769.
 - **Requisitos de *Eye of the Emberseer*.**
-- **Coordenadas que faltan:** la entrada (Montaña Roca Negra), Tinkee Steamboil,
+- **Coordenadas que faltan:** Tinkee Steamboil,
   Duke Hydraxis, Marshal Maxwell, Mayara Brightwing, Thrall, Rexxar, Shadowmage
   Vivian Lagrave.
 
@@ -300,7 +296,7 @@ Misiones de Alianza comprobadas en el juego.
 
 - **Invocación de Urok y lugar de Vaelan:** salen de un resumen.
 - **Faltan *Hot Fiery Death*** (herrería) y el conjunto 0.5.
-- **Coordenadas que faltan:** la entrada (Montaña Roca Negra), Prospector Ironboot,
+- **Coordenadas que faltan:** Prospector Ironboot,
   Kibler, Ragged John, Helendis Riverhorn, Marshal Maxwell, Warlord Goretooth,
   Galamav the Marksman.
 
@@ -315,10 +311,6 @@ Misiones de Alianza comprobadas en el juego.
 ### Sima Ígnea
 
 - **Nivel requerido:** 9 según las guías (la wiki de Classic dice 15-16).
-- **Coordenadas de Rahauro y Thrall:** son de la wiki de Classic; la guía RestedXP
-  las confirma. Varimathras se cambió a la de esa guía.
-- *Hidden Enemies*: según la guía RestedXP, Thrall da 5727, 5728 y 5729, y Neeru
-  Fireblade da 5730.
 
 ### El Templo Sumergido
 
@@ -327,7 +319,7 @@ Misiones de Alianza comprobadas en el juego.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Brohann, Fel'zerul, Muigin/Larion, Yeh'kinya y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
-- **Coordenadas que faltan:** la entrada (centro del lago), Marvon Rivetseeker,
+- **Coordenadas que faltan:** Marvon Rivetseeker,
   Atal'ai Exile, Yeh'kinya, Gregan Brewspewer, Muigin, Angelas Moonbreeze,
   Fel'zerul, Liv Rizzlefix, Larion, Witch Doctor Uzer'i, Torwa Pathfinder, Ogtinc,
   Archmage Xylem, Commander Ashlam Valorfist, Greta Mosshoof, Lord Jorach
