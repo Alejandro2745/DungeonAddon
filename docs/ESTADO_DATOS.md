@@ -182,8 +182,6 @@ Misiones de Alianza comprobadas en el juego.
 
 ### Las Mazmorras de Ventormenta
 
-- **Entrada (42, 58):** sin comprobar en el juego.
-- **Falta el paso de Baros Alexston:** las fuentes no dan su ID.
 - **Niveles que no coinciden con Method:** *The Fury Runs Deep* y *The Stockade Riots*.
 - **Coordenadas que faltan:** Guard Berton (Crestagrana), Councilman Millstipe
   (Bosque del Ocaso), Motley Garmason (Los Humedales).

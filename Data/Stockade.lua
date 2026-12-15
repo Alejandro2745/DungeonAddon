@@ -4,8 +4,8 @@
 -- misiones no cambiaron respecto a Classic, salvo las recompensas.
 -- - Solo hay misiones de Alianza.
 -- - `level` es el nivel REQUERIDO de Warcraft Tavern; Method da otro en dos.
--- - Entrada: Warcraft Tavern da (42, 58) sin decir si es el mapa moderno o el de
---   Classic de Stormwind. Ninguna fuente da coordenadas de NPCs.
+-- - Entrada: (51, 68), comprobada en el juego (Warcraft Tavern daba 42, 58).
+--   Ninguna fuente da coordenadas de NPCs.
 --
 -- Jefes: Targorr the Dread al principio; por el pasillo izquierdo Dextren Ward (y el
 -- raro Bruegal Ironknuckle); por el derecho Kam Deepfury y Hamhock; Bazil Thredd al
@@ -21,7 +21,7 @@ ns.RegisterDungeon{
     minLevel = 24,
     maxLevel = 32,
     faction = "Alliance",  -- la entrada está dentro de Ventormenta
-    entrance = { npc = "Canales, cerca del Barrio de los Magos", zone = "Stormwind", x = 42.0, y = 58.0 },
+    entrance = { npc = "Canales, cerca del Barrio de los Magos", zone = "Stormwind", x = 51.0, y = 68.0 },
 
     quests = {
         {
@@ -102,13 +102,21 @@ ns.RegisterDungeon{
             level = 16,
             faction = "Alliance",
             giver = { npc = "Warden Thelwater", zone = "Las Mazmorras de Ventormenta", where = "outside" },
-            prereq = { 373 },
+            prereq = { 389 },
+            chain = { 373, 389, 391 },
+            chainSteps = {
+                [373] = { item = "Una carta sin enviar (la suelta Edwin VanCleef)",
+                          zone = "Las Minas de la Muerte",
+                          note = "The Unsent Letter: llévasela a Baros Alexston" },
+                [389] = { npc = "Baros Alexston", zone = "Stormwind", x = 57.7, y = 47.9,
+                          note = "Bazil Thredd: ve con Warden Thelwater, afuera de la entrada" },
+            },
             objectives = {
                 { text = "Cabeza de Bazil Thredd", where = "inside", hint = "La suelta Bazil Thredd" },
             },
             summary = "Viene de The Unsent Letter (la carta que suelta VanCleef en Las Minas de "
-                .. "la Muerte): Baros Alexston, en la Plaza de la Catedral, te manda con "
-                .. "Thelwater, justo afuera de la entrada. La cadena sigue en Stormwind. "
+                .. "la Muerte): Baros Alexston, en la Plaza de la Catedral, da Bazil Thredd "
+                .. "(389), que te manda con Thelwater, justo afuera de la entrada. La cadena sigue en Stormwind. "
                 .. "Method pide nivel 18. No se puede compartir.",
             verified = false,
         },
