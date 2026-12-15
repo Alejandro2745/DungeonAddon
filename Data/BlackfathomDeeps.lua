@@ -96,12 +96,20 @@ ns.RegisterDungeon{
             faction = "Alliance",
             giver = { npc = "Gershala Nightwhisper", zone = "Darkshore", x = 38.3, y = 43.0 },
             prereq = { 3765 },
+            chain = { 3765, 1275 },
+            chainSteps = {
+                -- Coordenada de la guía RestedXP de Forever, sin comprobar en el juego.
+                [3765] = { npc = "Argos Nightwhisper", zone = "Stormwind", x = 36.3, y = 67.6,
+                           note = "The Corruption Abroad: te manda con su hermano Gershala, "
+                               .. "en Auberdine. No tiene misión previa" },
+            },
             objectives = {
                 { text = "8 Tallos cerebrales corruptos", where = "both",
                   hint = "Los sueltan nagas Blackfathom y sátiros Fallenroot, afuera y adentro, y Lady Sarevess" },
             },
             summary = "Gershala está en Auberdine. Antes va The Corruption Abroad, de Argos "
-                .. "Nightwhisper en Stormwind (aviso opcional según Warcraft Tavern).",
+                .. "Nightwhisper en Stormwind (la primera de la cadena; Warcraft Tavern dice "
+                .. "que es un aviso opcional).",
             verified = false,
         },
 
