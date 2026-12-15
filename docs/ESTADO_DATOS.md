@@ -7,7 +7,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 
 | Dungeon | Archivo | `key` | Misiones | Fuente principal |
 |---------|---------|-------|----------|------------------|
-| Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); coordenadas de Classic |
+| Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); comprobada en el juego salvo las de clase |
 | Maraudon | `Data/Maraudon.lua` | `mara` | 13 | Guía de Forever basada en Classic (no estaba en la beta) |
 | Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
 | El Salón de Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
@@ -42,8 +42,9 @@ el juego. Actualizar al agregar o verificar una dungeon.
 
 Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
 
-Todo tiene `verified = false`, salvo las misiones de Alianza de El Salón de Señores
-Feudales y de Ruinas de Lordaeron, que el usuario comprobó en el juego.
+Todo tiene `verified = false`, salvo lo que el usuario comprobó en el juego: las
+misiones de Alianza de El Salón de Señores Feudales y de Ruinas de Lordaeron, y las
+misiones normales (no las de clase) de Las Minas de la Muerte.
 
 ## A tener en cuenta
 
@@ -79,6 +80,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   Classic; Dun Morogh, Loch Modan y Tirisfal ya usan solo el comprobado.
 
 ### Las Minas de la Muerte
+
+Misiones normales comprobadas en el juego.
 
 - **Misiones de paladín** (también se usan en Castillo de Colmillo Oscuro, pero
   viven en este archivo porque una misión solo puede estar en una dungeon):

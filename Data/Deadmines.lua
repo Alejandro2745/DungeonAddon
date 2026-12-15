@@ -1,7 +1,7 @@
 -- The Deadmines (Las Minas de la Muerte) - Páramos de Poniente (Westfall)
 -- Revisado contra guías de WoW Forever (Warcraft Tavern, Method, warcraft.wiki.gg):
--- IDs y niveles de Forever. Las coordenadas de NPCs vienen de Classic porque las
--- guías de Forever no las dan. Todo sigue sin verificar en el juego.
+-- IDs y niveles de Forever. Las misiones normales (no las de clase) las comprobó el
+-- usuario en el juego; las de paladín siguen sin verificar.
 local _, ns = ...
 
 ns.RegisterDungeon{
@@ -27,7 +27,7 @@ ns.RegisterDungeon{
             summary = "Scout Riell está en lo alto de la torre de Sentinel Hill. Según las guías de "
                 .. "Forever puede pedir haber avanzado la cadena de La hermandad de los Defias, y "
                 .. "empieza con Scout Galiaan. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 168,
@@ -43,7 +43,7 @@ ns.RegisterDungeon{
                 .. "de Moonbrook, en el túnel que lleva al portal. Dentro de la dungeon no salen, "
                 .. "y el Capataz Thistlenettle tampoco las suelta. Da menos experiencia que una "
                 .. "misión normal de mazmorra: el grupo puede decidir saltársela.",
-            verified = false,
+            verified = true,
         },
         {
             id = 167,
@@ -57,7 +57,7 @@ ns.RegisterDungeon{
             },
             summary = "El hermano de Wilder es ahora un no-muerto en la mina de Moonbrook, fuera "
                 .. "de la instancia. Mátalo de camino al portal y lleva su insignia a Stormwind.",
-            verified = false,
+            verified = true,
         },
         {
             id = 2040,
@@ -72,7 +72,7 @@ ns.RegisterDungeon{
             summary = "La cadena empieza con Gnoarn en Ciudad Manitas (Ironforge), que te manda con "
                 .. "Shoni en el Barrio de los Enanos de Stormwind. El objeto sale de la Trituradora "
                 .. "de Sneed, en el aserradero, no de Sneed mismo.",
-            verified = false,
+            verified = true,
         },
         {
             id = 166,
@@ -109,7 +109,7 @@ ns.RegisterDungeon{
                 .. "Sentinel Hill: te manda a Lakeshire (Redridge), a Stormwind y luego escoltas "
                 .. "al Traidor Defias hasta Moonbrook. Hazla completa ANTES de entrar: en Forever "
                 .. "la entrada se revela al terminar esta cadena. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 373,
@@ -124,7 +124,7 @@ ns.RegisterDungeon{
             },
             summary = "La carta cae de Edwin VanCleef. Haz clic derecho sobre ella para iniciar "
                 .. "la misión. Continúa con la cadena que lleva a Las Mazmorras (Stockade).",
-            verified = false,
+            verified = true,
         },
         {
             id = 1654,
@@ -194,7 +194,7 @@ ns.RegisterDungeon{
                 .. "cadena previa se hace en Westfall y en Stormwind (Sprite Jumpsprocket y el "
                 .. "SI:7); la última parte se completa dentro, en la forja de Gilnid. No se puede "
                 .. "compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 95036,
