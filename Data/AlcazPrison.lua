@@ -1,8 +1,8 @@
 -- Prisión de Alcaz (Alcaz Island Prison) - exclusiva de WoW Forever
 -- Isla de Alcaz, al noreste de Dustwallow Marsh.
 -- Fuentes: guías de Warcraft Tavern y warcraft.wiki.gg. Los IDs vienen de la
--- base de datos de Forever que enlaza Warcraft Tavern; los de Alianza y los generales
--- los comprobó el usuario en el juego, los de Horda no.
+-- base de datos de Forever que enlaza Warcraft Tavern. Las misiones de Alianza y las
+-- generales las comprobó el usuario en el juego; las de Horda no.
 -- Las fuentes no coinciden en el nivel de las misiones (48 vs 53): se usa 48.
 --
 -- Jefes (ruta sugerida):
@@ -39,7 +39,7 @@ ns.RegisterDungeon{
             },
             summary = "Mason Connery está encerrado en una celda de la sala de Zarla. Mata a The "
                 .. "Questioner, vuelve con la llave y libéralo. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 96337,
@@ -56,7 +56,7 @@ ns.RegisterDungeon{
             summary = "Mason Connery te la da DENTRO de la prisión al liberarlo, pero se completa "
                 .. "en la posada de Moonbrook, en Westfall. Recompensa: Caja de documentos. La "
                 .. "cadena sigue después con State Secrets.",
-            verified = false,
+            verified = true,
         },
 
         -- Alianza
@@ -89,7 +89,7 @@ ns.RegisterDungeon{
             summary = "La cadena empieza con Mathias Shaw en Stormwind (78.4, 70.7) y sigue en "
                 .. "Theramore. Hazla hasta el final antes de ir a la isla. Los naga salen por "
                 .. "toda la prisión, así que se completa mientras avanzas.",
-            verified = false,
+            verified = true,
         },
         {
             id = 95262,
@@ -104,7 +104,7 @@ ns.RegisterDungeon{
             },
             summary = "Se entrega haciendo clic en la nota que queda junto a Zarla al morir. "
                 .. "Sigue con Somber News y Shaw Needs To Know. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 96772,
@@ -118,7 +118,7 @@ ns.RegisterDungeon{
             },
             summary = "Se recoge en Dalaran y no necesita misiones previas. Fácil de llevar si "
                 .. "pasas por Dalaran antes de ir a la isla.",
-            verified = false,
+            verified = true,
         },
 
         -- Horda

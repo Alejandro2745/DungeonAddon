@@ -9,7 +9,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 |---------|---------|-------|----------|------------------|
 | Las Minas de la Muerte | `Data/Deadmines.lua` | `dm` | 9 | Forever (Warcraft Tavern, Method); comprobada en el juego salvo las de clase |
 | Maraudon | `Data/Maraudon.lua` | `mara` | 13 | Guía de Forever basada en Classic (no estaba en la beta) |
-| Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg) |
+| Prisión de Alcaz | `Data/AlcazPrison.lua` | `alcaz` | 9 | Exclusiva de Forever (Warcraft Tavern, warcraft.wiki.gg); Alianza comprobada en el juego |
 | El Salón de Señores Feudales | `Data/HallOfThanes.lua` | `thanes` | 5 | Exclusiva de Forever (Warcraft Tavern, Method) |
 | Ruinas de Lordaeron | `Data/RuinsOfLordaeron.lua` | `rol` | 10 | Exclusiva de Forever (warcraft.wiki.gg, Method) |
 | La Ciudad Anegada | `Data/DrownedCity.lua` | `anegada` | 9 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg) |
@@ -43,8 +43,9 @@ el juego. Actualizar al agregar o verificar una dungeon.
 Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
 
 Todo tiene `verified = false`, salvo lo que el usuario comprobó en el juego: las
-misiones de Alianza de El Salón de Señores Feudales y de Ruinas de Lordaeron, y las
-misiones normales (no las de clase) de Las Minas de la Muerte.
+misiones de Alianza (y las generales) de El Salón de Señores Feudales, Ruinas de
+Lordaeron y Prisión de Alcaz, y las misiones normales (no las de clase) de Las Minas
+de la Muerte.
 
 ## A tener en cuenta
 
