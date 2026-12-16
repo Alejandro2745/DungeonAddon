@@ -81,8 +81,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### Las Minas de la Muerte
 
-Misiones normales comprobadas en el juego.
-
 - **Misiones de paladín** (también se usan en Castillo de Colmillo Oscuro, pero
   viven en este archivo porque una misión solo puede estar en una dungeon):
   *The Test of Righteousness*: las 4 piezas que pide vienen de Classic, sin
@@ -102,10 +100,6 @@ Misiones normales comprobadas en el juego.
 
 ### Prisión de Alcaz
 
-IDs de Alianza y generales comprobados en el juego (The Secret Prison 95262, Somber
-News 95263, The Dragon's Journal 96772, A Bit of Wet Work 96381, The Man in the Iron
-Chains 96335, More Valuable Than Gold 96337).
-
 - **No se puede comprobar con la Alianza:**
   - Los IDs de la Horda: salen solo de la base de datos de Forever que enlaza
     Warcraft Tavern, sin segunda fuente.
@@ -117,14 +111,10 @@ Chains 96335, More Valuable Than Gold 96337).
 
 ### El Salón de Señores Feudales
 
-Misiones de Alianza comprobadas en el juego.
-
 - **No se puede comprobar con la Alianza:** si la Horda puede hacer *The Restless
   Dead* y *An Ancient Grudge* (Method dice que sí, Warcraft Tavern que no).
 
 ### Ruinas de Lordaeron
-
-Misiones de Alianza comprobadas en el juego.
 
 - **No se puede comprobar con la Alianza:** qué enemigos sueltan las Extremidades
   intactas (*Light's Justice*) y qué completa *A Frightened Request*.
