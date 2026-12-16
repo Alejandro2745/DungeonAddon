@@ -8,7 +8,9 @@
 -- Jefes (ruta sugerida):
 --   1. Tidemistress Ca'zass - de frente desde la entrada
 --   2. Overseer Wrex - a la izquierda; suelta el Llavero del capataz
---   3. The Questioner - tras la puerta con barrotes a la derecha (necesita el llavero)
+--   3. The Questioner - tras la puerta con barrotes a la derecha (necesita el llavero).
+--      Mejor dejarlo para el final: la llave de Mason Connery solo sirve si ya tienes
+--      su misión, que se acepta en la sala de Zarla (dato del usuario)
 --   4. Katerina the Cleaner - pasillo inferior; Commander Folkar encadenado detrás
 --   5. Zarla Ober / Blazeroar - la sala más grande
 local _, ns = ...
@@ -35,10 +37,13 @@ ns.RegisterDungeon{
             chain = { 96335, 96337 },
             objectives = {
                 { text = "Llave de grilletes ornamentada", where = "inside",
-                  hint = "La suelta The Questioner. " .. QUESTIONER_HINT },
+                  hint = "La suelta The Questioner. No lo mates antes de tener esta misión. "
+                      .. QUESTIONER_HINT },
             },
-            summary = "Mason Connery está encerrado en una celda de la sala de Zarla. Mata a The "
-                .. "Questioner, vuelve con la llave y libéralo. No se puede compartir.",
+            summary = "Mason Connery está encerrado en una celda de la sala de Zarla. Conviene "
+                .. "dejar a The Questioner para el final: primero mata a Zarla (último jefe), "
+                .. "acepta la misión de Mason y recién ahí ve por The Questioner; vuelve con la "
+                .. "llave y libéralo. No se puede compartir.",
             verified = true,
         },
         {
