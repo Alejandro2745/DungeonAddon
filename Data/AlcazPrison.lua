@@ -1,7 +1,8 @@
 -- Prisión de Alcaz (Alcaz Island Prison) - exclusiva de WoW Forever
 -- Isla de Alcaz, al noreste de Dustwallow Marsh.
 -- Fuentes: guías de Warcraft Tavern y warcraft.wiki.gg. Los IDs vienen de la
--- base de datos de Forever que enlaza Warcraft Tavern; todo sin verificar.
+-- base de datos de Forever que enlaza Warcraft Tavern; los de Alianza y los generales
+-- los comprobó el usuario en el juego, los de Horda no.
 -- Las fuentes no coinciden en el nivel de las misiones (48 vs 53): se usa 48.
 --
 -- Jefes (ruta sugerida):
@@ -73,7 +74,10 @@ ns.RegisterDungeon{
                 [95196] = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 66.3, y = 45.1,
                             note = "En la posada de Theramore" },
                 [95198] = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4,
-                            note = "Te espera junto al cementerio de Theramore" },
+                            note = "The Return of the King?: te espera junto al cementerio de "
+                                .. "Theramore. Usa el Kit de disfraz del SI:7 ANTES de entrar a "
+                                .. "la torre de magos y habla con el otro guardia para que se "
+                                .. "vaya; luego escucha a Jaina sin acercarte demasiado" },
                 [96381] = { note = "Entra a la prisión" },
             },
             objectives = {

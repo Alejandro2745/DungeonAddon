@@ -102,14 +102,18 @@ Misiones normales comprobadas en el juego.
 
 ### Prisión de Alcaz
 
-- **IDs de las misiones:** salen solo de la base de datos de Forever que enlaza
-  Warcraft Tavern, sin segunda fuente.
-- ***Blood Red Bandanas*** (Horda, nivel 48; piden 8 Pañuelos rojo sangre que
-  sueltan los guardias de la prisión): está cargada con Eitrigg en Orgrimmar como
-  quien la da, pero una fuente dice que la da alguien en el Valle de la Sabiduría.
-  Hay que ver quién la da realmente.
-- **Cadenas incompletas** (falta quién da algunos pasos): *A Little Payback*
-  (pasos 2-3) y *No Orc Left Behind* (pasos 3-4).
+IDs de Alianza y generales comprobados en el juego (The Secret Prison 95262, Somber
+News 95263, The Dragon's Journal 96772, A Bit of Wet Work 96381, The Man in the Iron
+Chains 96335, More Valuable Than Gold 96337).
+
+- **No se puede comprobar con la Alianza:**
+  - Los IDs de la Horda: salen solo de la base de datos de Forever que enlaza
+    Warcraft Tavern, sin segunda fuente.
+  - ***Blood Red Bandanas*** (nivel 48; piden 8 Pañuelos rojo sangre que sueltan los
+    guardias de la prisión): está cargada con Eitrigg en Orgrimmar como quien la da,
+    pero una fuente dice que la da alguien en el Valle de la Sabiduría.
+  - **Cadenas incompletas** (falta quién da algunos pasos): *A Little Payback*
+    (pasos 2-3) y *No Orc Left Behind* (pasos 3-4).
 
 ### El Salón de Señores Feudales
 
