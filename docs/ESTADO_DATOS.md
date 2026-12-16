@@ -224,7 +224,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 - La wiki dice que Gahz'rilla **"ya no" pide el mazo**: puede ser un cambio
   posterior a Classic.
-- **Coordenadas que faltan:** Yeh'kinya, Tran'rek, Trenton Lighthammer, Tabetha,
+- **Coordenada de warcraft.wiki.gg (Classic), sin comprobar:** Yeh'kinya (Tanaris
+  67.0, 22.4).
+- **Coordenadas que faltan:** Tran'rek, Trenton Lighthammer, Tabetha,
   Chief Engineer Bilgewhizzle, Thadius Grimshade.
 
 ### Profundidades de Roca Negra
@@ -316,11 +318,27 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Brohann, Fel'zerul, Muigin/Larion, Yeh'kinya y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
-- **Coordenadas que faltan:** Marvon Rivetseeker,
-  Atal'ai Exile, Yeh'kinya, Gregan Brewspewer, Muigin, Angelas Moonbreeze,
-  Fel'zerul, Liv Rizzlefix, Larion, Witch Doctor Uzer'i, Torwa Pathfinder, Ogtinc,
-  Archmage Xylem, Commander Ashlam Valorfist, Greta Mosshoof, Lord Jorach
-  Ravenholdt, Bath'rah the Windwatcher, Impsy, Fallen Hero of the Horde.
+- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Marvon Rivetseeker
+  (Tanaris 52.6, 46.0), Yeh'kinya (Tanaris 67.0, 22.4), Gregan Brewspewer (Feralas
+  45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4), Muigin (Un'Goro 43.0, 9.5),
+  Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
+- **Coordenadas que faltan** (la wiki no las da; dónde buscar):
+  - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
+  - Angelas Moonbreeze: Bastión Plumaluna, Feralas.
+  - Larion: Refugio del Mariscal, Un'Goro, cerca de Muigin.
+  - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
+  - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del
+    Bastión Fauces de Madera.
+  - Archmage Xylem: su torre en las montañas del norte de Azshara (antes se habla
+    con Sanath Lim-yo, en 28.1, 50.1).
+  - Commander Ashlam Valorfist: Campamento del Orvallo, Tierras de la Peste del Oeste.
+  - Greta Mosshoof: Santuario Esmeralda, Frondavil.
+  - Lord Jorach Ravenholdt y Bath'rah the Windwatcher: Montañas de Alterac (la wiki
+    solo da coordenadas del mapa posterior a Cataclysm, en Laderas de Trabalomas, que
+    no sirven aquí). Jorach está en el Castillo de Ravenholdt.
+  - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
+    Los Baldíos del Norte; no se usó).
+  - Fel'zerul: Rocal, Pantano de las Penas.
 
 ## Ideas que el usuario dejó para después
 

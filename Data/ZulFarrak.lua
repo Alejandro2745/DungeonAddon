@@ -5,8 +5,8 @@
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
--- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Ninguna
---   fuente da coordenadas de NPCs.
+-- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Coordenadas
+--   de NPCs: solo Yeh'kinya (warcraft.wiki.gg, Classic, sin comprobar).
 -- - The Prophecy of Mosh'aru sigue en El Templo Sumergido (The God Hakkar, 3528).
 --
 -- Jefes: Zerillis (raro), Antu'sul (cueva tras una pared agrietada junto a Theka),
@@ -53,11 +53,11 @@ ns.RegisterDungeon{
             id = 3527,
             title = "The Prophecy of Mosh'aru",
             level = 40,
-            giver = { npc = "Yeh'kinya", zone = "Tanaris" },
+            giver = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4 },
             prereq = { 3520 },
             chain = { 3520, 3527 },
             chainSteps = {
-                [3520] = { npc = "Yeh'kinya", zone = "Tanaris",
+                [3520] = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4,
                            note = "Screecher Spirits: en Feralas, usa la Zarza de Yeh'kinya en 3 Vale Screecher muertos y habla con su espíritu" },
             },
             objectives = {

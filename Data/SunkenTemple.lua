@@ -4,7 +4,9 @@
 -- así que todo sigue sin verificar en el juego.
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
--- - Entrada (70, 52), comprobada en el juego. Ninguna fuente da coordenadas de NPCs.
+-- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
+--   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar.
+--   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
 --
@@ -31,7 +33,7 @@ ns.RegisterDungeon{
             id = 3444,
             title = "The Stone Circle",
             level = 46,
-            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris" },
+            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             objectives = {
                 { text = "Círculo de piedra", where = "elsewhere",
                   hint = "En el Cofre de Marvon, una caja dorada junto a una casa goblin en Ratchet (Los Baldíos)" },
@@ -45,7 +47,7 @@ ns.RegisterDungeon{
             id = 3446,
             title = "Into the Depths",
             level = 46,
-            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris" },
+            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             objectives = {
                 { text = "Encontrar el Altar de Hakkar", where = "inside",
@@ -58,7 +60,7 @@ ns.RegisterDungeon{
             id = 3447,
             title = "Secret of the Circle",
             level = 46,
-            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris" },
+            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             objectives = {
                 { text = "Activar las 6 estatuas atal'ai en orden", where = "inside",
@@ -90,7 +92,7 @@ ns.RegisterDungeon{
             id = 3528,
             title = "The God Hakkar",
             level = 40,
-            giver = { npc = "Yeh'kinya", zone = "Tanaris" },
+            giver = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4 },
             objectives = {
                 { text = "Huevo de Hakkar lleno", where = "inside",
                   hint = "Invoca al Avatar de Hakkar en su círculo del Santuario del Dios Caído y derrótalo" },
@@ -139,8 +141,8 @@ ns.RegisterDungeon{
             title = "Haze of Evil",
             level = 47,
             faction = "Alliance",
-            giver = { npc = "Gregan Brewspewer", zone = "Feralas" },
-            turnIn = { npc = "Muigin", zone = "Un'Goro Crater" },
+            giver = { npc = "Gregan Brewspewer", zone = "Feralas", x = 45.0, y = 25.0 },
+            turnIn = { npc = "Muigin", zone = "Un'Goro Crater", x = 43.0, y = 9.5 },
             prereq = { 4141 },
             objectives = {
                 { text = "5 Brumas atal'ai", where = "inside",
@@ -157,7 +159,7 @@ ns.RegisterDungeon{
             level = 46,
             faction = "Alliance",
             giver = { npc = "Angelas Moonbreeze", zone = "Feralas" },
-            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris" },
+            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             objectives = {
                 { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
                   hint = "Pilar Roto, en medio del desierto de Tanaris" },
@@ -207,8 +209,8 @@ ns.RegisterDungeon{
             title = "The Sunken Temple",
             level = 46,
             faction = "Horde",
-            giver = { npc = "Witch Doctor Uzer'i", zone = "Feralas" },
-            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris" },
+            giver = { npc = "Witch Doctor Uzer'i", zone = "Feralas", x = 74.4, y = 43.4 },
+            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             objectives = {
                 { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
                   hint = "Pilar Roto, en medio del desierto de Tanaris" },
@@ -331,7 +333,7 @@ ns.RegisterDungeon{
             title = "Trolls of a Feather",
             level = 50,
             classes = { "WARLOCK" },
-            giver = { npc = "Impsy", zone = "Felwood" },
+            giver = { npc = "Impsy", zone = "Felwood", x = 48.0, y = 73.0 },
             objectives = {
                 { text = "2 Plumas vudú ámbar", where = "inside", hint = "Las sueltan Gasher y Zul'Lor (balcones)" },
                 { text = "2 Plumas vudú azules", where = "inside", hint = "Las sueltan Hukku y Mijan (balcones)" },
@@ -347,7 +349,7 @@ ns.RegisterDungeon{
             title = "Voodoo Feathers",
             level = 50,
             classes = { "WARRIOR" },
-            giver = { npc = "Fallen Hero of the Horde", zone = "Swamp of Sorrows" },
+            giver = { npc = "Fallen Hero of the Horde", zone = "Swamp of Sorrows", x = 34.0, y = 66.0 },
             objectives = {
                 { text = "2 Plumas vudú ámbar", where = "inside", hint = "Las sueltan Gasher y Zul'Lor (balcones)" },
                 { text = "2 Plumas vudú azules", where = "inside", hint = "Las sueltan Hukku y Mijan (balcones)" },
