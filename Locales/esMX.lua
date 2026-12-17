@@ -29,7 +29,6 @@ ns.L = {
     -- Ficha de misión
     BACK           = "< Volver",
     SEC_START      = "Cómo conseguirla",
-    SEC_PREREQ     = "Antes necesitas completar",
     SEC_CHAIN      = "Cadena de misiones",
     SEC_OBJECTIVES = "Objetivos",
     SEC_TURNIN     = "Entrega",
@@ -37,7 +36,6 @@ ns.L = {
     NPC_IN         = "%s, en %s",
     STARTS_ITEM    = "Empieza con el objeto %s (%s). Haz clic derecho sobre él.",
     CHAIN_THIS     = "(esta misión)",
-    CHAIN_STEP_OF  = "(paso %d de la cadena)",
     CHAIN_CLICK    = "Haz clic en un paso para ver dónde se consigue.",
     CHAIN_NEXT     = "<- te toca",
     STEP_GIVER     = "La da: %s - %s",

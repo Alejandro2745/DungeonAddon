@@ -190,14 +190,39 @@ end
 -- Previas que aplican al personaje: se saltan las que el addon conoce como
 -- misiones de la otra facción (así una misión general puede pedir la previa
 -- de Alianza y la de Horda, y cada uno ve solo la suya).
+local function forPlayerFaction(id)
+    local p = ns.quests[id]
+    return not (p and p.faction and p.faction ~= UnitFactionGroup("player"))
+end
+
 function ns.QuestPrereqs(q)
     local list = {}
-    local playerFaction = UnitFactionGroup("player")
     for _, id in ipairs(q.prereq or {}) do
-        local p = ns.quests[id]
-        if not (p and p.faction and p.faction ~= playerFaction) then
+        if forPlayerFaction(id) then table.insert(list, id) end
+    end
+    return list
+end
+
+-- Cadena que se muestra en la ficha: las previas que no estén en `chain` van
+-- al principio; sin `chain`, las previas y luego la misión. También se saltan
+-- los pasos de la otra facción.
+function ns.QuestChain(q)
+    local list, seen = {}, {}
+    local function add(id)
+        if not seen[id] and (id == q.id or forPlayerFaction(id)) then
+            seen[id] = true
             table.insert(list, id)
         end
+    end
+    local inChain = {}
+    for _, id in ipairs(q.chain or {}) do inChain[id] = true end
+    for _, id in ipairs(q.prereq or {}) do
+        if not inChain[id] then add(id) end
+    end
+    if q.chain then
+        for _, id in ipairs(q.chain) do add(id) end
+    elseif #list > 0 then
+        add(q.id)
     end
     return list
 end

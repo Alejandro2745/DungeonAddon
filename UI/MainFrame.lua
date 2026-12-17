@@ -551,13 +551,6 @@ local function placeText(place)
     return text
 end
 
--- Número de paso de una misión dentro de la cadena de q, si está en ella.
-local function chainStep(q, id)
-    for i, chainId in ipairs(q.chain or {}) do
-        if chainId == id then return i end
-    end
-end
-
 -- Quién da un paso de la cadena: chainSteps de la misión o, si el paso es una
 -- misión que el addon ya conoce, quien la da según sus propios datos.
 local function stepPlace(q, id)
@@ -575,7 +568,7 @@ end
 
 -- Primer paso de la cadena que aún no está completado.
 local function nextStep(q)
-    for _, id in ipairs(q.chain or {}) do
+    for _, id in ipairs(ns.QuestChain(q)) do
         if ns.QuestStatus(id) ~= "done" then return id end
     end
 end
@@ -601,18 +594,7 @@ local function buildTopText(q)
         table.insert(lines, L.STARTS_AT .. " " .. ns.WhereTag(startWhere))
     end
 
-    local prereqs = ns.QuestPrereqs(q)
-    if #prereqs > 0 then
-        section(lines, L.SEC_PREREQ)
-        for _, id in ipairs(prereqs) do
-            local line = "- " .. ns.QuestTitleById(id)
-            local step = chainStep(q, id)
-            if step then line = line .. " " .. L.CHAIN_STEP_OF:format(step) end
-            table.insert(lines, line .. " " .. ns.StatusTag(id))
-        end
-    end
-
-    if q.chain and #q.chain > 1 then
+    if #ns.QuestChain(q) > 1 then
         section(lines, L.SEC_CHAIN)
         table.insert(lines, ns.Color("muted", L.CHAIN_CLICK))
     end
@@ -699,14 +681,15 @@ end
 -- Arma las filas de la cadena y devuelve su alto total.
 function UI:LayoutChain(q)
     for _, row in ipairs(self.chainRows) do row:Hide() end
-    if not q.chain or #q.chain < 2 then
+    local chain = ns.QuestChain(q)
+    if #chain < 2 then
         self.chainFrame:SetHeight(1)
         return 1
     end
 
     local nextId = nextStep(q)
     local y = 0
-    for i, id in ipairs(q.chain) do
+    for i, id in ipairs(chain) do
         local row = self.chainRows[i]
         if not row then
             row = createChainRow(self.chainFrame)
@@ -814,10 +797,7 @@ function UI:ShowQuest(q)
         self.turnInButton:SetPoint("LEFT", self.giverButton, "LEFT", 0, 0)
     end
 
-    local ids = {}
-    for _, id in ipairs(ns.QuestPrereqs(q)) do table.insert(ids, id) end
-    for _, id in ipairs(q.chain or {}) do table.insert(ids, id) end
-    ns.RequestQuestData(ids)
+    ns.RequestQuestData(ns.QuestChain(q))
 end
 
 function UI:HideQuest()

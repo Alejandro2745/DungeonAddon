@@ -36,6 +36,7 @@ ns.RegisterDungeon{
             level = 46,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3445, 3380 },
+            chain = { 3445, 3380, 3444 },
             objectives = {
                 { text = "Círculo de piedra", where = "elsewhere",
                   hint = "En el Cofre de Marvon, una caja dorada junto a una casa goblin en Ratchet (Los Baldíos)" },
@@ -53,6 +54,7 @@ ns.RegisterDungeon{
             level = 46,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
+            chain = { 3445, 3380, 3444, 3446 },
             objectives = {
                 { text = "Encontrar el Altar de Hakkar", where = "inside",
                   hint = "En el nivel de abajo del foso central, arriba de los escalones" },
@@ -66,6 +68,7 @@ ns.RegisterDungeon{
             level = 46,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
+            chain = { 3445, 3380, 3444, 3447 },
             objectives = {
                 { text = "Activar las 6 estatuas atal'ai en orden", where = "inside",
                   hint = "Balcones sobre el foso: Sur, Norte, Suroeste, Sureste, Noroeste, Noreste. Si te equivocas, te maldice" },

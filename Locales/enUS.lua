@@ -34,7 +34,6 @@ local en = {
     -- Ficha de misión
     BACK           = "< Back",
     SEC_START      = "How to get it",
-    SEC_PREREQ     = "Complete first",
     SEC_CHAIN      = "Quest chain",
     SEC_OBJECTIVES = "Objectives",
     SEC_TURNIN     = "Turn in",
@@ -42,7 +41,6 @@ local en = {
     NPC_IN         = "%s, in %s",
     STARTS_ITEM    = "Starts from the item %s (%s). Right-click it.",
     CHAIN_THIS     = "(this quest)",
-    CHAIN_STEP_OF  = "(step %d of the chain)",
     CHAIN_CLICK    = "Click a step to see where to get it.",
     CHAIN_NEXT     = "<- you are here",
     STEP_GIVER     = "Given by: %s - %s",

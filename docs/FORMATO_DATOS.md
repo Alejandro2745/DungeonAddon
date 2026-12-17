@@ -29,8 +29,8 @@ datos y avisa en el chat si falta algo.
 | `giver`      | lugar   | NPC que la da |
 | `startsFrom` | lugar   | Si empieza con un objeto (`item`) en lugar de un NPC |
 | `turnIn`     | lugar   | A quién se entrega, si es distinto de quien la da |
-| `prereq`     | lista   | IDs de misiones que hay que completar antes. Si una previa está cargada en el addon con `faction`, solo se muestra a esa facción: una misión general puede llevar la previa de Alianza y la de Horda |
-| `chain`      | lista   | Toda la cadena en orden, incluida esta misión |
+| `prereq`     | lista   | IDs de misiones que hay que completar antes. No tiene sección propia en la ficha: las que no estén en `chain` se muestran al principio de la cadena (sin `chain`, la cadena es las previas y la misión) |
+| `chain`      | lista   | Toda la cadena en orden, incluida esta misión. En `prereq` y `chain`, un paso cargado en el addon con `faction` solo se muestra a esa facción: una misión general puede llevar el paso de Alianza y el de Horda |
 | `chainSteps` | tabla   | Quién da cada paso de la cadena y una nota corta: `[id] = { npc, zone, x, y, note }`. Todo es opcional; si el paso es una misión que el addon ya tiene, se usa su `giver` |
 | `objectives` | lista   | Objetivos (ver abajo) |
 | `summary`    | texto   | Explicación clara de cómo completarla |
