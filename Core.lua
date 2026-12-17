@@ -399,12 +399,6 @@ local function printQuest(q)
     if q.startsFrom then
         print("   " .. L.STARTS_FROM:format(q.startsFrom.item or q.startsFrom.npc))
     end
-    local prereqs = ns.QuestPrereqs(q)
-    if #prereqs > 0 then
-        local names = {}
-        for _, id in ipairs(prereqs) do table.insert(names, questTitleById(id)) end
-        print("   " .. L.PREREQ:format(table.concat(names, ", ")))
-    end
     for _, o in ipairs(q.objectives) do
         local tag = ns.WhereTag(o.where)
         local line = ("   %s %s"):format(tag, o.text)
@@ -452,6 +446,20 @@ local function printPosition()
     ns.Print(L.POS:format(info and info.name or "?", mapID, x * 100, y * 100))
 end
 
+-- IDs de las misiones del registro, para cargar o revisar datos.
+local function printQuestLogIDs()
+    local found = false
+    for i = 1, C_QuestLog.GetNumQuestLogEntries() do
+        local info = C_QuestLog.GetInfo(i)
+        if info and not info.isHeader then
+            if not found then ns.Print(L.IDS_TITLE) end
+            found = true
+            print(("  %s %s"):format(color("title", info.questID), info.title))
+        end
+    end
+    if not found then ns.Print(L.IDS_NONE) end
+end
+
 ns.FindDungeon = findDungeon
 
 local function printHelp()
@@ -462,6 +470,7 @@ local function printHelp()
     print("  " .. L.HELP_CHAT)
     print("  " .. L.HELP_SEARCH)
     print("  " .. L.HELP_POS)
+    print("  " .. L.HELP_IDS)
     print("  " .. L.HELP_MINIMAP)
     print("  " .. L.HELP_NOTIFY)
 end
@@ -481,6 +490,8 @@ SlashCmdList.DUNGEONADDON = function(msg)
         printDungeonList()
     elseif arg == "pos" then
         printPosition()
+    elseif arg == "ids" then
+        printQuestLogIDs()
     elseif arg == "minimapa" or arg == "minimap" then
         ns.ToggleMinimapButton()
     elseif arg == "avisos" or arg == "alerts" then

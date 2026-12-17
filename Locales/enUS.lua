@@ -20,6 +20,7 @@ local en = {
     HELP_MINIMAP   = "|cffffd100/da minimap|r - show or hide the minimap button",
     HELP_NOTIFY    = "|cffffd100/da alerts|r - turn the quest accept alert on or off",
     HELP_POS       = "|cffffd100/da pos|r - show your zone and coordinates (to check data)",
+    HELP_IDS       = "|cffffd100/da ids|r - show the ID of each quest in your log",
 
     -- Ventana
     WINDOW_TITLE   = "Dungeon Briefing - Dungeon quests",
@@ -101,7 +102,8 @@ local en = {
     GIVER          = "Given by: %s - %s",
     TURN_IN        = "Turn in to: %s - %s",
     COORDS         = " (%.1f, %.1f)",
-    PREREQ         = "Requires: %s",
+    IDS_TITLE      = "Quests in your log (ID and name):",
+    IDS_NONE       = "Your quest log is empty.",
     STARTS_FROM    = "Starts from: %s",
     SUMMARY        = "Summary: %s",
     UNVERIFIED     = "(data not verified in WoW Forever)",

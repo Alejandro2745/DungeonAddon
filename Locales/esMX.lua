@@ -15,6 +15,7 @@ ns.L = {
     HELP_MINIMAP   = "|cffffd100/da minimapa|r - muestra u oculta el botón del minimapa",
     HELP_NOTIFY    = "|cffffd100/da avisos|r - activa o desactiva el aviso al aceptar misiones",
     HELP_POS       = "|cffffd100/da pos|r - muestra tu zona y coordenadas (para verificar datos)",
+    HELP_IDS       = "|cffffd100/da ids|r - muestra el ID de cada misión de tu registro",
 
     -- Ventana
     WINDOW_TITLE   = "Dungeon Briefing - Misiones de dungeons",
@@ -96,7 +97,8 @@ ns.L = {
     GIVER          = "La da: %s - %s",
     TURN_IN        = "Se entrega a: %s - %s",
     COORDS         = " (%.1f, %.1f)",
-    PREREQ         = "Requiere: %s",
+    IDS_TITLE      = "Misiones de tu registro (ID y nombre):",
+    IDS_NONE       = "No tienes misiones en el registro.",
     STARTS_FROM    = "Se obtiene de: %s",
     SUMMARY        = "Resumen: %s",
     UNVERIFIED     = "(datos sin verificar en WoW Forever)",

@@ -151,6 +151,13 @@ ns.RegisterDungeon{
             giver = { npc = "Gregan Brewspewer", zone = "Feralas", x = 45.0, y = 25.0 },
             turnIn = { npc = "Muigin", zone = "Un'Goro Crater", x = 43.0, y = 9.5 },
             prereq = { 4141 },
+            chain = { 4141, 4142, 4143 },
+            chainSteps = {
+                [4141] = { npc = "Muigin", zone = "Un'Goro Crater", x = 43.0, y = 9.5,
+                           note = "Muigin and Larion: 15 Pétalos de sangre en Un'Goro" },
+                [4142] = { note = "Visitar a Gregan: sale al entregar los 15 pétalos; "
+                           .. "te manda con Gregan en Feralas" },
+            },
             objectives = {
                 { text = "5 Brumas atal'ai", where = "inside",
                   hint = "Las sueltan Acechadores de las profundidades, Gusanos de lodo y Babosas saturadas" },
