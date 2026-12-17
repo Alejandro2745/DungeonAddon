@@ -6,8 +6,8 @@
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
---   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4) y
---   Muigin (42.9, 9.6), comprobados en el juego. Larion no aparece en el Refugio
+--   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
+--   Muigin (42.9, 9.6), Gregan (45, 25) y Brohann (69.5, 40.4), comprobados en el juego. Larion no aparece en el Refugio
 --   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
@@ -149,16 +149,30 @@ ns.RegisterDungeon{
             level = 41,
             faction = "Alliance",
             giver = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4 },
-            prereq = { 1448 },
+            prereq = { 1469 },
+            chain = { 1448, 1449, 1450, 1451, 1452, 1469, 1475 },
+            chainSteps = {
+                [1448] = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4,
+                           note = "In Search of The Temple: busca el templo en el lago del "
+                           .. "este del Pantano de las Penas y vuelve con Brohann" },
+                [1449] = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4,
+                           note = "To The Hinterlands: habla con Falstad Wildhammer en el "
+                           .. "Pico Nidal (Tierras del Interior)" },
+                [1450] = { note = "Gryphon Master Talonaxe: te la da Falstad en el Pico "
+                           .. "Nidal; habla con Talonaxe, dentro del aviario" },
+                [1451] = { note = "Rhapsody Shindigger: te la da Talonaxe; Rhapsody está en "
+                           .. "su campamento al este del Pico Nidal" },
+                [1452] = { note = "Rhapsody's Kalimdor Kocktail: 3 Mollejas de roc (Tanaris), "
+                           .. "3 Hígados de Groddoc y 3 de Ironfur (Feralas)" },
+                [1469] = { note = "Rhapsody's Tale: Rhapsody te da un fragmento de tablilla "
+                           .. "para llevarle a Brohann" },
+            },
             objectives = {
                 { text = "10 Tablillas atal'ai", where = "both",
                   hint = "Tres están en el Broken Hall, antes del portal (una bajo el agua); el resto adentro" },
             },
-            summary = "Brohann está en el Distrito de los Enanos. Cadena larga: In Search of The "
-                .. "Temple (encontrar el templo y volver), luego Falstad Wildhammer y Gryphon "
-                .. "Master Talonaxe en el Pico Nidal, Rhapsody Shindigger al este del Pico "
-                .. "(3 Mollejas de roc de Tanaris, 3 Hígados de Ironfur y 3 de Groddoc de "
-                .. "Feralas) y de vuelta con Brohann. Las tablillas reaparecen. No se puede compartir.",
+            summary = "Brohann está en el Distrito de los Enanos. Las tablillas reaparecen. "
+                .. "No se puede compartir.",
             verified = false,
         },
         {
@@ -173,8 +187,9 @@ ns.RegisterDungeon{
             chainSteps = {
                 [4141] = { npc = "Muigin", zone = "Un'Goro Crater", x = 42.9, y = 9.6,
                            note = "Muigin and Larion: 15 Pétalos de sangre en Un'Goro" },
-                [4142] = { note = "Visitar a Gregan: sale al entregar los 15 pétalos; "
-                           .. "te manda con Gregan en Feralas" },
+                [4142] = { npc = "Muigin", zone = "Un'Goro Crater", x = 42.9, y = 9.6,
+                           note = "Visitar a Gregan: Muigin te la da al entregar los 15 "
+                           .. "pétalos; te manda con Gregan en Feralas" },
             },
             objectives = {
                 { text = "5 Brumas atal'ai", where = "inside",

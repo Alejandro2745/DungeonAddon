@@ -314,12 +314,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **`level`:** es el nivel requerido de la guía; el rango 50-60 de la guía parece
   alto para misiones de nivel 38-50.
 - **Misiones de clase:** si tienen facción en Forever.
-- **Cadenas largas** (Brohann, Fel'zerul, Larion/Muigin y las de clase):
+- **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
-- **Haze of Evil:** quién da el paso 4142 (visitar a Gregan) y dónde; se cree que
-  es Muigin.
-- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Gregan Brewspewer
-  (Feralas 45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4),
+- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Witch Doctor Uzer'i
+  (Feralas 74.4, 43.4),
   Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
@@ -336,6 +334,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
     Los Baldíos del Norte; no se usó).
   - Fel'zerul: Rocal, Pantano de las Penas.
+  - Falstad Wildhammer y Gryphon Master Talonaxe (Pico Nidal) y Rhapsody Shindigger
+    (su campamento al este del Pico Nidal), Tierras del Interior.
 - **No se puede comprobar con la Alianza:** Larion no aparece en el Refugio del
   Mariscal junto a Muigin; puede que solo lo vea la Horda (da Larion and Muigin, la
   previa de Zapper Fuel) o que no esté en Forever.
