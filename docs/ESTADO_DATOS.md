@@ -316,9 +316,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
-- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Witch Doctor Uzer'i
-  (Feralas 74.4, 43.4),
-  e Impsy (Felwood 48, 73).
+- **Coordenada de warcraft.wiki.gg (Classic), sin comprobar:** Impsy (Felwood 48, 73).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del
@@ -327,15 +325,19 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
     con Sanath Lim-yo, en 28.1, 50.1).
   - Commander Ashlam Valorfist: Campamento del Orvallo, Tierras de la Peste del Oeste.
   - Greta Mosshoof: Santuario Esmeralda, Frondavil.
-  - Lord Jorach Ravenholdt y Bath'rah the Windwatcher: Montañas de Alterac (la wiki
-    solo da coordenadas del mapa posterior a Cataclysm, en Laderas de Trabalomas, que
-    no sirven aquí). Jorach está en el Castillo de Ravenholdt.
+  - Lord Jorach Ravenholdt: Castillo de Ravenholdt, Montañas de Alterac (la wiki solo
+    da coordenadas del mapa posterior a Cataclysm, que no sirven aquí).
+- **No se puede comprobar con la Alianza:**
+  - Witch Doctor Uzer'i: Campamento Mojache, Feralas (la wiki da 74.4, 43.4, sin
+    comprobar).
+  - Fel'zerul: Rocal, Pantano de las Penas.
   - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
     Los Baldíos del Norte; no se usó).
-  - Fel'zerul: Rocal, Pantano de las Penas.
-- **No se puede comprobar con la Alianza:** Larion no aparece en el Refugio del
-  Mariscal junto a Muigin; puede que solo lo vea la Horda (da Larion and Muigin, la
-  previa de Zapper Fuel) o que no esté en Forever.
+  - Bath'rah the Windwatcher (misión de chamán): Montañas de Alterac (la wiki solo da
+    coordenadas del mapa posterior a Cataclysm).
+  - Larion: no aparece en el Refugio del Mariscal junto a Muigin; puede que solo lo
+    vea la Horda (da Larion and Muigin, la previa de Zapper Fuel) o que no esté en
+    Forever.
 
 ## Ideas que el usuario dejó para después
 
