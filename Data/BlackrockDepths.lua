@@ -222,12 +222,18 @@ ns.RegisterDungeon{
             level = 50,
             faction = "Alliance",
             giver = { npc = "Ragnar Thunderbrew", zone = "Dun Morogh", x = 46.8, y = 52.4 },
+            chain = { 4128, 4126 },
+            chainSteps = {
+                [4128] = { npc = "Enohar Thunderbrew", zone = "Blasted Lands", x = 63.6, y = 20.6,
+                           note = "Ragnar Thunderbrew (opcional): Enohar, en el Bastión de "
+                           .. "Nethergarde, te manda a hablar con Ragnar en Kharanos" },
+            },
             objectives = {
                 { text = "Receta perdida de Cebatruenos", where = "inside",
                   hint = "La suelta Hurley Blackbreath: rompe los 3 barriles de Cebatruenos del Tragapinta Sombrío" },
             },
-            summary = "Ragnar está en Kharanos. Aviso opcional: Enohar Thunderbrew en el "
-                .. "Bastión de Nethergarde. Se puede compartir.",
+            summary = "Ragnar está en Kharanos. El paso de Enohar es opcional: Ragnar también "
+                .. "te la da sin él. Se puede compartir.",
             verified = false,
         },
 
