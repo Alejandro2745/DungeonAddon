@@ -333,8 +333,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
     Los Baldíos del Norte; no se usó).
   - Fel'zerul: Rocal, Pantano de las Penas.
-  - Falstad Wildhammer (Pico Nidal) y Rhapsody Shindigger (su campamento al este del
-    Pico Nidal), Tierras del Interior.
 - **No se puede comprobar con la Alianza:** Larion no aparece en el Refugio del
   Mariscal junto a Muigin; puede que solo lo vea la Horda (da Larion and Muigin, la
   previa de Zapper Fuel) o que no esté en Forever.

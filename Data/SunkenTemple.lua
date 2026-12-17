@@ -8,8 +8,9 @@
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
 --   Muigin (42.9, 9.6), Gregan (45, 25), Brohann (69.5, 40.4) y Fallen Hero of the
---   Horde (34, 66), Atal'ai Exile (33.7, 75.2) y Gryphon Master Talonaxe (9.8, 44.4),
---   comprobados en el juego. Larion no aparece en el Refugio
+--   Horde (34, 66), Atal'ai Exile (33.7, 75.2), Gryphon Master Talonaxe (9.8, 44.4),
+--   Falstad Wildhammer (11.8, 46.7) y Rhapsody Shindigger (26.9, 48.5), comprobados
+--   en el juego. Larion no aparece en el Refugio
 --   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
@@ -158,16 +159,16 @@ ns.RegisterDungeon{
                 [1449] = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4,
                            note = "To The Hinterlands: habla con Falstad Wildhammer en el "
                            .. "Pico Nidal (Tierras del Interior)" },
-                [1450] = { npc = "Falstad Wildhammer", zone = "The Hinterlands",
+                [1450] = { npc = "Falstad Wildhammer", zone = "The Hinterlands", x = 11.8, y = 46.7,
                            note = "Gryphon Master Talonaxe: Falstad, en el Pico Nidal, te "
                            .. "manda con Talonaxe" },
                 [1451] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands", x = 9.8, y = 44.4,
                            note = "Rhapsody Shindigger: Talonaxe te manda con Rhapsody, en "
                            .. "su campamento al este del Pico Nidal" },
-                [1452] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands",
+                [1452] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands", x = 26.9, y = 48.5,
                            note = "Rhapsody's Kalimdor Kocktail: 3 Mollejas de roc (Tanaris), "
                            .. "3 Hígados de Groddoc y 3 de Ironfur (Feralas)" },
-                [1469] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands",
+                [1469] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands", x = 26.9, y = 48.5,
                            note = "Rhapsody's Tale: Rhapsody te da un fragmento de tablilla "
                            .. "para llevarle a Brohann" },
             },
