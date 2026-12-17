@@ -318,7 +318,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
 - **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Witch Doctor Uzer'i
   (Feralas 74.4, 43.4),
-  Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
+  e Impsy (Felwood 48, 73).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.

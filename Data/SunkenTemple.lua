@@ -7,7 +7,8 @@
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
---   Muigin (42.9, 9.6), Gregan (45, 25) y Brohann (69.5, 40.4), comprobados en el juego. Larion no aparece en el Refugio
+--   Muigin (42.9, 9.6), Gregan (45, 25), Brohann (69.5, 40.4) y Fallen Hero of the
+--   Horde (34, 66), comprobados en el juego. Larion no aparece en el Refugio
 --   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
