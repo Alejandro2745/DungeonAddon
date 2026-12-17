@@ -324,7 +324,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
-  - Angelas Moonbreeze: Bastión Plumaluna, Feralas (el bastión está cerca de 31, 44).
   - Larion: Refugio del Mariscal, Un'Goro, cerca de Muigin.
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del

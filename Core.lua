@@ -187,8 +187,23 @@ function ns.QuestStatus(id)
     return "todo"
 end
 
-function ns.PrereqsMet(q)
+-- Previas que aplican al personaje: se saltan las que el addon conoce como
+-- misiones de la otra facción (así una misión general puede pedir la previa
+-- de Alianza y la de Horda, y cada uno ve solo la suya).
+function ns.QuestPrereqs(q)
+    local list = {}
+    local playerFaction = UnitFactionGroup("player")
     for _, id in ipairs(q.prereq or {}) do
+        local p = ns.quests[id]
+        if not (p and p.faction and p.faction ~= playerFaction) then
+            table.insert(list, id)
+        end
+    end
+    return list
+end
+
+function ns.PrereqsMet(q)
+    for _, id in ipairs(ns.QuestPrereqs(q)) do
         if ns.QuestStatus(id) ~= "done" then return false end
     end
     return true
@@ -359,9 +374,10 @@ local function printQuest(q)
     if q.startsFrom then
         print("   " .. L.STARTS_FROM:format(q.startsFrom.item or q.startsFrom.npc))
     end
-    if q.prereq and #q.prereq > 0 then
+    local prereqs = ns.QuestPrereqs(q)
+    if #prereqs > 0 then
         local names = {}
-        for _, id in ipairs(q.prereq) do table.insert(names, questTitleById(id)) end
+        for _, id in ipairs(prereqs) do table.insert(names, questTitleById(id)) end
         print("   " .. L.PREREQ:format(table.concat(names, ", ")))
     end
     for _, o in ipairs(q.objectives) do

@@ -601,9 +601,10 @@ local function buildTopText(q)
         table.insert(lines, L.STARTS_AT .. " " .. ns.WhereTag(startWhere))
     end
 
-    if q.prereq and #q.prereq > 0 then
+    local prereqs = ns.QuestPrereqs(q)
+    if #prereqs > 0 then
         section(lines, L.SEC_PREREQ)
-        for _, id in ipairs(q.prereq) do
+        for _, id in ipairs(prereqs) do
             local line = "- " .. ns.QuestTitleById(id)
             local step = chainStep(q, id)
             if step then line = line .. " " .. L.CHAIN_STEP_OF:format(step) end
@@ -814,7 +815,7 @@ function UI:ShowQuest(q)
     end
 
     local ids = {}
-    for _, id in ipairs(q.prereq or {}) do table.insert(ids, id) end
+    for _, id in ipairs(ns.QuestPrereqs(q)) do table.insert(ids, id) end
     for _, id in ipairs(q.chain or {}) do table.insert(ids, id) end
     ns.RequestQuestData(ids)
 end

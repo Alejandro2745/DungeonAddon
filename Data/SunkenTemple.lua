@@ -6,7 +6,7 @@
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
---   salvo Marvon (52.6, 46.0), comprobado en el juego.
+--   salvo Marvon (52.6, 46.0) y Angelas (31.8, 45.6), comprobados en el juego.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
@@ -35,6 +35,7 @@ ns.RegisterDungeon{
             title = "The Stone Circle",
             level = 46,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
+            prereq = { 3445, 3380 },
             objectives = {
                 { text = "Círculo de piedra", where = "elsewhere",
                   hint = "En el Cofre de Marvon, una caja dorada junto a una casa goblin en Ratchet (Los Baldíos)" },
@@ -161,13 +162,13 @@ ns.RegisterDungeon{
             title = "The Sunken Temple",
             level = 46,
             faction = "Alliance",
-            giver = { npc = "Angelas Moonbreeze", zone = "Feralas" },
+            giver = { npc = "Angelas Moonbreeze", zone = "Feralas", x = 31.8, y = 45.6 },
             turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             objectives = {
                 { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
                   hint = "Pilar Roto, en medio del desierto de Tanaris" },
             },
-            summary = "Angelas está en el Bastión Plumaluna (isla frente a Feralas, cerca de 31,44, "
+            summary = "Angelas está en el Bastión Plumaluna (isla frente a Feralas, "
                 .. "en barco desde la Costa Olvidada). Es la previa de The Stone Circle: sin "
                 .. "entregarla, Marvon no te da esa misión. Se puede compartir.",
             verified = false,
