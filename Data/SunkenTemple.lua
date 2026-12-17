@@ -8,7 +8,8 @@
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
 --   Muigin (42.9, 9.6), Gregan (45, 25), Brohann (69.5, 40.4) y Fallen Hero of the
---   Horde (34, 66), comprobados en el juego. Larion no aparece en el Refugio
+--   Horde (34, 66), Atal'ai Exile (33.7, 75.2) y Gryphon Master Talonaxe (9.8, 44.4),
+--   comprobados en el juego. Larion no aparece en el Refugio
 --   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
@@ -33,9 +34,7 @@ local circleSteps = {
                faction = "Horde",
                note = "The Sunken Temple (Horda): en el Campamento Mojache. Te manda con Marvon" },
     [3444] = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0,
-               note = "The Stone Circle: Marvon la ofrece al entregarle The Sunken Temple "
-               .. "(antes solo ofrece Gahz'ridian, que no es del templo). El Círculo de "
-               .. "piedra está en el Cofre de Marvon, una caja dorada junto a una casa "
+               note = "The Stone Circle: el Círculo de piedra está en el Cofre de Marvon, una caja dorada junto a una casa "
                .. "goblin en Trinquete (Los Baldíos)" },
 }
 
@@ -89,7 +88,7 @@ ns.RegisterDungeon{
             id = 1446,
             title = "Jammal'an the Prophet",
             level = 38,
-            giver = { npc = "Atal'ai Exile", zone = "The Hinterlands" },
+            giver = { npc = "Atal'ai Exile", zone = "The Hinterlands", x = 33.7, y = 75.2 },
             objectives = {
                 { text = "Cabeza de Jammal'an", where = "inside",
                   hint = "La suelta Jammal'an el Profeta; antes hay que matar a los seis trolls de los balcones" },
@@ -159,13 +158,17 @@ ns.RegisterDungeon{
                 [1449] = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4,
                            note = "To The Hinterlands: habla con Falstad Wildhammer en el "
                            .. "Pico Nidal (Tierras del Interior)" },
-                [1450] = { note = "Gryphon Master Talonaxe: te la da Falstad en el Pico "
-                           .. "Nidal; habla con Talonaxe, dentro del aviario" },
-                [1451] = { note = "Rhapsody Shindigger: te la da Talonaxe; Rhapsody está en "
+                [1450] = { npc = "Falstad Wildhammer", zone = "The Hinterlands",
+                           note = "Gryphon Master Talonaxe: Falstad, en el Pico Nidal, te "
+                           .. "manda con Talonaxe" },
+                [1451] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands", x = 9.8, y = 44.4,
+                           note = "Rhapsody Shindigger: Talonaxe te manda con Rhapsody, en "
                            .. "su campamento al este del Pico Nidal" },
-                [1452] = { note = "Rhapsody's Kalimdor Kocktail: 3 Mollejas de roc (Tanaris), "
+                [1452] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands",
+                           note = "Rhapsody's Kalimdor Kocktail: 3 Mollejas de roc (Tanaris), "
                            .. "3 Hígados de Groddoc y 3 de Ironfur (Feralas)" },
-                [1469] = { note = "Rhapsody's Tale: Rhapsody te da un fragmento de tablilla "
+                [1469] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands",
+                           note = "Rhapsody's Tale: Rhapsody te da un fragmento de tablilla "
                            .. "para llevarle a Brohann" },
             },
             objectives = {

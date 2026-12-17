@@ -6,7 +6,7 @@
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
 -- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Coordenadas
---   de NPCs: solo Yeh'kinya (warcraft.wiki.gg, Classic), comprobada en el juego.
+--   de NPCs: Yeh'kinya y Gryphon Master Talonaxe (9.8, 44.4), comprobados en el juego.
 -- - The Prophecy of Mosh'aru sigue en El Templo Sumergido (The God Hakkar, 3528).
 --
 -- Jefes: Zerillis (raro), Antu'sul (cueva tras una pared agrietada junto a Theka),
@@ -127,11 +127,11 @@ ns.RegisterDungeon{
             prereq = { 2990 },
             chain = { 2988, 2989, 2990, 2991 },
             chainSteps = {
-                [2988] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands",
+                [2988] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands", x = 9.8, y = 44.4,
                            note = "Witherbark Cages: revisa las 3 jaulas de las aldeas trol al sureste del Pico Nidal" },
-                [2989] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands",
+                [2989] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands", x = 9.8, y = 44.4,
                            note = "The Altar of Zul: sube la pirámide del Altar de Zul (sur); Qiaga the Keeper suelta el Mazo sagrado" },
-                [2990] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands",
+                [2990] = { npc = "Gryphon Master Talonaxe", zone = "The Hinterlands", x = 9.8, y = 44.4,
                            note = "Thadius Grimshade: lleva la pluma de Sharpbeak a Thadius, en la torre de magos de Nethergarde" },
             },
             objectives = {

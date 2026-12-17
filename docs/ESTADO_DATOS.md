@@ -320,7 +320,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   (Feralas 74.4, 43.4),
   e Impsy (Felwood 48, 73).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
-  - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del
     Bastión Fauces de Madera.
@@ -334,8 +333,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
     Los Baldíos del Norte; no se usó).
   - Fel'zerul: Rocal, Pantano de las Penas.
-  - Falstad Wildhammer y Gryphon Master Talonaxe (Pico Nidal) y Rhapsody Shindigger
-    (su campamento al este del Pico Nidal), Tierras del Interior.
+  - Falstad Wildhammer (Pico Nidal) y Rhapsody Shindigger (su campamento al este del
+    Pico Nidal), Tierras del Interior.
 - **No se puede comprobar con la Alianza:** Larion no aparece en el Refugio del
   Mariscal junto a Muigin; puede que solo lo vea la Horda (da Larion and Muigin, la
   previa de Zapper Fuel) o que no esté en Forever.
