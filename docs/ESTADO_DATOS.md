@@ -38,7 +38,7 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Sima Ígnea | `Data/RagefireChasm.lua` | `rfc` | 5 | Warcraft Tavern, Method, warcraft.wiki.gg (Classic) y Wowhead Forever |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
-| El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 21 | Guía de Forever basada en Classic (no estaba en la beta) |
+| El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 18 | Guía de Forever basada en Classic (no estaba en la beta) |
 
 Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
 
@@ -319,11 +319,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Haze of Evil:** quién da el paso 4142 (visitar a Gregan) y dónde; se cree que
   es Muigin.
 - **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Gregan Brewspewer
-  (Feralas 45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4), Muigin (Un'Goro 43.0, 9.5),
+  (Feralas 45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4),
   Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
-  - Larion: Refugio del Mariscal, Un'Goro, cerca de Muigin.
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del
     Bastión Fauces de Madera.
@@ -337,6 +336,9 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   - Liv Rizzlefix: Trinquete, Los Baldíos (la wiki da 68, 73, que parece del mapa de
     Los Baldíos del Norte; no se usó).
   - Fel'zerul: Rocal, Pantano de las Penas.
+- **No se puede comprobar con la Alianza:** Larion no aparece en el Refugio del
+  Mariscal junto a Muigin; puede que solo lo vea la Horda (da Larion and Muigin, la
+  previa de Zapper Fuel) o que no esté en Forever.
 
 ## Ideas que el usuario dejó para después
 

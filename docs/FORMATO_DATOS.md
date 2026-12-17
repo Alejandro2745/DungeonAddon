@@ -31,7 +31,7 @@ datos y avisa en el chat si falta algo.
 | `turnIn`     | lugar   | A quién se entrega, si es distinto de quien la da |
 | `prereq`     | lista   | IDs de misiones que hay que completar antes. No tiene sección propia en la ficha: las que no estén en `chain` se muestran al principio de la cadena (sin `chain`, la cadena es las previas y la misión) |
 | `chain`      | lista   | Toda la cadena en orden, incluida esta misión. En `prereq` y `chain`, un paso cargado en el addon con `faction` solo se muestra a esa facción: una misión general puede llevar el paso de Alianza y el de Horda |
-| `chainSteps` | tabla   | Quién da cada paso de la cadena y una nota corta: `[id] = { npc, zone, x, y, note }`. Todo es opcional; si el paso es una misión que el addon ya tiene, se usa su `giver` |
+| `chainSteps` | tabla   | Quién da cada paso de la cadena y una nota corta: `[id] = { npc, zone, x, y, note, faction }`. Todo es opcional; si el paso es una misión que el addon ya tiene, se usa su `giver`. `faction` sirve para un paso que no es misión de la lista: solo lo ve esa facción |
 | `objectives` | lista   | Objetivos (ver abajo) |
 | `summary`    | texto   | Explicación clara de cómo completarla |
 | `verified`   | sí/no   | `true` cuando se comprobó en WoW Forever |

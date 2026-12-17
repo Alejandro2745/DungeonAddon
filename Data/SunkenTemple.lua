@@ -6,8 +6,9 @@
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
---   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6) y Yeh'kinya (67.0, 22.4),
---   comprobados en el juego.
+--   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4) y
+--   Muigin (42.9, 9.6), comprobados en el juego. Larion no aparece en el Refugio
+--   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
@@ -19,6 +20,23 @@
 --   Foso central (Pit of Refuse): estatuas, Atal'alarion, Altar de Hakkar.
 --   Abajo: Jammal'an el Profeta, Morphaz, Avatar de Hakkar, Sombra de Eranikus.
 local _, ns = ...
+
+-- Previas de Into the Depths y Secret of the Circle. Ya no son misiones propias
+-- de la lista: van como pasos de la cadena de esas dos.
+local circleSteps = {
+    [3445] = { npc = "Angelas Moonbreeze", zone = "Feralas", x = 31.8, y = 45.6,
+               faction = "Alliance",
+               note = "The Sunken Temple (Alianza): en el Bastión Plumaluna, isla frente "
+               .. "a Feralas (en barco desde la Costa Olvidada). Te manda con Marvon" },
+    [3380] = { npc = "Witch Doctor Uzer'i", zone = "Feralas", x = 74.4, y = 43.4,
+               faction = "Horde",
+               note = "The Sunken Temple (Horda): en el Campamento Mojache. Te manda con Marvon" },
+    [3444] = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0,
+               note = "The Stone Circle: Marvon la ofrece al entregarle The Sunken Temple "
+               .. "(antes solo ofrece Gahz'ridian, que no es del templo). El Círculo de "
+               .. "piedra está en el Cofre de Marvon, una caja dorada junto a una casa "
+               .. "goblin en Trinquete (Los Baldíos)" },
+}
 
 ns.RegisterDungeon{
     key = "st",
@@ -32,30 +50,13 @@ ns.RegisterDungeon{
     quests = {
         -- General (ambas facciones)
         {
-            id = 3444,
-            title = "The Stone Circle",
-            level = 46,
-            giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
-            prereq = { 3445, 3380 },
-            chain = { 3445, 3380, 3444 },
-            objectives = {
-                { text = "Círculo de piedra", where = "elsewhere",
-                  hint = "En el Cofre de Marvon, una caja dorada junto a una casa goblin en Ratchet (Los Baldíos)" },
-            },
-            summary = "Marvon no la ofrece hasta que le entregas The Sunken Temple: Alianza, de "
-                .. "Angelas Moonbreeze en el Bastión Plumaluna (Feralas); Horda, de Witch Doctor "
-                .. "Uzer'i en el Campamento Mojache. Sin eso solo ofrece Gahz'ridian, que no es "
-                .. "del templo. Marvon está en el Pilar Roto, en medio del desierto de Tanaris. "
-                .. "Al entregarla da Into the Depths y Secret of the Circle. No se puede compartir.",
-            verified = false,
-        },
-        {
             id = 3446,
             title = "Into the Depths",
             level = 46,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             chain = { 3445, 3380, 3444, 3446 },
+            chainSteps = circleSteps,
             objectives = {
                 { text = "Encontrar el Altar de Hakkar", where = "inside",
                   hint = "En el nivel de abajo del foso central, arriba de los escalones" },
@@ -70,6 +71,7 @@ ns.RegisterDungeon{
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             chain = { 3445, 3380, 3444, 3447 },
+            chainSteps = circleSteps,
             objectives = {
                 { text = "Activar las 6 estatuas atal'ai en orden", where = "inside",
                   hint = "Balcones sobre el foso: Sur, Norte, Suroeste, Sureste, Noroeste, Noreste. Si te equivocas, te maldice" },
@@ -165,11 +167,11 @@ ns.RegisterDungeon{
             level = 47,
             faction = "Alliance",
             giver = { npc = "Gregan Brewspewer", zone = "Feralas", x = 45.0, y = 25.0 },
-            turnIn = { npc = "Muigin", zone = "Un'Goro Crater", x = 43.0, y = 9.5 },
+            turnIn = { npc = "Muigin", zone = "Un'Goro Crater", x = 42.9, y = 9.6 },
             prereq = { 4141 },
             chain = { 4141, 4142, 4143 },
             chainSteps = {
-                [4141] = { npc = "Muigin", zone = "Un'Goro Crater", x = 43.0, y = 9.5,
+                [4141] = { npc = "Muigin", zone = "Un'Goro Crater", x = 42.9, y = 9.6,
                            note = "Muigin and Larion: 15 Pétalos de sangre en Un'Goro" },
                 [4142] = { note = "Visitar a Gregan: sale al entregar los 15 pétalos; "
                            .. "te manda con Gregan en Feralas" },
@@ -181,22 +183,6 @@ ns.RegisterDungeon{
             summary = "Empieza con Muigin and Larion (15 Pétalos de sangre en Un'Goro) de Muigin, "
                 .. "en el Refugio del Mariscal. Muigin te manda con Gregan, en un campamento "
                 .. "cerca de los Colosos Gemelos (Feralas). No se puede compartir.",
-            verified = false,
-        },
-        {
-            id = 3445,
-            title = "The Sunken Temple",
-            level = 46,
-            faction = "Alliance",
-            giver = { npc = "Angelas Moonbreeze", zone = "Feralas", x = 31.8, y = 45.6 },
-            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
-            objectives = {
-                { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
-                  hint = "Pilar Roto, en medio del desierto de Tanaris" },
-            },
-            summary = "Angelas está en el Bastión Plumaluna (isla frente a Feralas, "
-                .. "en barco desde la Costa Olvidada). Es la previa de The Stone Circle: sin "
-                .. "entregarla, Marvon no te da esa misión. Se puede compartir.",
             verified = false,
         },
 
@@ -233,21 +219,6 @@ ns.RegisterDungeon{
             summary = "Empieza con Larion and Muigin de Larion, en el Refugio del Mariscal "
                 .. "(5 de cada Pétalo de sangre: Flayer, Lasher, Thresher y Trapper). Larion te "
                 .. "manda con Liv en Ratchet. No se puede compartir.",
-            verified = false,
-        },
-        {
-            id = 3380,
-            title = "The Sunken Temple",
-            level = 46,
-            faction = "Horde",
-            giver = { npc = "Witch Doctor Uzer'i", zone = "Feralas", x = 74.4, y = 43.4 },
-            turnIn = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
-            objectives = {
-                { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
-                  hint = "Pilar Roto, en medio del desierto de Tanaris" },
-            },
-            summary = "Uzer'i está en el Campamento Mojache. Sigue con The Stone Circle. "
-                .. "Se puede compartir.",
             verified = false,
         },
 

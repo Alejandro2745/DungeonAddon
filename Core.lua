@@ -187,18 +187,21 @@ function ns.QuestStatus(id)
     return "todo"
 end
 
--- Previas que aplican al personaje: se saltan las que el addon conoce como
--- misiones de la otra facción (así una misión general puede pedir la previa
--- de Alianza y la de Horda, y cada uno ve solo la suya).
-local function forPlayerFaction(id)
+-- Previas y pasos que aplican al personaje: se saltan los que son de la otra
+-- facción, según la misión cargada en el addon o el `faction` de su chainSteps
+-- (así una misión general puede pedir la previa de Alianza y la de Horda, y
+-- cada uno ve solo la suya).
+local function forPlayerFaction(q, id)
     local p = ns.quests[id]
-    return not (p and p.faction and p.faction ~= UnitFactionGroup("player"))
+    local step = q.chainSteps and q.chainSteps[id]
+    local faction = (p and p.faction) or (step and step.faction)
+    return not (faction and faction ~= UnitFactionGroup("player"))
 end
 
 function ns.QuestPrereqs(q)
     local list = {}
     for _, id in ipairs(q.prereq or {}) do
-        if forPlayerFaction(id) then table.insert(list, id) end
+        if forPlayerFaction(q, id) then table.insert(list, id) end
     end
     return list
 end
@@ -209,7 +212,7 @@ end
 function ns.QuestChain(q)
     local list, seen = {}, {}
     local function add(id)
-        if not seen[id] and (id == q.id or forPlayerFaction(id)) then
+        if not seen[id] and (id == q.id or forPlayerFaction(q, id)) then
             seen[id] = true
             table.insert(list, id)
         end
