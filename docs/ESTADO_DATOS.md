@@ -318,13 +318,13 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Brohann, Fel'zerul, Muigin/Larion, Yeh'kinya y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
-- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Marvon Rivetseeker
-  (Tanaris 52.6, 46.0), Yeh'kinya (Tanaris 67.0, 22.4), Gregan Brewspewer (Feralas
+- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Yeh'kinya
+  (Tanaris 67.0, 22.4), Gregan Brewspewer (Feralas
   45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4), Muigin (Un'Goro 43.0, 9.5),
   Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.
-  - Angelas Moonbreeze: Bastión Plumaluna, Feralas.
+  - Angelas Moonbreeze: Bastión Plumaluna, Feralas (el bastión está cerca de 31, 44).
   - Larion: Refugio del Mariscal, Un'Goro, cerca de Muigin.
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del

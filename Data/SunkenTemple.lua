@@ -5,7 +5,8 @@
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
---   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar.
+--   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
+--   salvo Marvon (52.6, 46.0), comprobado en el juego.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
@@ -38,9 +39,11 @@ ns.RegisterDungeon{
                 { text = "Círculo de piedra", where = "elsewhere",
                   hint = "En el Cofre de Marvon, una caja dorada junto a una casa goblin en Ratchet (Los Baldíos)" },
             },
-            summary = "Sigue de The Sunken Temple (Alianza o Horda). Marvon está en el Pilar Roto, "
-                .. "en medio del desierto de Tanaris. Al entregarla da Into the Depths y Secret "
-                .. "of the Circle. No se puede compartir.",
+            summary = "Marvon no la ofrece hasta que le entregas The Sunken Temple: Alianza, de "
+                .. "Angelas Moonbreeze en el Bastión Plumaluna (Feralas); Horda, de Witch Doctor "
+                .. "Uzer'i en el Campamento Mojache. Sin eso solo ofrece Gahz'ridian, que no es "
+                .. "del templo. Marvon está en el Pilar Roto, en medio del desierto de Tanaris. "
+                .. "Al entregarla da Into the Depths y Secret of the Circle. No se puede compartir.",
             verified = false,
         },
         {
@@ -164,8 +167,9 @@ ns.RegisterDungeon{
                 { text = "Encontrar a Marvon Rivetseeker", where = "elsewhere",
                   hint = "Pilar Roto, en medio del desierto de Tanaris" },
             },
-            summary = "Angelas está en el Bastión Plumaluna (isla frente a Feralas, en barco desde "
-                .. "la Costa Olvidada). Sigue con The Stone Circle. Se puede compartir.",
+            summary = "Angelas está en el Bastión Plumaluna (isla frente a Feralas, cerca de 31,44, "
+                .. "en barco desde la Costa Olvidada). Es la previa de The Stone Circle: sin "
+                .. "entregarla, Marvon no te da esa misión. Se puede compartir.",
             verified = false,
         },
 
