@@ -224,8 +224,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 - La wiki dice que Gahz'rilla **"ya no" pide el mazo**: puede ser un cambio
   posterior a Classic.
-- **Coordenada de warcraft.wiki.gg (Classic), sin comprobar:** Yeh'kinya (Tanaris
-  67.0, 22.4).
 - **Coordenadas que faltan:** Tran'rek, Trenton Lighthammer, Tabetha,
   Chief Engineer Bilgewhizzle, Thadius Grimshade.
 
@@ -316,13 +314,12 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **`level`:** es el nivel requerido de la guía; el rango 50-60 de la guía parece
   alto para misiones de nivel 38-50.
 - **Misiones de clase:** si tienen facción en Forever.
-- **Cadenas largas** (Brohann, Fel'zerul, Larion/Muigin, Yeh'kinya y las de clase):
+- **Cadenas largas** (Brohann, Fel'zerul, Larion/Muigin y las de clase):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
 - **Haze of Evil:** quién da el paso 4142 (visitar a Gregan) y dónde; se cree que
   es Muigin.
-- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Yeh'kinya
-  (Tanaris 67.0, 22.4), Gregan Brewspewer (Feralas
-  45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4), Muigin (Un'Goro 43.0, 9.5),
+- **Coordenadas de warcraft.wiki.gg (Classic), sin comprobar:** Gregan Brewspewer
+  (Feralas 45, 25), Witch Doctor Uzer'i (Feralas 74.4, 43.4), Muigin (Un'Goro 43.0, 9.5),
   Impsy (Felwood 48, 73) y Fallen Hero of the Horde (Swamp of Sorrows 34, 66).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Atal'ai Exile: rincón sureste de Shadra'Alor, Tierras del Interior.

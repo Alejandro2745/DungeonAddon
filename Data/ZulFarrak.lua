@@ -6,7 +6,7 @@
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
 -- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Coordenadas
---   de NPCs: solo Yeh'kinya (warcraft.wiki.gg, Classic, sin comprobar).
+--   de NPCs: solo Yeh'kinya (warcraft.wiki.gg, Classic), comprobada en el juego.
 -- - The Prophecy of Mosh'aru sigue en El Templo Sumergido (The God Hakkar, 3528).
 --
 -- Jefes: Zerillis (raro), Antu'sul (cueva tras una pared agrietada junto a Theka),

@@ -6,7 +6,8 @@
 -- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
---   salvo Marvon (52.6, 46.0) y Angelas (31.8, 45.6), comprobados en el juego.
+--   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6) y Yeh'kinya (67.0, 22.4),
+--   comprobados en el juego.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
@@ -100,13 +101,28 @@ ns.RegisterDungeon{
             title = "The God Hakkar",
             level = 40,
             giver = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4 },
+            prereq = { 4787 },
+            chain = { 3520, 3527, 4787, 3528 },
+            chainSteps = {
+                [3520] = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4,
+                           note = "Screecher Spirits (nivel 44): en Feralas (centro y sur), "
+                           .. "usa la Zarza de Yeh'kinya sobre 3 Vale Screecher muertos "
+                           .. "y toca el espíritu que aparece" },
+                [3527] = { note = "The Prophecy of Mosh'aru: dentro de Zul'Farrak; las "
+                           .. "tablillas las sueltan Theka el Mártir e Hidromántica Velratha" },
+                [4787] = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4,
+                           note = "The Ancient Egg (nivel 50, de grupo): el huevo está en "
+                           .. "Jintha'Alor (Tierras del Interior), en una cueva detrás del "
+                           .. "anfiteatro de la parte alta de la ciudad" },
+            },
             objectives = {
                 { text = "Huevo de Hakkar lleno", where = "inside",
                   hint = "Invoca al Avatar de Hakkar en su círculo del Santuario del Dios Caído y derrótalo" },
             },
-            summary = "Yeh'kinya está en Puerto Bonvapor. La cadena empieza en Zul'Farrak con "
-                .. "Screecher Spirits; hacen falta esas misiones para invocar al Avatar. "
-                .. "Sigue después en Cumbre de Roca Negra inferior. No se puede compartir.",
+            summary = "Yeh'kinya está en Puerto Bonvapor. La cadena empieza afuera, en Feralas "
+                .. "(Screecher Spirits), pasa por Zul'Farrak y Jintha'Alor, y Yeh'kinya te da "
+                .. "el Huevo de Hakkar para llenarlo con la esencia del Avatar. Sigue después en "
+                .. "Cumbre de Roca Negra inferior. No se puede compartir.",
             verified = false,
         },
         {
