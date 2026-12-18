@@ -9,8 +9,8 @@
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
 --   Muigin (42.9, 9.6), Gregan (45, 25), Brohann (69.5, 40.4) y Fallen Hero of the
 --   Horde (34, 66), Atal'ai Exile (33.7, 75.2), Gryphon Master Talonaxe (9.8, 44.4),
---   Falstad Wildhammer (11.8, 46.7) y Rhapsody Shindigger (26.9, 48.5), comprobados
---   en el juego. Larion no aparece en el Refugio
+--   Falstad Wildhammer (11.8, 46.7), Rhapsody Shindigger (26.9, 48.5), Archmage
+--   Xylem (29.7, 40.4) y Sanath Lim-yo (28.1, 50.2), comprobados en el juego. Larion no aparece en el Refugio
 --   del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
@@ -167,7 +167,8 @@ ns.RegisterDungeon{
                            .. "su campamento al este del Pico Nidal" },
                 [1452] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands", x = 26.9, y = 48.5,
                            note = "Rhapsody's Kalimdor Kocktail: 3 Mollejas de roc (Tanaris), "
-                           .. "3 Hígados de Groddoc y 3 de Ironfur (Feralas)" },
+                           .. "3 Hígados de Groddoc (Feralas) y 3 Hígados de Cueracero "
+                           .. "(Feralas)" },
                 [1469] = { npc = "Rhapsody Shindigger", zone = "The Hinterlands", x = 26.9, y = 48.5,
                            note = "Rhapsody's Tale: Rhapsody te da un fragmento de tablilla "
                            .. "para llevarle a Brohann" },
@@ -278,13 +279,25 @@ ns.RegisterDungeon{
             title = "Destroy Morphaz",
             level = 50,
             classes = { "MAGE" },
-            giver = { npc = "Archmage Xylem", zone = "Azshara" },
+            giver = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4 },
+            prereq = { 8252 },
+            chain = { 8250, 8251, 8252, 8253 },
+            chainSteps = {
+                [8250] = { note = "Magecraft: te la da un instructor de mago y te manda con "
+                           .. "Sanath Lim-yo, en Azshara (28.1, 50.2)" },
+                [8251] = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4,
+                           note = "Magic Dust: 10 Polvos brillantes; los sueltan los elfos de "
+                           .. "sangre de los acantilados de Azshara. Para subir a la torre, "
+                           .. "habla con Sanath Lim-yo (28.1, 50.2)" },
+                [8252] = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4,
+                           note = "The Siren's Coral: 6 Corales encantados; los sueltan las "
+                           .. "Spitelash Siren de Azshara" },
+            },
             objectives = {
                 { text = "Fragmento arcano", where = "inside", hint = "Lo suelta Morphaz" },
             },
-            summary = "Empieza con los instructores de mago. Xylem está en su torre; Sanath "
-                .. "Lim-yo te teletransporta. Antes: 10 Polvos brillantes y 6 Corales "
-                .. "encantados (Azshara). No se puede compartir.",
+            summary = "Xylem está en su torre; Sanath Lim-yo (Azshara 28.1, 50.2) te "
+                .. "teletransporta. No se puede compartir.",
             verified = false,
         },
         {
@@ -324,14 +337,15 @@ ns.RegisterDungeon{
             title = "The Azure Key",
             level = 50,
             classes = { "ROGUE" },
-            giver = { npc = "Archmage Xylem", zone = "Azshara" },
+            giver = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4 },
             turnIn = { npc = "Lord Jorach Ravenholdt", zone = "Alterac Mountains" },
             objectives = {
                 { text = "Llave azur", where = "inside", hint = "La suelta Morphaz" },
             },
             summary = "Empieza con los instructores de pícaro (no en Cima del Trueno). Antes: "
                 .. "Bolsa azur sellada (Chamán Timbermaw) y 10 Fragmentos codificados en "
-                .. "Azshara. Se entrega en la Mansión Ravenholdt. No se puede compartir.",
+                .. "Azshara. Para subir a la torre de Xylem, habla con Sanath Lim-yo "
+                .. "(28.1, 50.2). Se entrega en la Mansión Ravenholdt. No se puede compartir.",
             verified = false,
         },
         {

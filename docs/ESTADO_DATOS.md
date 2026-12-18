@@ -314,15 +314,13 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **`level`:** es el nivel requerido de la guía; el rango 50-60 de la guía parece
   alto para misiones de nivel 38-50.
 - **Misiones de clase:** si tienen facción en Forever.
-- **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase):
+- **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase, salvo la de mago):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
 - **Coordenada de warcraft.wiki.gg (Classic), sin comprobar:** Impsy (Felwood 48, 73).
 - **Coordenadas que faltan** (la wiki no las da; dónde buscar):
   - Torwa Pathfinder: Un'Goro, al pie de la rampa que sube a Tanaris.
   - Ogtinc: en un acantilado sobre las Ruinas de Eldarath, Azshara, al sureste del
     Bastión Fauces de Madera.
-  - Archmage Xylem: su torre en las montañas del norte de Azshara (antes se habla
-    con Sanath Lim-yo, en 28.1, 50.1).
   - Commander Ashlam Valorfist: Campamento del Orvallo, Tierras de la Peste del Oeste.
   - Greta Mosshoof: Santuario Esmeralda, Frondavil.
   - Lord Jorach Ravenholdt: Castillo de Ravenholdt, Montañas de Alterac (la wiki solo
