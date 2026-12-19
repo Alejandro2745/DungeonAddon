@@ -3,7 +3,8 @@
 -- Las dos avisan que se basan en Classic porque la instancia no estaba en la beta,
 -- así que todo sigue sin verificar en el juego.
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
--- - `level` es el nivel REQUERIDO que da la guía; no da el nivel de la misión.
+-- - `level`: nivel de la misión, visto en el juego, en 1475, 3446, 3447, 3528, 1446,
+--   4143 y 8253. En las demás sigue el nivel REQUERIDO, que es lo que da la guía.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
@@ -53,7 +54,7 @@ ns.RegisterDungeon{
         {
             id = 3446,
             title = "Into the Depths",
-            level = 46,
+            level = 51,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             chain = { 3445, 3380, 3444, 3446 },
@@ -68,7 +69,7 @@ ns.RegisterDungeon{
         {
             id = 3447,
             title = "Secret of the Circle",
-            level = 46,
+            level = 51,
             giver = { npc = "Marvon Rivetseeker", zone = "Tanaris", x = 52.6, y = 46.0 },
             prereq = { 3444 },
             chain = { 3445, 3380, 3444, 3447 },
@@ -88,7 +89,7 @@ ns.RegisterDungeon{
         {
             id = 1446,
             title = "Jammal'an the Prophet",
-            level = 38,
+            level = 53,
             giver = { npc = "Atal'ai Exile", zone = "The Hinterlands", x = 33.7, y = 75.2 },
             objectives = {
                 { text = "Cabeza de Jammal'an", where = "inside",
@@ -102,7 +103,7 @@ ns.RegisterDungeon{
         {
             id = 3528,
             title = "The God Hakkar",
-            level = 40,
+            level = 53,
             giver = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4 },
             prereq = { 4787 },
             chain = { 3520, 3527, 4787, 3528 },
@@ -147,7 +148,7 @@ ns.RegisterDungeon{
         {
             id = 1475,
             title = "Into The Temple of Atal'Hakkar",
-            level = 41,
+            level = 50,
             faction = "Alliance",
             giver = { npc = "Brohann Caskbelly", zone = "Stormwind", x = 69.5, y = 40.4 },
             prereq = { 1469 },
@@ -184,7 +185,7 @@ ns.RegisterDungeon{
         {
             id = 4143,
             title = "Haze of Evil",
-            level = 47,
+            level = 52,
             faction = "Alliance",
             giver = { npc = "Gregan Brewspewer", zone = "Feralas", x = 45.0, y = 25.0 },
             turnIn = { npc = "Muigin", zone = "Un'Goro Crater", x = 42.9, y = 9.6 },
@@ -277,7 +278,7 @@ ns.RegisterDungeon{
         {
             id = 8253,
             title = "Destroy Morphaz",
-            level = 50,
+            level = 52,
             classes = { "MAGE" },
             giver = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4 },
             prereq = { 8252 },

@@ -311,8 +311,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### El Templo Sumergido
 
-- **`level`:** es el nivel requerido de la guía; el rango 50-60 de la guía parece
-  alto para misiones de nivel 38-50.
+- **`level`:** falta el nivel de la misión (está el requerido) en The Essence of
+  Eranikus y en las de clase, salvo la de mago.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase, salvo la de mago):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.
@@ -326,6 +326,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   - Lord Jorach Ravenholdt: Castillo de Ravenholdt, Montañas de Alterac (la wiki solo
     da coordenadas del mapa posterior a Cataclysm, que no sirven aquí).
 - **No se puede comprobar con la Alianza:**
+  - Nivel de la misión de The Temple of Atal'Hakkar (1445) y Zapper Fuel.
   - Witch Doctor Uzer'i: Campamento Mojache, Feralas (la wiki da 74.4, 43.4, sin
     comprobar).
   - Fel'zerul: Rocal, Pantano de las Penas.
