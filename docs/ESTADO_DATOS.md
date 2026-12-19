@@ -38,14 +38,14 @@ el juego. Actualizar al agregar o verificar una dungeon.
 | Sima Ígnea | `Data/RagefireChasm.lua` | `rfc` | 5 | Warcraft Tavern, Method, warcraft.wiki.gg (Classic) y Wowhead Forever |
 | Cumbre de Roca Negra inferior | `Data/LowerBlackrockSpire.lua` | `lbrs` | 14 | Warcraft Tavern (basada en Classic), comprobada con Wowhead Forever y warcraft.wiki.gg |
 | Bastión Faucenegra | `Data/BlackmawHold.lua` | `faucenegra` | 11 | Exclusiva de Forever (Warcraft Tavern, Method, warcraft.wiki.gg, Wowhead Forever) |
-| El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 18 | Guía de Forever basada en Classic (no estaba en la beta) |
+| El Templo Sumergido | `Data/SunkenTemple.lua` | `st` | 18 | Guía de Forever basada en Classic; comprobada en el juego salvo la Horda y las de clase (la de mago sí) |
 
 Están todas las dungeons de la lista de Method y warcraft.wiki.gg (sin raids).
 
 Todo tiene `verified = false`, salvo lo que el usuario comprobó en el juego: las
 misiones de Alianza (y las generales) de El Salón de Señores Feudales, Ruinas de
-Lordaeron y Prisión de Alcaz, y las misiones normales (no las de clase) de Las Minas
-de la Muerte.
+Lordaeron, Prisión de Alcaz y El Templo Sumergido (ahí también la de mago), y las
+misiones normales (no las de clase) de Las Minas de la Muerte.
 
 ## A tener en cuenta
 
@@ -311,8 +311,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### El Templo Sumergido
 
-- **`level`:** falta el nivel de la misión (está el requerido) en The Essence of
-  Eranikus y en las de clase, salvo la de mago.
+- **`level`:** falta el nivel de la misión (está el requerido) en las de clase, salvo
+  la de mago.
 - **Misiones de clase:** si tienen facción en Forever.
 - **Cadenas largas** (Fel'zerul, Larion/Muigin y las de clase, salvo la de mago):
   solo se explican en el `summary`; faltan los IDs de los pasos intermedios.

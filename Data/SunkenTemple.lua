@@ -1,18 +1,20 @@
 -- El Templo de Atal'Hakkar (Templo Sumergido) - Pantano de las Penas
 -- Fuente: guías de Forever de Warcraft Tavern (sunken-temple-quests y sunken-temple).
 -- Las dos avisan que se basan en Classic porque la instancia no estaba en la beta,
--- así que todo sigue sin verificar en el juego.
+-- así que se marca `verified = true` solo en lo comprobado en el juego: las misiones
+-- generales, las de Alianza y la de mago. Faltan las de la Horda y las otras de clase.
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
 -- - `level`: nivel de la misión, visto en el juego, en 1475, 3446, 3447, 3528, 1446,
---   4143 y 8253. En las demás sigue el nivel REQUERIDO, que es lo que da la guía.
+--   4143 y 8253; el de 3373 (55) es de warcraft.wiki.gg y classicdb. En las demás
+--   sigue el nivel REQUERIDO, que es lo que da la guía.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
 --   Muigin (42.9, 9.6), Gregan (45, 25), Brohann (69.5, 40.4) y Fallen Hero of the
 --   Horde (34, 66), Atal'ai Exile (33.7, 75.2), Gryphon Master Talonaxe (9.8, 44.4),
 --   Falstad Wildhammer (11.8, 46.7), Rhapsody Shindigger (26.9, 48.5), Archmage
---   Xylem (29.7, 40.4) y Sanath Lim-yo (28.1, 50.2), comprobados en el juego. Larion no aparece en el Refugio
---   del Mariscal con la Alianza.
+--   Xylem (29.7, 40.4) y Sanath Lim-yo (28.1, 50.2), comprobados en el juego. Larion
+--   no aparece en el Refugio del Mariscal con la Alianza.
 --   Los que no tienen coordenada no la traen en la wiki.
 -- - De las cadenas largas solo se conocen algunos IDs; los pasos intermedios se
 --   explican en el `summary` en vez de inventar IDs.
@@ -64,7 +66,7 @@ ns.RegisterDungeon{
                   hint = "En el nivel de abajo del foso central, arriba de los escalones" },
             },
             summary = "Se completa al usar el altar dentro del templo. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 3447,
@@ -84,7 +86,7 @@ ns.RegisterDungeon{
             },
             summary = "Cada estatua brilla en verde al activarla. Se entrega en el mismo Ídolo. "
                 .. "No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 1446,
@@ -98,7 +100,7 @@ ns.RegisterDungeon{
             summary = "El Exiliado atal'ai está en Shadra'Alor (Tierras del Interior), en una "
                 .. "plataforma junto a los escalones de la pirámide del sur, no arriba. "
                 .. "Se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 3528,
@@ -127,12 +129,12 @@ ns.RegisterDungeon{
                 .. "(Screecher Spirits), pasa por Zul'Farrak y Jintha'Alor, y Yeh'kinya te da "
                 .. "el Huevo de Hakkar para llenarlo con la esencia del Avatar. Sigue después en "
                 .. "Cumbre de Roca Negra inferior. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 3373,
             title = "The Essence of Eranikus",
-            level = 48,
+            level = 55,
             startsFrom = { item = "Esencia de Eranikus", zone = "El Templo Sumergido" },
             turnIn = { npc = "Fuente de esencia", zone = "El Templo Sumergido" },
             objectives = {
@@ -141,7 +143,7 @@ ns.RegisterDungeon{
             },
             summary = "La Sombra de Eranikus suelta la esencia que inicia la misión. Se entrega "
                 .. "ahí mismo, sin salir. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
 
         -- Alianza
@@ -180,7 +182,7 @@ ns.RegisterDungeon{
             },
             summary = "Brohann está en el Distrito de los Enanos. Las tablillas reaparecen. "
                 .. "No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 4143,
@@ -205,7 +207,7 @@ ns.RegisterDungeon{
             summary = "Empieza con Muigin and Larion (15 Pétalos de sangre en Un'Goro) de Muigin, "
                 .. "en el Refugio del Mariscal. Muigin te manda con Gregan, en un campamento "
                 .. "cerca de los Colosos Gemelos (Feralas). No se puede compartir.",
-            verified = false,
+            verified = true,
         },
 
         -- Horda
@@ -299,7 +301,7 @@ ns.RegisterDungeon{
             },
             summary = "Xylem está en su torre; Sanath Lim-yo (Azshara 28.1, 50.2) te "
                 .. "teletransporta. No se puede compartir.",
-            verified = false,
+            verified = true,
         },
         {
             id = 8418,
