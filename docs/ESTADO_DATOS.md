@@ -63,6 +63,11 @@ misiones normales (no las de clase) de Las Minas de la Muerte.
   dentro de las dungeons, no se usa para cambiar lo anotado como DENTRO o AFUERA:
   para eso manda la wiki y lo anotado, salvo que el usuario lo confirme distinto en
   el juego.
+- **QuestieDB de Forever** (addon QuestieDB): trae coordenadas de NPCs, nivel real,
+  facción y previas de las misiones por ID. Coincide con lo que el usuario vio en el
+  juego (Enohar, Ragnar, Falstad, Rhapsody, Brohann y Shoni con el mapa moderno de
+  Stormwind, y los niveles de El Templo Sumergido). Sirve para llenar lo que falta; lo
+  ya anotado no se cambia sin comprobarlo en el juego.
 - **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
   (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
   por ahora; queda con las fuentes web.
@@ -229,12 +234,19 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 ### Profundidades de Roca Negra
 
-- ***Precarious Predicament*** (4121): sin comprobar que sea requisito de Angerforge.
-- **Entrada (29, 64):** aproximada; el usuario no está seguro de que sea esa.
-- **Coordenadas que faltan:** Yuka Screwspigot,
-  Maxwort Uberglint, Cyrus Therepentous, Oralius, Shadowmage Vivian Lagrave,
-  Thunderheart, Galamav the Marksman, Thrall, el Cartel de SE BUSCA, Warlord
-  Goretooth, Lotwil Veriatus.
+- **Entrada (29, 64):** aproximada; el usuario no está seguro de que sea esa. QuestieDB
+  da (34.9, 83.9) en la Garganta de Fuego y (21, 37.9) en las Estepas Ardientes.
+- **Jalinda Sprig:** en (83, 68) según la wiki o (85.4, 70.1) según QuestieDB.
+- ***A Taste of Flame* (4023):** si hace falta la cadena *Divine Retribution*. Según
+  QuestieDB, Cyrus la da sin ella, y quien la hizo recibe otra versión (4022).
+- **Coordenadas de QuestieDB, sin comprobar** (Estepas Ardientes, salvo Yorba): Yuka
+  Screwspigot (66.1, 22.0), Maxwort Uberglint (65.2, 23.9), Cyrus Therepentous
+  (95.1, 31.6), Oralius (84.6, 68.7) y Yorba Screwspigot (Tanaris 67.0, 24.0).
+- **No se puede comprobar con la Alianza** (coordenadas de QuestieDB, salvo Thrall):
+  - En Kargath (Tierras Inhóspitas): Shadowmage Vivian Lagrave, Thunderheart, Galamav
+    the Marksman, Warlord Goretooth, Lexlort, Hierophant Theodora Mulvadania y los dos
+    Carteles de SE BUSCA. Al este de Kargath, Lotwil Veriatus.
+  - Grark Lorkrub (Estepas Ardientes), Thrall (Orgrimmar) y Apothecary Zinge (Entrañas).
 
 ### La Masacre: Este
 

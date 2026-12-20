@@ -6,8 +6,9 @@
 -- de Grark Lorkrub.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - `level` es el que da la guía. Entrada aproximada del usuario (29, 64). Sin
---   coordenadas de NPCs, salvo Jalinda Sprig (83, 68, de la wiki).
+-- - `level` es el que da la guía. Entrada aproximada del usuario (29, 64).
+-- - Coordenadas de QuestieDB (Forever), salvo Jalinda Sprig (83, 68, de la wiki),
+--   Ragnar y Enohar (vistos en el juego), Thrall, Magni y Archesonus.
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
 --
 -- Recorrido: Bloque de Detención (Gerstahn suelta la Llave de celda; Lord Roccor,
@@ -90,11 +91,11 @@ ns.RegisterDungeon{
             id = 4136,
             title = "Ribbly Screwspigot",
             level = 48,
-            giver = { npc = "Yuka Screwspigot", zone = "Burning Steppes" },
+            giver = { npc = "Yuka Screwspigot", zone = "Burning Steppes", x = 66.1, y = 22.0 },
             prereq = { 4324 },
             chain = { 4324, 4136 },
             chainSteps = {
-                [4324] = { npc = "Yorba Screwspigot", zone = "Tanaris", note = "Yuka Screwspigot: en Puerto Bonvapor; te manda con Yuka en la Cresta de la Llama" },
+                [4324] = { npc = "Yorba Screwspigot", zone = "Tanaris", x = 67.0, y = 24.0, note = "Yuka Screwspigot: en Puerto Bonvapor; te manda con Yuka en la Cresta de la Llama" },
             },
             objectives = {
                 { text = "Cabeza de Ribbly", where = "inside",
@@ -107,7 +108,7 @@ ns.RegisterDungeon{
             id = 4123,
             title = "The Heart of the Mountain",
             level = 50,
-            giver = { npc = "Maxwort Uberglint", zone = "Burning Steppes" },
+            giver = { npc = "Maxwort Uberglint", zone = "Burning Steppes", x = 65.2, y = 23.9 },
             objectives = {
                 { text = "Abrir todos los cofres de reliquias", where = "inside",
                   hint = "Cámara Negra; las Llaves de cofre de reliquias las sueltan los enanos de adentro" },
@@ -121,11 +122,11 @@ ns.RegisterDungeon{
             id = 4024,
             title = "A Taste of Flame",
             level = 52,
-            giver = { npc = "Cyrus Therepentous", zone = "Burning Steppes" },
+            giver = { npc = "Cyrus Therepentous", zone = "Burning Steppes", x = 95.1, y = 31.6 },
             prereq = { 4023 },
             chain = { 4023, 4024 },
             chainSteps = {
-                [4023] = { npc = "Cyrus Therepentous", zone = "Burning Steppes",
+                [4023] = { npc = "Cyrus Therepentous", zone = "Burning Steppes", x = 95.1, y = 31.6,
                            note = "A Taste of Flame: una Muda de dragón negro (Frenzied Black Drake, afuera de la cueva de Cyrus)" },
             },
             objectives = {
@@ -143,7 +144,7 @@ ns.RegisterDungeon{
             title = "The Good Stuff",
             level = 50,
             faction = "Alliance",
-            giver = { npc = "Oralius", zone = "Burning Steppes" },
+            giver = { npc = "Oralius", zone = "Burning Steppes", x = 84.6, y = 68.7 },
             objectives = {
                 { text = "20 Riñoneras Hierro Negro", where = "inside", hint = "Las sueltan los enanos Hierro Negro" },
             },
@@ -182,11 +183,13 @@ ns.RegisterDungeon{
             faction = "Alliance",
             giver = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             turnIn = { npc = "Kharan Mighthammer", zone = IN },
-            prereq = { 3702 },
-            chain = { 3702, 4341, 4342, 4361 },
+            prereq = { 3701 },
+            chain = { 3702, 3701, 4341, 4342, 4361 },
             chainSteps = {
                 [3702] = { npc = "Royal Historian Archesonus", zone = "Ironforge", x = 38.4, y = 55.2,
-                           note = "The Smoldering Ruins of Thaurissan: revisa las reliquias de las Ruinas de Thaurissan (Estepas Ardientes)" },
+                           note = "The Smoldering Ruins of Thaurissan: escucha su historia" },
+                [3701] = { npc = "Royal Historian Archesonus", zone = "Ironforge", x = 38.4, y = 55.2,
+                           note = "The Smoldering Ruins of Thaurissan (2): revisa las reliquias de las Ruinas de Thaurissan (Estepas Ardientes) y vuelve con él" },
                 [4342] = { npc = "Kharan Mighthammer", zone = IN, note = "Kharan's Tale: agota su diálogo" },
                 [4361] = { npc = "Kharan Mighthammer", zone = IN, note = "The Bearer of Bad News: habla con Magni en Forjaz" },
             },
@@ -243,11 +246,11 @@ ns.RegisterDungeon{
             title = "Lost Thunderbrew Recipe",
             level = 50,
             faction = "Horde",
-            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands" },
+            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands", x = 2.9, y = 47.8 },
             prereq = { 4133 },
             chain = { 4133, 4134 },
             chainSteps = {
-                [4133] = { npc = "Apothecary Zinge", zone = "Undercity", note = "Vivian Lagrave: en el Apothecarium; te manda a Kargath" },
+                [4133] = { npc = "Apothecary Zinge", zone = "Undercity", x = 50.1, y = 68.0, note = "Vivian Lagrave: en el Apothecarium; te manda a Kargath" },
             },
             objectives = {
                 { text = "Receta perdida de Cebatruenos", where = "inside",
@@ -261,7 +264,7 @@ ns.RegisterDungeon{
             title = "Disharmony of Flame",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Thunderheart", zone = "Badlands" },
+            giver = { npc = "Thunderheart", zone = "Badlands", x = 3.3, y = 48.3 },
             objectives = {
                 { text = "Matar a Overmaster Pyron", where = "outside", hint = "Patrulla junto a la entrada de la dungeon" },
             },
@@ -274,7 +277,7 @@ ns.RegisterDungeon{
             title = "Disharmony of Fire",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Thunderheart", zone = "Badlands" },
+            giver = { npc = "Thunderheart", zone = "Badlands", x = 3.3, y = 48.3 },
             prereq = { 3906 },
             objectives = {
                 { text = "Tablilla de Kurniya", where = "inside", hint = "La suelta Lord Incendius" },
@@ -287,7 +290,7 @@ ns.RegisterDungeon{
             title = "The Last Element",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands" },
+            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands", x = 2.9, y = 47.8 },
             prereq = { 3906 },
             objectives = {
                 { text = "10 Esencias de los elementos", where = "both",
@@ -301,7 +304,7 @@ ns.RegisterDungeon{
             title = "Commander Gor'shak",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Galamav the Marksman", zone = "Badlands" },
+            giver = { npc = "Galamav the Marksman", zone = "Badlands", x = 6.0, y = 47.7 },
             turnIn = { npc = "Commander Gor'shak", zone = IN },
             prereq = { 3906 },
             objectives = {
@@ -322,7 +325,7 @@ ns.RegisterDungeon{
             chainSteps = {
                 [4001] = { npc = "Commander Gor'shak", zone = IN,
                            note = "What Is Going On? (2): agota el diálogo de Kharan en la celda de enfrente y ve con Thrall a Orgrimmar" },
-                [4002] = { npc = "Thrall", zone = "Orgrimmar", note = "The Eastern Kingdom: habla con Thrall" },
+                [4002] = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8, note = "The Eastern Kingdom: habla con Thrall" },
             },
             objectives = {
                 { text = "Defender a Gor'shak", where = "inside",
@@ -336,7 +339,7 @@ ns.RegisterDungeon{
             title = "The Royal Rescue",
             level = 48,
             faction = "Horde",
-            giver = { npc = "Thrall", zone = "Orgrimmar" },
+            giver = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8 },
             turnIn = { npc = "Princess Moira Bronzebeard", zone = IN },
             prereq = { 4002 },
             chain = { 4003, 4004 },
@@ -355,8 +358,8 @@ ns.RegisterDungeon{
             title = "KILL ON SIGHT: Dark Iron Dwarves",
             level = 48,
             faction = "Horde",
-            startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands" },
-            turnIn = { npc = "Warlord Goretooth", zone = "Badlands" },
+            startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands", x = 3.7, y = 47.4 },
+            turnIn = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
             objectives = {
                 { text = "Matar 10 Anvilrage Warden", where = "inside", hint = "Bloque de Detención" },
                 { text = "Matar 15 Anvilrage Guardsman", where = "inside", hint = "Bloque de Detención" },
@@ -370,8 +373,8 @@ ns.RegisterDungeon{
             title = "KILL ON SIGHT: High Ranking Dark Iron Officials",
             level = 50,
             faction = "Horde",
-            startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands" },
-            turnIn = { npc = "Warlord Goretooth", zone = "Badlands" },
+            startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands", x = 3.9, y = 46.7 },
+            turnIn = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
             prereq = { 4081 },
             objectives = {
                 { text = "Matar 10 Anvilrage Soldier", where = "inside", hint = "Autopista Hierro Negro, tras la Puerta Forjatiniebla" },
@@ -386,12 +389,14 @@ ns.RegisterDungeon{
             title = "Operation: Death to Angerforge",
             level = 52,
             faction = "Horde",
-            giver = { npc = "Warlord Goretooth", zone = "Badlands" },
-            prereq = { 4122 },
-            chain = { 4081, 4082, 4122, 4132 },
+            giver = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
+            prereq = { 4121 },
+            chain = { 4081, 4082, 4122, 4121, 4132 },
             chainSteps = {
-                [4122] = { npc = "Lexlort", zone = "Badlands",
-                           note = "Grark Lorkrub: encadénalo en las Estepas Ardientes y llévalo por la Montaña hasta la Garganta de Fuego (sigue Precarious Predicament)" },
+                [4122] = { npc = "Lexlort", zone = "Badlands", x = 5.9, y = 47.6,
+                           note = "Grark Lorkrub: búscalo en las Estepas Ardientes y encadénalo con los Grilletes de torio" },
+                [4121] = { npc = "Grark Lorkrub", zone = "Burning Steppes", x = 40.2, y = 34.2,
+                           note = "Precarious Predicament: escóltalo por la Montaña hasta la Garganta de Fuego; se entrega a Lexlort en Kargath" },
             },
             objectives = {
                 { text = "Matar a General Angerforge", where = "inside", hint = "Guarnición Oeste" },
@@ -404,13 +409,13 @@ ns.RegisterDungeon{
             title = "The Rise of the Machines",
             level = 52,
             faction = "Horde",
-            giver = { npc = "Lotwil Veriatus", zone = "Badlands" },
+            giver = { npc = "Lotwil Veriatus", zone = "Badlands", x = 26.0, y = 44.9 },
             prereq = { 4062 },
             chain = { 4061, 4062, 4063 },
             chainSteps = {
-                [4061] = { npc = "Hierophant Theodora Mulvadania", zone = "Badlands",
+                [4061] = { npc = "Hierophant Theodora Mulvadania", zone = "Badlands", x = 3.0, y = 47.8,
                            note = "10 Fragmentos elementales fracturados de elementales y autómatas de las Estepas Ardientes" },
-                [4062] = { npc = "Hierophant Theodora Mulvadania", zone = "Badlands", note = "Ve con Lotwil Veriatus, al este de Kargath" },
+                [4062] = { npc = "Hierophant Theodora Mulvadania", zone = "Badlands", x = 3.0, y = 47.8, note = "Ve con Lotwil Veriatus, al este de Kargath" },
             },
             objectives = {
                 { text = "Cabeza de Argelmach", where = "inside", hint = "Golem Lord Argelmach, en la Manufactoría" },
