@@ -45,12 +45,12 @@ ns.RegisterDungeon{
             id = 3802,
             title = "Dark Iron Legacy",
             level = 52,
-            giver = { npc = "Franclorn Forgewright", zone = IN, where = "outside" },
+            giver = { npc = "Franclorn Forgewright", zone = "Burning Steppes", x = 29.0, y = 28.9, where = "outside" },
             turnIn = { npc = "Monumento de Franclorn Forgewright", zone = IN },
             prereq = { 3801 },
             chain = { 3801, 3802 },
             chainSteps = {
-                [3801] = { npc = "Franclorn Forgewright", zone = IN,
+                [3801] = { npc = "Franclorn Forgewright", zone = "Burning Steppes", x = 29.0, y = 28.9,
                            note = "Dark Iron Legacy (1): solo se le ve muerto, sobre el sarcófago de la estructura colgante sobre el Puente Fundido" },
             },
             objectives = {
@@ -65,7 +65,7 @@ ns.RegisterDungeon{
             id = 7848,
             title = "Attunement to the Core",
             level = 60,
-            giver = { npc = "Lothos Riftwaker", zone = IN, where = "outside" },
+            giver = { npc = "Lothos Riftwaker", zone = "Searing Gorge", x = 32.1, y = 94.7, where = "outside" },
             objectives = {
                 { text = "Fragmento del Núcleo", where = "inside", hint = "Junto al portal de Núcleo de Magma, al final del Puente Fundido" },
             },

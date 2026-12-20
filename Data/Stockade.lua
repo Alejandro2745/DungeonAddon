@@ -29,7 +29,7 @@ ns.RegisterDungeon{
             title = "Quell The Uprising",
             level = 26,
             faction = "Alliance",
-            giver = { npc = "Warden Thelwater", zone = "Las Mazmorras de Ventormenta", where = "outside" },
+            giver = { npc = "Warden Thelwater", zone = "Stormwind", x = 51.5, y = 69.4, where = "outside" },
             objectives = {
                 { text = "Matar 10 Defias Prisoner", where = "inside" },
                 { text = "Matar 8 Defias Convict", where = "inside" },
@@ -101,7 +101,7 @@ ns.RegisterDungeon{
             title = "The Stockade Riots",
             level = 29,
             faction = "Alliance",
-            giver = { npc = "Warden Thelwater", zone = "Las Mazmorras de Ventormenta", where = "outside" },
+            giver = { npc = "Warden Thelwater", zone = "Stormwind", x = 51.5, y = 69.4, where = "outside" },
             prereq = { 389 },
             chain = { 373, 389, 391 },
             chainSteps = {

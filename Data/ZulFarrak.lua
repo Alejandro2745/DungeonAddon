@@ -155,8 +155,8 @@ ns.RegisterDungeon{
             prereq = { 2935 },
             chain = { 2933, 2934, 2935, 2936 },
             chainSteps = {
-                [2933] = { npc = "Botella de veneno (objeto)", zone = "The Hinterlands",
-                           note = "Venom Bottles: en el suelo de las aldeas trol; te manda con el Boticario Lydon (Montañas de Alterac)" },
+                [2933] = { npc = "Botella de veneno (objeto)", zone = "The Hinterlands", x = 23.5, y = 58.8,
+                           note = "Venom Bottles: en el suelo de las aldeas trol; te manda con Apothecary Lydon (Hillsbrad Foothills)" },
                 [2934] = { npc = "Apothecary Lydon", zone = "Hillsbrad Foothills", x = 61.4, y = 19.1,
                            note = "Undamaged Venom Sac: de los Witherbark Broodguard o Tcha'kaz, en Tierras del Interior" },
                 [2935] = { npc = "Apothecary Lydon", zone = "Hillsbrad Foothills", x = 61.4, y = 19.1,

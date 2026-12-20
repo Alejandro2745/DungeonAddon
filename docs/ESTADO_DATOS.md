@@ -90,7 +90,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Azshara | Duke Hydraxis (79.3, 73.7); Korsa (63.0, 21.4) |
 | Badlands | Hammertoe Grez (37.9, 10.6); Prospector Ryedol (53.4, 43.4); Theldurin the Lost (51.2, 76.8) |
 | Blasted Lands | Thadius Grimshade (66.9, 19.5) |
-| Burning Steppes | Cyrus Therepentous (95.1, 31.6); Helendis Riverhorn (85.8, 69.0); Kibler (65.9, 21.9); Marshal Maxwell (84.7, 69.0); Maxwort Uberglint (65.2, 23.9); Mayara Brightwing (84.8, 69.1); Oralius (84.6, 68.7); Ragged John (65.0, 23.8); Tinkee Steamboil (65.2, 24.0); Yuka Screwspigot (66.1, 22.0) |
+| Burning Steppes | Cyrus Therepentous (95.1, 31.6); Franclorn Forgewright (29.0, 28.9); Helendis Riverhorn (85.8, 69.0); Kibler (65.9, 21.9); Marshal Maxwell (84.7, 69.0); Maxwort Uberglint (65.2, 23.9); Mayara Brightwing (84.8, 69.1); Oralius (84.6, 68.7); Ragged John (65.0, 23.8); Tinkee Steamboil (65.2, 24.0); Yuka Screwspigot (66.1, 22.0) |
 | Dalaran | Magus Olvek (9.5, 62.2) |
 | Darnassus | Argent Guard Manados (55.2, 24.0); Dawnwatcher Selgorm (56.2, 24.4); Dawnwatcher Shaedlass (55.4, 25.0); Treshala Fallowbrook (69.5, 67.8) |
 | Desolace | Cavindra (31.9, 63.8); Keeper Marandis (63.8, 10.7); Talendria (68.5, 8.9) |
@@ -100,12 +100,14 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Felwood | Gorn One Eye (65.2, 2.7) |
 | Feralas | Azj'Tordin (76.9, 37.4); Falfindel Waywarder (89.6, 46.6); Latronicus Moonspear (30.4, 46.2); Scholar Runethorn (31.7, 43.5) |
 | Hillsbrad Foothills | Raleigh the Devout (51.5, 58.4) |
+| Ironforge | Afadra Dunwall (33.0, 48.2); Thom Filch (32.2, 44.5) |
 | Loch Modan | Ghak Healtouch (37.1, 49.4); Prospector Ironband (65.9, 65.6) |
 | Moonglade | Rabine Saturna (51.7, 45.1) |
 | Redridge | Guard Berton (21.2, 46.6) |
+| Searing Gorge | Lothos Riftwaker (32.1, 94.7) |
 | Shen'dralas | Mithera (53.3, 76.0); Woodwyrd (69.7, 71.8) |
 | Silverpine Forest | Image of Archmage Modera (68.6, 45.1) |
-| Stormwind | Brother Crowley (52.6, 43.2) |
+| Stormwind | Brother Crowley (52.6, 43.2); Warden Thelwater (51.5, 69.4) |
 | Stranglethorn Vale | Scooty (27.6, 77.5) |
 | Tanaris | Chief Engineer Bilgewhizzle (52.5, 28.5); Krinkle Goodsteel (51.5, 28.8); Prospector Ironboot (66.9, 24.0); Tran'rek (51.6, 26.8); Trenton Lighthammer (51.4, 28.8); Yorba Screwspigot (67.0, 24.0) |
 | The Barrens | Ebru (46.0, 35.7); Myriam Moonsinger (49.0, 94.9); Nalpak (46.0, 35.7) |
@@ -172,7 +174,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 | Zona | NPCs |
 |------|------|
-| Ashenvale | Je'neu Sancrea (11.6, 34.3) |
+| Ashenvale | Je'neu Sancrea (11.6, 34.3); Nota húmeda, que suelta Blackfathom Tide Priestess (13.6, 12.1) |
 | Badlands | Cartel de SE BUSCA (3.7, 47.4); Cartel de SE BUSCA (3.9, 46.7); Galamav the Marksman (6.0, 47.7); Hierophant Theodora Mulvadania (3.0, 47.8); Jarkal Mossmeld (2.4, 46.1); Lexlort (5.9, 47.6); Lotwil Veriatus (26.0, 44.9); Shadowmage Vivian Lagrave (2.9, 47.8); Thunderheart (3.3, 48.3); Warlord Goretooth (5.8, 47.5) |
 | Burning Steppes | Grark Lorkrub (40.2, 34.2) |
 | Desolace | Rexxar (55.3, 68.5); Selendra (26.9, 77.7); Vark Battlescar (23.2, 70.3) |
@@ -187,6 +189,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Silverpine Forest | Dalar Dawnweaver (44.2, 39.8); High Executor Hadrec (43.4, 40.9) |
 | Swamp of Sorrows | Fel'zerul (47.9, 54.8) |
 | The Barrens | Liv Rizzlefix (62.5, 38.7); Thun'grim Firegaze (57.2, 30.3) |
+| The Hinterlands | Botella de veneno (23.5, 58.8) |
 | Thousand Needles | Dorn Plainstalker (54.0, 41.5) |
 | Thunder Bluff | Auld Stonespire (36.0, 59.9); Sage Truthseeker (34.4, 46.9) |
 | Tirisfal Glades | Alexi Barov (83.1, 71.6); Apothecary Dithers (83.3, 69.2); High Executor Derrington (83.1, 68.9); Knight of Mourning (17.6, 67.6) |

@@ -137,7 +137,7 @@ ns.RegisterDungeon{
             prereq = { 6564 },
             chain = { 6564, 6565 },
             chainSteps = {
-                [6564] = { npc = "Nota húmeda", zone = "Ashenvale",
+                [6564] = { npc = "Nota húmeda", zone = "Ashenvale", x = 13.6, y = 12.1,
                            note = "La suelta una Blackfathom Tide Priestess afuera de la dungeon; llévasela a Je'neu" },
             },
             objectives = {

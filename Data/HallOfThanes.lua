@@ -32,7 +32,7 @@ ns.RegisterDungeon{
             id = 96394,
             title = "The Restless Dead",
             level = 15,
-            giver = { npc = "Afadra Dunwall", zone = "El Salón de Señores Feudales", where = "outside" },
+            giver = { npc = "Afadra Dunwall", zone = "Ironforge", x = 33.0, y = 48.2, where = "outside" },
             objectives = {
                 { text = "Matar 15 Apariciones enfurecidas", where = "inside",
                   hint = "Fantasmas de las primeras salas" },
@@ -64,7 +64,7 @@ ns.RegisterDungeon{
             title = "Important Heirlooms",
             level = 15,
             faction = "Alliance",
-            giver = { npc = "Thom Filch", zone = "El Salón de Señores Feudales", where = "outside" },
+            giver = { npc = "Thom Filch", zone = "Ironforge", x = 32.2, y = 44.5, where = "outside" },
             objectives = {
                 { text = "8 Reliquias enanas", where = "inside",
                   hint = "En plataformas elevadas con velas, en los pasillos de toda la dungeon" },
