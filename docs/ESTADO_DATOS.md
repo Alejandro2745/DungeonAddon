@@ -68,7 +68,7 @@ misiones normales (no las de clase) de Las Minas de la Muerte.
   juego (Enohar, Ragnar, Falstad, Rhapsody, Brohann y Shoni con el mapa moderno de
   Stormwind, y los niveles de El Templo Sumergido). Sirve para llenar lo que falta; lo
   ya anotado no se cambia sin comprobarlo en el juego. De ahí salen el nivel de todas las
-  misiones (salvo las ya comprobadas) y las coordenadas que faltaban.
+  misiones y las coordenadas que faltaban.
 - **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
   (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
   por ahora; queda con las fuentes web.
@@ -129,10 +129,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 - **General:** IDs de mapa de Winterspring (1452), Darkshore (1439) y Shen'dralas
   (2652), la zona nueva de Woodwyrd y Mithera.
-- **Nivel de misiones ya comprobadas:** tienen el nivel requerido y QuestieDB da el de
-  la misión. Prisión de Alcaz: las 5 son 53 (aquí 48). Las Minas de la Muerte: 214 es
-  17, 168 es 18, 167 y 2040 son 20, 166 y 373 son 22. El Salón de Señores Feudales:
-  96394, 96395 y 96403 son 15; 96393 y 98423 son 16.
 - **Maraudon:** rango de niveles (las guías no coinciden) y si el Cetro de Celebras
   sigue sirviendo de llave.
 - **La Ciudad Anegada:** rango de niveles, 35-42 o 35-40.

@@ -33,7 +33,7 @@ ns.RegisterDungeon{
         {
             id = 96335,
             title = "The Man in the Iron Chains",
-            level = 48,
+            level = 53,
             giver = { npc = "Mason Connery", zone = "Prisión de Alcaz" },
             chain = { 96335, 96337 },
             objectives = {
@@ -50,7 +50,7 @@ ns.RegisterDungeon{
         {
             id = 96337,
             title = "More Valuable Than Gold",
-            level = 48,
+            level = 53,
             giver = { npc = "Mason Connery", zone = "Prisión de Alcaz" },
             turnIn = { npc = "Posada de Moonbrook", zone = "Westfall", x = 43.4, y = 67.9 },
             prereq = { 96335 },
@@ -69,7 +69,7 @@ ns.RegisterDungeon{
         {
             id = 96381,
             title = "A Bit of Wet Work",
-            level = 48,
+            level = 53,
             faction = "Alliance",
             giver = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4 },
             prereq = { 95198 },
@@ -100,7 +100,7 @@ ns.RegisterDungeon{
         {
             id = 95262,
             title = "The Secret Prison",
-            level = 48,
+            level = 53,
             faction = "Alliance",
             giver = { npc = "Sully McCleary", zone = "Dustwallow Marsh", x = 63.5, y = 42.4 },
             turnIn = { item = "Nota perfumada", zone = "Prisión de Alcaz" },
@@ -115,7 +115,7 @@ ns.RegisterDungeon{
         {
             id = 96772,
             title = "The Dragon's Journal",
-            level = 48,
+            level = 53,
             faction = "Alliance",
             giver = { npc = "Archmage Lan'dalock", zone = "Dalaran", x = 15.4, y = 73.9 },
             objectives = {

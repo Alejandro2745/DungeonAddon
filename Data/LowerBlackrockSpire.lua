@@ -140,6 +140,9 @@ ns.RegisterDungeon{
             faction = "Alliance",
             giver = { npc = "Bijou", zone = IN },
             chain = { 5001, 5002, 5081 },
+            chainSteps = {
+                [5002] = { npc = "Bijou", zone = IN, note = "Message to Maxwell: lleva el informe de Bijou a la Vigilia de Morgan" },
+            },
             objectives = {
                 { text = "Pertenencias de Bijou", where = "inside",
                   hint = "Un cofre; cambia de lugar (cerca de Voone, en grietas de roca o en una esquina de la Ciudad Hordemar)" },

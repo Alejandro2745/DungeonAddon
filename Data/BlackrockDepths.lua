@@ -208,8 +208,9 @@ ns.RegisterDungeon{
             giver = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             turnIn = { npc = "Princess Moira Bronzebeard", zone = IN },
             prereq = { 4361 },
-            chain = { 4362, 4363 },
+            chain = { 4361, 4362, 4363 },
             chainSteps = {
+                [4361] = { npc = "Kharan Mighthammer", zone = IN, note = "The Bearer of Bad News: habla con Magni en Forjaz" },
                 [4363] = { npc = "Princess Moira Bronzebeard", zone = IN, note = "The Princess's Surprise: habla con Magni en Forjaz" },
             },
             objectives = {

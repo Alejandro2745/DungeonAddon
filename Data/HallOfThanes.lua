@@ -31,7 +31,7 @@ ns.RegisterDungeon{
         {
             id = 96394,
             title = "The Restless Dead",
-            level = 10,
+            level = 15,
             giver = { npc = "Afadra Dunwall", zone = "El Salón de Señores Feudales", where = "outside" },
             objectives = {
                 { text = "Matar 15 Apariciones enfurecidas", where = "inside",
@@ -47,7 +47,7 @@ ns.RegisterDungeon{
         {
             id = 96395,
             title = "An Ancient Grudge",
-            level = 10,
+            level = 15,
             giver = { npc = "Ghostly Attendant", zone = "El Salón de Señores Feudales" },
             objectives = {
                 { text = "Derrotar a Faldrim Anvilmar", where = "inside", hint = "El primer jefe" },
@@ -62,7 +62,7 @@ ns.RegisterDungeon{
         {
             id = 96403,
             title = "Important Heirlooms",
-            level = 10,
+            level = 15,
             faction = "Alliance",
             giver = { npc = "Thom Filch", zone = "El Salón de Señores Feudales", where = "outside" },
             objectives = {
@@ -76,7 +76,7 @@ ns.RegisterDungeon{
         {
             id = 96393,
             title = "Old Ironforge Incursion",
-            level = 9,
+            level = 16,
             faction = "Alliance",
             giver = { npc = "Earthseer Farsen", zone = "Dun Morogh", x = 64.8, y = 58.5 },
             turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
@@ -105,7 +105,7 @@ ns.RegisterDungeon{
         {
             id = 98423,
             title = "The Treaty of Understanding",
-            level = 9,
+            level = 16,
             faction = "Alliance",
             startsFrom = { item = "Tratado de Entendimiento", zone = "El Salón de Señores Feudales" },
             turnIn = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },

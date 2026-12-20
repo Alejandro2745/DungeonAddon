@@ -17,7 +17,7 @@ ns.RegisterDungeon{
         {
             id = 214,
             title = "Red Silk Bandanas",
-            level = 15,
+            level = 17,
             faction = "Alliance",
             giver = { npc = "Scout Riell", zone = "Westfall", x = 56.6, y = 47.4 },
             objectives = {
@@ -32,7 +32,7 @@ ns.RegisterDungeon{
         {
             id = 168,
             title = "Collecting Memories",
-            level = 14,
+            level = 18,
             faction = "Alliance",
             giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 70.2, y = 40.8 },
             objectives = {
@@ -48,7 +48,7 @@ ns.RegisterDungeon{
         {
             id = 167,
             title = "Oh Brother. . .",
-            level = 15,
+            level = 20,
             faction = "Alliance",
             giver = { npc = "Wilder Thistlenettle", zone = "Stormwind", x = 70.2, y = 40.8 },
             objectives = {
@@ -62,7 +62,7 @@ ns.RegisterDungeon{
         {
             id = 2040,
             title = "Underground Assault",
-            level = 15,
+            level = 20,
             faction = "Alliance",
             giver = { npc = "Shoni the Shilent", zone = "Stormwind", x = 62.6, y = 34.1 },
             objectives = {
@@ -77,7 +77,7 @@ ns.RegisterDungeon{
         {
             id = 166,
             title = "The Defias Brotherhood",
-            level = 14,
+            level = 22,
             faction = "Alliance",
             giver = { npc = "Gryan Stoutmantle", zone = "Westfall", x = 56.3, y = 47.5 },
             prereq = { 155 },
@@ -114,7 +114,7 @@ ns.RegisterDungeon{
         {
             id = 373,
             title = "The Unsent Letter",
-            level = 16,
+            level = 22,
             faction = "Alliance",
             startsFrom = { item = "Una carta sin enviar", zone = "Las Minas de la Muerte" },
             turnIn = { npc = "Baros Alexston", zone = "Stormwind", x = 57.7, y = 47.9 },
