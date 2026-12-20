@@ -2,10 +2,9 @@
 -- Fuentes de Forever: Warcraft Tavern (wailing-caverns-quests y wailing-caverns; IDs de
 -- forever.warcraftdb.com) y Method. Warcraft Tavern dice que las misiones vienen de
 -- Classic sin cambios, salvo las recompensas.
--- - `level` es el nivel de Warcraft Tavern (Method da 15 para Leaders of the Fang).
--- - Las cantidades de Deviate Hides (20) y Smart Drinks (6) salen de una parte de la
---   guía que no se leyó textual; coinciden con Classic.
--- - Entrada: coordenadas de Warcraft Tavern. Ninguna fuente da coordenadas de NPCs.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Entrada: coordenadas de Warcraft Tavern.
 --
 -- Afuera: la cueva de entrada (Caverna de las Brumas) con élites, y arriba de la
 -- entrada, en la montaña, Ebru, Nalpak y Falla Sagewind. Mad Magglish anda en sigilo
@@ -33,8 +32,8 @@ ns.RegisterDungeon{
         {
             id = 1487,
             title = "Deviate Eradication",
-            level = 15,
-            giver = { npc = "Ebru", zone = "Cuevas de los Lamentos", where = "outside" },
+            level = 21,
+            giver = { npc = "Ebru", zone = "The Barrens", x = 46.0, y = 35.7, where = "outside" },
             objectives = {
                 { text = "Matar 7 Deviate Ravager", where = "inside" },
                 { text = "Matar 7 Deviate Viper", where = "inside" },
@@ -48,8 +47,8 @@ ns.RegisterDungeon{
         {
             id = 1486,
             title = "Deviate Hides",
-            level = 13,
-            giver = { npc = "Nalpak", zone = "Cuevas de los Lamentos", where = "outside" },
+            level = 17,
+            giver = { npc = "Nalpak", zone = "The Barrens", x = 46.0, y = 35.7, where = "outside" },
             objectives = {
                 { text = "20 Pieles descarriadas", where = "both",
                   hint = "Las sueltan las bestias élite descarriadas, afuera y adentro (también Kresh)" },
@@ -61,7 +60,7 @@ ns.RegisterDungeon{
         {
             id = 959,
             title = "Trouble at the Docks",
-            level = 14,
+            level = 18,
             giver = { npc = "Crane Operator Bigglefuzz", zone = "The Barrens", x = 63.1, y = 37.6 },
             objectives = {
                 { text = "Oporto de 99 años", where = "outside",
@@ -73,7 +72,7 @@ ns.RegisterDungeon{
         {
             id = 1491,
             title = "Smart Drinks",
-            level = 13,
+            level = 18,
             giver = { npc = "Mebok Mizzyrix", zone = "The Barrens", x = 62.4, y = 37.6 },
             prereq = { 865 },
             chain = { 865, 1491 },
@@ -92,7 +91,7 @@ ns.RegisterDungeon{
         {
             id = 6981,
             title = "The Glowing Shard",
-            level = 15,
+            level = 26,
             startsFrom = { item = "Fragmento brillante", zone = "Cuevas de los Lamentos" },
             turnIn = { npc = "Falla Sagewind", zone = "Cuevas de los Lamentos", mapID = 1413, x = 48.2, y = 32.8 },
             objectives = {
@@ -111,7 +110,7 @@ ns.RegisterDungeon{
         {
             id = 962,
             title = "Serpentbloom",
-            level = 14,
+            level = 18,
             faction = "Horde",
             giver = { npc = "Apothecary Zamah", zone = "Thunder Bluff", x = 22.8, y = 20.9 },
             objectives = {
@@ -125,7 +124,7 @@ ns.RegisterDungeon{
         {
             id = 914,
             title = "Leaders of the Fang",
-            level = 10,
+            level = 22,
             faction = "Horde",
             giver = { npc = "Nara Wildmane", zone = "Thunder Bluff", x = 75.7, y = 31.6 },
             prereq = { 1490 },

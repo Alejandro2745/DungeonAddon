@@ -53,6 +53,7 @@ local ZONE_MAPS = {
     ["Darkshore"]           = { 1439 },
     ["Durotar"]             = { 1411 },
     ["Winterspring"]        = { 1452 },
+    ["Shen'dralas"]         = { 2652 },   -- zona nueva de Forever (QuestieDB)
 }
 
 function ns.ResolveMapID(place)

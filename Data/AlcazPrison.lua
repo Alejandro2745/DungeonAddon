@@ -3,7 +3,8 @@
 -- Fuentes: guías de Warcraft Tavern y warcraft.wiki.gg. Los IDs vienen de la
 -- base de datos de Forever que enlaza Warcraft Tavern. Las misiones de Alianza y las
 -- generales las comprobó el usuario en el juego; las de Horda no.
--- Las fuentes no coinciden en el nivel de las misiones (48 vs 53): se usa 48.
+-- Nivel: las comprobadas por el usuario tienen 48 (el requerido); las de Horda, 53, el
+-- nivel de la misión según QuestieDB. Quién da los pasos de la Horda también sale de ahí.
 --
 -- Jefes (ruta sugerida):
 --   1. Tidemistress Ca'zass - de frente desde la entrada
@@ -130,7 +131,7 @@ ns.RegisterDungeon{
         {
             id = 96332,
             title = "A Little Payback",
-            level = 48,
+            level = 53,
             faction = "Horde",
             giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0, where = "outside" },
             prereq = { 95285 },
@@ -138,8 +139,10 @@ ns.RegisterDungeon{
             chainSteps = {
                 [95283] = { npc = "Eitrigg", zone = "Orgrimmar", x = 34.3, y = 39.1,
                             note = "Te habla de los Kor'kron desaparecidos" },
-                [95284] = { note = "Sigue la pista de los Kor'kron" },
-                [95285] = { note = "Te lleva hasta el Sargento Ulka en la isla de Alcaz" },
+                [95284] = { npc = "Nazeer Bloodpike", zone = "Dustwallow Marsh", x = 35.2, y = 30.7,
+                           note = "Sigue la pista de los Kor'kron" },
+                [95285] = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0,
+                           note = "Te lleva hasta el Sargento Ulka en la isla de Alcaz" },
                 [96332] = { note = "Entra a la prisión" },
             },
             objectives = {
@@ -155,29 +158,36 @@ ns.RegisterDungeon{
         {
             id = 96334,
             title = "Blood Red Bandanas",
-            level = 48,
+            level = 53,
             faction = "Horde",
-            giver = { npc = "Eitrigg", zone = "Orgrimmar", x = 34.3, y = 39.1 },
+            giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0, where = "outside" },
+            turnIn = { npc = "Eitrigg", zone = "Orgrimmar", x = 34.3, y = 39.1 },
+            prereq = { 95285 },
+            chainSteps = {
+                [95285] = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0,
+                            note = "Right Place, Wrong Time" },
+            },
             objectives = {
                 { text = "8 Pañuelos rojo sangre", where = "inside",
                   hint = "Los sueltan los guardias humanos de la prisión" },
             },
-            summary = "Se entrega a Eitrigg en Orgrimmar. Las fuentes no coinciden en quién la "
-                .. "da (Eitrigg o alguien en el Valle de la Sabiduría): verifícalo en el juego.",
+            summary = "Ulka está en la isla, cerca de la entrada. Se entrega a Eitrigg en Orgrimmar.",
             verified = false,
         },
         {
             id = 95309,
             title = "No Orc Left Behind",
-            level = 48,
+            level = 53,
             faction = "Horde",
             giver = { npc = "Sergeant Ulka", zone = "Dustwallow Marsh", x = 70.3, y = 19.0, where = "outside" },
             chain = { 95309, 95454, 96369, 95483 },
             chainSteps = {
                 [95309] = { note = "Encuentra a Commander Folkar dentro de la prisión" },
                 [95454] = { note = "Derrota a Zarla y trae la Nota perfumada" },
-                [96369] = { note = "Malas noticias para Folkar" },
-                [95483] = { note = "Avísale a Thrall en Orgrimmar (32.0, 37.8)" },
+                [96369] = { item = "Nota perfumada", zone = "Prisión de Alcaz",
+                            note = "Bad News for Folkar: llévasela a Folkar" },
+                [95483] = { npc = "Commander Folkar", zone = "Prisión de Alcaz",
+                            note = "Thrall Needs to Know: avísale a Thrall en Orgrimmar (32.0, 37.8)" },
             },
             objectives = {
                 { text = "Encontrar a Commander Folkar", where = "inside",
@@ -190,7 +200,7 @@ ns.RegisterDungeon{
         {
             id = 95454,
             title = "The Honor of the Kor'kron",
-            level = 48,
+            level = 53,
             faction = "Horde",
             giver = { npc = "Commander Folkar", zone = "Prisión de Alcaz" },
             prereq = { 95309 },
@@ -198,8 +208,10 @@ ns.RegisterDungeon{
             chainSteps = {
                 [95309] = { note = "Encuentra a Commander Folkar dentro de la prisión" },
                 [95454] = { note = "Derrota a Zarla y trae la Nota perfumada" },
-                [96369] = { note = "Malas noticias para Folkar" },
-                [95483] = { note = "Avísale a Thrall en Orgrimmar (32.0, 37.8)" },
+                [96369] = { item = "Nota perfumada", zone = "Prisión de Alcaz",
+                            note = "Bad News for Folkar: llévasela a Folkar" },
+                [95483] = { npc = "Commander Folkar", zone = "Prisión de Alcaz",
+                            note = "Thrall Needs to Know: avísale a Thrall en Orgrimmar (32.0, 37.8)" },
             },
             objectives = {
                 { text = "Derrotar a Zarla Ober / Blazeroar", where = "inside",

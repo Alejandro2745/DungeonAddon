@@ -4,7 +4,8 @@
 -- Wowhead Forever (todos los IDs existen). Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever.
--- - `level` es el nivel requerido de Warcraft Tavern; 55 cuando no lo da.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - The Flesh Does Not Lie: Warcraft Tavern dice 10 muestras; Wowhead Forever, 20.
 -- - Dead Man's Plea no está en la guía: solo en Wowhead Forever.
 -- - Ramstein: la guía da el orden de la cadena de Nathanos, pero no cuál es el requisito
@@ -39,8 +40,8 @@ ns.RegisterDungeon{
         {
             id = 5263,
             title = "Above and Beyond",
-            level = 55,
-            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands", x = 71.6, y = 50.1 },
             prereq = { 5262 },
             chain = { 5251, 5262, 5263 },
             objectives = {
@@ -53,7 +54,7 @@ ns.RegisterDungeon{
         {
             id = 5125,
             title = "Aurius' Reckoning",
-            level = 55,
+            level = 60,
             giver = { npc = "Aurius", zone = IN },
             prereq = { 5122 },
             objectives = {
@@ -67,21 +68,20 @@ ns.RegisterDungeon{
         {
             id = 5212,
             title = "The Flesh Does Not Lie",
-            level = 55,
-            giver = { npc = "Betina Bigglezink", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Betina Bigglezink", zone = "Eastern Plaguelands", x = 71.7, y = 49.9 },
             chain = { 5212, 5213 },
             objectives = {
                 { text = "20 Muestras de carne apestada", where = "inside", hint = "De los no-muertos (los esqueletos no las sueltan)" },
             },
-            summary = "Betina está en la Capilla de la Esperanza de la Luz. Warcraft Tavern dice "
-                .. "10 muestras; Wowhead Forever, 20. Se puede compartir.",
+            summary = "Betina está en la Capilla de la Esperanza de la Luz. Se puede compartir.",
             verified = false,
         },
         {
             id = 5213,
             title = "The Active Agent",
-            level = 55,
-            giver = { npc = "Betina Bigglezink", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Betina Bigglezink", zone = "Eastern Plaguelands", x = 71.7, y = 49.9 },
             prereq = { 5212 },
             chain = { 5212, 5213 },
             objectives = {
@@ -94,8 +94,8 @@ ns.RegisterDungeon{
         {
             id = 5243,
             title = "Houses of the Holy",
-            level = 55,
-            giver = { npc = "Leonid Barthalomew the Revered", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Leonid Barthalomew the Revered", zone = "Eastern Plaguelands", x = 71.9, y = 48.3 },
             objectives = {
                 { text = "5 Aguas benditas de Stratholme", where = "inside",
                   hint = "En las cajas de suministros; algunas sueltan insectos apestados" },
@@ -106,14 +106,14 @@ ns.RegisterDungeon{
         {
             id = 5463,
             title = "Menethil's Gift",
-            level = 57,
-            giver = { npc = "Leonid Barthalomew the Revered", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Leonid Barthalomew the Revered", zone = "Eastern Plaguelands", x = 71.9, y = 48.3 },
             prereq = { 5462 },
             chain = { 5461, 5462, 5463, 5464 },
             chainSteps = {
-                [5461] = { npc = "Magistrate Marduke", zone = "Western Plaguelands",
+                [5461] = { npc = "Magistrate Marduke", zone = "Western Plaguelands", x = 70.6, y = 74.1,
                            note = "The Human, Ras Frostwhisper: busca el Recuerdo en Stromgarde (Tierras Altas de Arathi)" },
-                [5462] = { npc = "Magistrate Marduke", zone = "Western Plaguelands",
+                [5462] = { npc = "Magistrate Marduke", zone = "Western Plaguelands", x = 70.6, y = 74.1,
                            note = "The Dying, Ras Frostwhisper: muéstrale el Recuerdo a Leonid" },
                 [5464] = { npc = "Menethil's Gift (objeto)", zone = IN,
                            note = "Menethil's Gift (2): lleva el Recuerdo vinculado a Leonid" },
@@ -129,8 +129,8 @@ ns.RegisterDungeon{
         {
             id = 8945,
             title = "Dead Man's Plea",
-            level = 55,
-            giver = { npc = "Anthion Harmon", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Anthion Harmon", zone = "Eastern Plaguelands", x = 26.1, y = 11.3 },
             objectives = {
                 { text = "Rescatar a Ysida Harmon", where = "inside",
                   hint = "Mata al Barón Rivendare antes de que terminen los 45 minutos" },
@@ -144,20 +144,20 @@ ns.RegisterDungeon{
         {
             id = 6163,
             title = "Ramstein",
-            level = 56,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands" },
+            giver = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5 },
             chain = { 6133, 6022, 6042, 6135, 6136, 6163 },
             chainSteps = {
-                [6133] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands",
+                [6133] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5,
                            note = "The Ranger Lord's Behest: 8 Woodsman, 8 Ranger, 8 Pathstrider y el registro, en el Pabellón Quel'Lithien" },
-                [6022] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands",
+                [6022] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5,
                            note = "To Kill With Purpose: 7 Podredumbres vivas en 10 minutos (Cruce de Corin)" },
-                [6042] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands",
+                [6042] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5,
                            note = "Un-Life's Little Annoyances: 20 Noxious y 10 Monstrous Plaguebat" },
-                [6135] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands",
+                [6135] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5,
                            note = "Duskwing, Oh How I Hate Thee...: el élite Duskwing" },
-                [6136] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands",
+                [6136] = { npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", x = 22.2, y = 63.5,
                            note = "The Corpulent One: el élite Borelgore" },
             },
             objectives = {

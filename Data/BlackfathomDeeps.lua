@@ -4,9 +4,9 @@
 -- Classic, salvo botín y recompensas.
 -- - IDs: Warcraft Tavern enlaza IDs 789xx (parecen de Season of Discovery) que dan 404
 --   en Wowhead Forever; se usan los de Method, que sí existen en Wowhead Forever.
--- - `level` es el nivel REQUERIDO de Warcraft Tavern.
--- - Entrada: (14.5, 14.6) en el mapa de Vallefresno, comprobada en el juego. Ninguna
---   fuente da coordenadas de NPCs.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Entrada: (14.5, 14.6) en el mapa de Vallefresno, comprobada en el juego.
 -- - The Orb of Soran'ruk (brujo) está en Data/ShadowfangKeep.lua y The Test of
 --   Righteousness (paladín) en Data/Deadmines.lua: una misión solo puede estar en
 --   una dungeon.
@@ -35,9 +35,9 @@ ns.RegisterDungeon{
         {
             id = 1198,
             title = "In Search of Thaelrid",
-            level = 20,
+            level = 24,
             faction = "Alliance",
-            giver = { npc = "Dawnwatcher Shaedlass", zone = "Darnassus" },
+            giver = { npc = "Dawnwatcher Shaedlass", zone = "Darnassus", x = 55.4, y = 25.0 },
             turnIn = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
             chain = { 1198, 1200 },
             objectives = {
@@ -51,10 +51,10 @@ ns.RegisterDungeon{
         {
             id = 1200,
             title = "Blackfathom Villainy",
-            level = 18,
+            level = 27,
             faction = "Alliance",
             giver = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
-            turnIn = { npc = "Dawnwatcher Selgorm", zone = "Darnassus" },
+            turnIn = { npc = "Dawnwatcher Selgorm", zone = "Darnassus", x = 56.2, y = 24.4 },
             prereq = { 1198 },
             chain = { 1198, 1200 },
             objectives = {
@@ -66,9 +66,9 @@ ns.RegisterDungeon{
         {
             id = 1199,
             title = "Twilight Falls",
-            level = 20,
+            level = 25,
             faction = "Alliance",
-            giver = { npc = "Argent Guard Manados", zone = "Darnassus" },
+            giver = { npc = "Argent Guard Manados", zone = "Darnassus", x = 55.2, y = 24.0 },
             objectives = {
                 { text = "10 Colgantes crepusculares", where = "inside",
                   hint = "Los sueltan los cultistas Twilight (acólitos, aquamantes, elementalistas, saqueadores...)" },
@@ -79,7 +79,7 @@ ns.RegisterDungeon{
         {
             id = 971,
             title = "Knowledge in the Deeps",
-            level = 18,
+            level = 23,
             faction = "Alliance",
             giver = { npc = "Gerrig Bonegrip", zone = "Ironforge", x = 50.8, y = 5.6 },
             objectives = {
@@ -92,7 +92,7 @@ ns.RegisterDungeon{
         {
             id = 1275,
             title = "Researching the Corruption",
-            level = 18,
+            level = 24,
             faction = "Alliance",
             giver = { npc = "Gershala Nightwhisper", zone = "Darkshore", x = 38.3, y = 43.0 },
             prereq = { 3765 },
@@ -117,9 +117,9 @@ ns.RegisterDungeon{
         {
             id = 6563,
             title = "The Essence of Aku'mai",
-            level = 18,
+            level = 22,
             faction = "Horde",
-            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale", x = 11.6, y = 34.3 },
             objectives = {
                 { text = "20 Zafiros de Aku'mai", where = "outside",
                   hint = "Cristales en las paredes de la cueva que lleva al portal" },
@@ -131,9 +131,9 @@ ns.RegisterDungeon{
         {
             id = 6565,
             title = "Allegiance to the Old Gods",
-            level = 17,
+            level = 26,
             faction = "Horde",
-            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale", x = 11.6, y = 34.3 },
             prereq = { 6564 },
             chain = { 6564, 6565 },
             chainSteps = {
@@ -149,9 +149,9 @@ ns.RegisterDungeon{
         {
             id = 6921,
             title = "Amongst the Ruins",
-            level = 21,
+            level = 27,
             faction = "Horde",
-            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            giver = { npc = "Je'neu Sancrea", zone = "Ashenvale", x = 11.6, y = 34.3 },
             chain = { 6921, 6922 },
             objectives = {
                 { text = "Núcleo de las profundidades", where = "inside",
@@ -164,10 +164,10 @@ ns.RegisterDungeon{
         {
             id = 6922,
             title = "Baron Aquanis",
-            level = 21,
+            level = 30,
             faction = "Horde",
             startsFrom = { item = "Globo de agua extraño", zone = "Cavernas de Brazanegra" },
-            turnIn = { npc = "Je'neu Sancrea", zone = "Ashenvale" },
+            turnIn = { npc = "Je'neu Sancrea", zone = "Ashenvale", x = 11.6, y = 34.3 },
             prereq = { 6921 },
             chain = { 6921, 6922 },
             objectives = {
@@ -180,10 +180,10 @@ ns.RegisterDungeon{
         {
             id = 6561,
             title = "Blackfathom Villainy",
-            level = 18,
+            level = 27,
             faction = "Horde",
             giver = { npc = "Argent Guard Thaelrid", zone = "Cavernas de Brazanegra" },
-            turnIn = { npc = "Bashana Runetotem", zone = "Thunder Bluff" },
+            turnIn = { npc = "Bashana Runetotem", zone = "Thunder Bluff", x = 71.1, y = 34.2 },
             objectives = {
                 { text = "Cabeza de Kelris", where = "inside", hint = "La suelta Twilight Lord Kelris" },
             },

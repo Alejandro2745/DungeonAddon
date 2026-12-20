@@ -3,7 +3,8 @@
 -- comprobada con Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever.
--- - `level` es el nivel requerido (55 según Warcraft Tavern y la wiki).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Bijou's Belongings de la Alianza es 5001 (Wowhead y wiki); Warcraft Tavern daba 4982,
 --   que es la de la Horda.
 -- - Parte de la guía (desde Warlord's Command, y lo de Urok y Vaelan) salió de un resumen.
@@ -37,7 +38,7 @@ ns.RegisterDungeon{
         {
             id = 4742,
             title = "Seal of Ascension",
-            level = 57,
+            level = 60,
             giver = { npc = "Vaelan", zone = IN },
             objectives = {
                 { text = "Gema de Smolderthorn", where = "inside", hint = "Rara vez la suelta War Master Voone" },
@@ -54,12 +55,12 @@ ns.RegisterDungeon{
         {
             id = 4788,
             title = "The Final Tablets",
-            level = 55,
-            giver = { npc = "Prospector Ironboot", zone = "Tanaris" },
+            level = 58,
+            giver = { npc = "Prospector Ironboot", zone = "Tanaris", x = 66.9, y = 24.0 },
             prereq = { 5065 },
             chain = { 5065, 4788 },
             chainSteps = {
-                [5065] = { npc = "Prospector Ironboot", zone = "Tanaris",
+                [5065] = { npc = "Prospector Ironboot", zone = "Tanaris", x = 66.9, y = 24.0,
                            note = "The Lost Tablets of Mosh'aru: tercera y cuarta tablilla, en las Tierras de la Peste del Este" },
             },
             objectives = {
@@ -73,8 +74,8 @@ ns.RegisterDungeon{
         {
             id = 4729,
             title = "Kibler's Exotic Pets",
-            level = 55,
-            giver = { npc = "Kibler", zone = "Burning Steppes" },
+            level = 59,
+            giver = { npc = "Kibler", zone = "Burning Steppes", x = 65.9, y = 21.9 },
             objectives = {
                 { text = "Cachorro de huargo enjaulado", where = "inside",
                   hint = "Usa la jaula vacía en un Bloodaxe Worg Pup" },
@@ -85,8 +86,8 @@ ns.RegisterDungeon{
         {
             id = 4862,
             title = "En-Ay-Es-Tee-Why",
-            level = 55,
-            giver = { npc = "Kibler", zone = "Burning Steppes" },
+            level = 59,
+            giver = { npc = "Kibler", zone = "Burning Steppes", x = 65.9, y = 21.9 },
             objectives = {
                 { text = "15 Huevos de araña de la Cumbre", where = "inside", hint = "En los sacos junto a las arañas" },
             },
@@ -97,8 +98,8 @@ ns.RegisterDungeon{
         {
             id = 4866,
             title = "Mother's Milk",
-            level = 55,
-            giver = { npc = "Ragged John", zone = "Burning Steppes" },
+            level = 60,
+            giver = { npc = "Ragged John", zone = "Burning Steppes", x = 65.0, y = 23.8 },
             objectives = {
                 { text = "Ser \"ordeñado\"", where = "inside",
                   hint = "Deja que Mother Smolderweb te envenene y vuelve con Ragged John" },
@@ -109,7 +110,7 @@ ns.RegisterDungeon{
         {
             id = 4867,
             title = "Urok Doomhowl",
-            level = 55,
+            level = 60,
             giver = { npc = "Warosh", zone = IN },
             objectives = {
                 { text = "Mojo de Warosh", where = "inside",
@@ -123,9 +124,9 @@ ns.RegisterDungeon{
         {
             id = 4701,
             title = "Put Her Down",
-            level = 55,
+            level = 59,
             faction = "Alliance",
-            giver = { npc = "Helendis Riverhorn", zone = "Burning Steppes" },
+            giver = { npc = "Helendis Riverhorn", zone = "Burning Steppes", x = 85.8, y = 69.0 },
             objectives = {
                 { text = "Matar a Halycon", where = "inside", hint = "Al morir sale Gizrul; corre al fondo de la sala para evitarlo" },
             },
@@ -135,7 +136,7 @@ ns.RegisterDungeon{
         {
             id = 5001,
             title = "Bijou's Belongings",
-            level = 55,
+            level = 59,
             faction = "Alliance",
             giver = { npc = "Bijou", zone = IN },
             chain = { 5001, 5002, 5081 },
@@ -150,9 +151,9 @@ ns.RegisterDungeon{
         {
             id = 5081,
             title = "Maxwell's Mission",
-            level = 55,
+            level = 60,
             faction = "Alliance",
-            giver = { npc = "Marshal Maxwell", zone = "Burning Steppes" },
+            giver = { npc = "Marshal Maxwell", zone = "Burning Steppes", x = 84.7, y = 69.0 },
             prereq = { 5002 },
             chain = { 5001, 5002, 5081 },
             chainSteps = {
@@ -169,10 +170,10 @@ ns.RegisterDungeon{
         {
             id = 5089,
             title = "General Drakkisath's Command",
-            level = 55,
+            level = 60,
             faction = "Alliance",
             startsFrom = { item = "Orden del General Drakkisath", zone = IN },
-            turnIn = { npc = "Marshal Maxwell", zone = "Burning Steppes" },
+            turnIn = { npc = "Marshal Maxwell", zone = "Burning Steppes", x = 84.7, y = 69.0 },
             objectives = {
                 { text = "Llevar la orden a Maxwell", where = "elsewhere", hint = "Vigilia de Morgan" },
             },
@@ -185,9 +186,9 @@ ns.RegisterDungeon{
         {
             id = 4903,
             title = "Warlord's Command",
-            level = 55,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Warlord Goretooth", zone = "Badlands" },
+            giver = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
             objectives = {
                 { text = "Matar a Highlord Omokk", where = "inside" },
                 { text = "Matar a War Master Voone", where = "inside" },
@@ -201,13 +202,13 @@ ns.RegisterDungeon{
         {
             id = 4982,
             title = "Bijou's Belongings",
-            level = 55,
+            level = 59,
             faction = "Horde",
             giver = { npc = "Bijou", zone = IN },
             prereq = { 4981 },
             chain = { 4981, 4982, 4983 },
             chainSteps = {
-                [4981] = { npc = "Lexlort", zone = "Badlands", note = "Operative Bijou: encuentra a Bijou en la Cumbre" },
+                [4981] = { npc = "Lexlort", zone = "Badlands", x = 5.9, y = 47.6, note = "Operative Bijou: encuentra a Bijou en la Cumbre" },
                 [4983] = { npc = "Bijou", zone = IN, note = "Bijou's Reconnaissance Report: lleva el informe a Lexlort en Kargath" },
             },
             objectives = {
@@ -220,9 +221,9 @@ ns.RegisterDungeon{
         {
             id = 4724,
             title = "The Pack Mistress",
-            level = 55,
+            level = 59,
             faction = "Horde",
-            giver = { npc = "Galamav the Marksman", zone = "Badlands" },
+            giver = { npc = "Galamav the Marksman", zone = "Badlands", x = 6.0, y = 47.7 },
             objectives = {
                 { text = "Matar a Halycon", where = "inside", hint = "Al morir sale Gizrul; corre al fondo de la sala para evitarlo" },
             },

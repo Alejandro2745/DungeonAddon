@@ -129,7 +129,7 @@ ns.RegisterDungeon{
         {
             id = 1654,
             title = "The Test of Righteousness",
-            level = 20,
+            level = 22,
             faction = "Alliance",
             classes = { "PALADIN" },
             giver = { npc = "Jordan Stilwell", zone = "Dun Morogh", x = 52.5, y = 36.7 },
@@ -206,6 +206,9 @@ ns.RegisterDungeon{
             giver = { npc = "Lumina Windsinger", zone = "Silverpine Forest", x = 43.2, y = 41.0 },
             turnIn = { npc = "Trevan Rol", zone = "Silverpine Forest", x = 43.4, y = 41.1 },
             prereq = { 95034 },
+            chainSteps = {
+                [95034] = { npc = "Lumina Windsinger", zone = "Silverpine Forest", x = 43.4, y = 41.0, note = "The Debt" },
+            },
             objectives = {
                 { text = "Madera de roble Piedrablanca", where = "inside",
                   hint = "La sueltan los Goblins tallistas en el aserradero de la dungeon" },

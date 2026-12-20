@@ -5,7 +5,8 @@
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever. La página "Stratholme Main Gate" de la wiki es la
 --   versión de Cataclysm (IDs 27xxx que dan 404 en Forever): no se usó.
--- - `level` es el nivel requerido de Warcraft Tavern cuando lo da; si no, 55.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Las misiones del lado de la Entrada de servicio (Ramstein, Houses of the Holy, Above
 --   and Beyond, Aurius' Reckoning, Menethil's Gift, The Flesh Does Not Lie, The Active
 --   Agent) quedan para esa ala.
@@ -40,8 +41,8 @@ ns.RegisterDungeon{
         {
             id = 5214,
             title = "The Great Ezra Grimm",
-            level = 55,
-            giver = { npc = "Smokey LaRue", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Smokey LaRue", zone = "Eastern Plaguelands", x = 70.9, y = 48.4 },
             objectives = {
                 { text = "Tabaco de primera de Grimm", where = "inside",
                   hint = "Desde la entrada a la izquierda, al fondo del callejón: abre la caja y mata a Ezra Grimm" },
@@ -53,8 +54,8 @@ ns.RegisterDungeon{
         {
             id = 5251,
             title = "The Archivist",
-            level = 55,
-            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands", x = 71.6, y = 50.1 },
             chain = { 5251, 5262 },
             objectives = {
                 { text = "Matar a Archivist Galford", where = "inside", hint = "En el Bastión Escarlata" },
@@ -67,8 +68,8 @@ ns.RegisterDungeon{
         {
             id = 5262,
             title = "The Truth Comes Crashing Down",
-            level = 55,
-            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Duke Nicholas Zverenhoff", zone = "Eastern Plaguelands", x = 71.6, y = 50.1 },
             prereq = { 5251 },
             chain = { 5251, 5262 },
             objectives = {
@@ -80,16 +81,16 @@ ns.RegisterDungeon{
         {
             id = 5848,
             title = "Of Love and Family",
-            level = 52,
-            giver = { npc = "Artist Renfray", zone = "Western Plaguelands" },
-            turnIn = { npc = "Tirion Fordring", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Artist Renfray", zone = "Western Plaguelands", x = 65.8, y = 75.4 },
+            turnIn = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", x = 5.2, y = 35.6 },
             prereq = { 5846 },
             chain = { 5742, 5781, 5845, 5846, 5848 },
             chainSteps = {
-                [5742] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", note = "Redemption: junto al río Thondoril" },
-                [5781] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", note = "Of Forgotten Memories" },
-                [5845] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", note = "Of Lost Honor" },
-                [5846] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", note = "Of Love and Family (1): busca pistas en Caer Darrow" },
+                [5742] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", x = 5.2, y = 35.6, note = "Redemption: junto al río Thondoril" },
+                [5781] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", x = 5.2, y = 35.6, note = "Of Forgotten Memories" },
+                [5845] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", x = 5.2, y = 35.6, note = "Of Lost Honor" },
+                [5846] = { npc = "Tirion Fordring", zone = "Eastern Plaguelands", x = 5.2, y = 35.6, note = "Of Love and Family (1): busca pistas en Caer Darrow" },
             },
             objectives = {
                 { text = "El cuadro", where = "inside", hint = "Un cuadro sin terminar en la sala de Archivist Galford" },
@@ -101,7 +102,7 @@ ns.RegisterDungeon{
         {
             id = 5122,
             title = "The Medallion of Faith",
-            level = 55,
+            level = 60,
             giver = { npc = "Aurius", zone = IN },
             objectives = {
                 { text = "Medallón de la fe", where = "inside", hint = "Lo guarda Malor the Zealous, al fondo del Bastión Escarlata" },
@@ -113,12 +114,12 @@ ns.RegisterDungeon{
         {
             id = 5282,
             title = "The Restless Souls",
-            level = 55,
-            giver = { npc = "Egan", zone = "Eastern Plaguelands" },
+            level = 60,
+            giver = { npc = "Egan", zone = "Eastern Plaguelands", x = 11.4, y = 26.6 },
             prereq = { 5281 },
             chain = { 5281, 5282 },
             chainSteps = {
-                [5281] = { npc = "Caretaker Alen", zone = "Eastern Plaguelands", note = "The Restless Souls (1): busca a Egan cerca de Stratholme" },
+                [5281] = { npc = "Caretaker Alen", zone = "Eastern Plaguelands", x = 69.9, y = 53.7, note = "The Restless Souls (1): busca a Egan cerca de Stratholme" },
             },
             objectives = {
                 { text = "Liberar 15 almas", where = "inside",

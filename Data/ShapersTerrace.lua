@@ -2,7 +2,8 @@
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (shapers-terrace-quests y
 -- shapers-terrace), Method, warcraft.wiki.gg (Shaper's_Terrace_(instance)) y Wowhead
 -- Forever (todos los IDs existen). Las cuatro coinciden en misiones, IDs y cantidades.
--- - `level` es el nivel requerido (55 en todas). Sin cadenas ni requisitos (Method).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Coordenadas de Warcraft Tavern. Entrada: se marca el inicio del camino (56, 12,
 --   de la wiki); el portal está en (48.1, 6.1) y se ve en el mapa (usuario).
 -- - Crystalline Elements: qué panel corresponde a cada cristal es deducido del nombre
@@ -36,7 +37,7 @@ ns.RegisterDungeon{
         {
             id = 95790,
             title = "Digestible Research",
-            level = 55,
+            level = 60,
             faction = "Alliance",
             startsFrom = { item = "Diario de campo roto", zone = IN },
             turnIn = { npc = "Curator Thorius", zone = "Ironforge", x = 71.4, y = 16.0 },
@@ -50,7 +51,7 @@ ns.RegisterDungeon{
         {
             id = 95925,
             title = "Mapping the Way Forward",
-            level = 55,
+            level = 60,
             faction = "Alliance",
             giver = { npc = "Curator Thorius", zone = "Ironforge", x = 71.4, y = 16.0 },
             objectives = {
@@ -67,7 +68,7 @@ ns.RegisterDungeon{
         {
             id = 95924,
             title = "Panic at the Digsite",
-            level = 55,
+            level = 60,
             faction = "Alliance",
             giver = { npc = "Curator Thorius", zone = "Ironforge", x = 71.4, y = 16.0 },
             objectives = {
@@ -83,7 +84,7 @@ ns.RegisterDungeon{
         {
             id = 95928,
             title = "Crystalline Elements",
-            level = 55,
+            level = 60,
             faction = "Horde",
             giver = { npc = "Mayena Earthseeker", zone = "Mulgore", x = 34.9, y = 22.0 },
             objectives = {
@@ -99,7 +100,7 @@ ns.RegisterDungeon{
         {
             id = 97049,
             title = "Essence of Seeping Slimes",
-            level = 55,
+            level = 60,
             faction = "Horde",
             giver = { npc = "Chemist Fuely", zone = "Undercity", x = 47.5, y = 73.0 },
             objectives = {
@@ -112,7 +113,7 @@ ns.RegisterDungeon{
         {
             id = 95926,
             title = "The Dark Crystal",
-            level = 55,
+            level = 60,
             faction = "Horde",
             giver = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.5, y = 69.6 },
             objectives = {

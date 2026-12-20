@@ -2,7 +2,8 @@
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (blackmaw-hold-quests y
 -- blackmaw-hold), Method, warcraft.wiki.gg (Blackmaw_Hold_(instance)) y Wowhead Forever
 -- (todos los IDs existen).
--- - `level` es el nivel requerido de Warcraft Tavern y Method.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Coordenadas de Warcraft Tavern (las otras fuentes no dan).
 -- - Blackmaw Pouches: Warcraft Tavern da 96246 en el texto y 97327 en la tabla; se usa
 --   97327, que coincide con Method y con el texto de Wowhead (Ekkal).
@@ -36,7 +37,7 @@ ns.RegisterDungeon{
         {
             id = 92065,
             title = "Blackmaw Reclamation",
-            level = 47,
+            level = 60,
             giver = { npc = "Gatekeeper Rageroar", zone = "Azshara", x = 42.1, y = 20.2 },
             prereq = { 86814 },
             chain = { 86752, 86791, 86777, 86797, 86798, 87346, 86814, 92065 },
@@ -45,14 +46,14 @@ ns.RegisterDungeon{
                             note = "Report to Rageroar: preséntate en Ursolan" },
                 [86791] = { npc = "Gatekeeper Rageroar", zone = "Azshara", x = 42.1, y = 20.2,
                             note = "Missing Blackmaw Scouts: busca a los exploradores cerca de los campamentos Legashi, al este de Ursolan" },
-                [86777] = { npc = "Korsa", zone = "Azshara",
+                [86777] = { npc = "Korsa", zone = "Azshara", x = 63.0, y = 21.4,
                             note = "Una de tres: Master Feardred (su amuleto), Thinning Their Forces (6 Hellraiser, 4 Soulstealer, 2 Blackguard) o Later, Satyr (rescatar a Graal)" },
-                [86797] = { npc = "Korsa", zone = "Azshara", note = "Return to Rageroar" },
+                [86797] = { npc = "Korsa", zone = "Azshara", x = 63.0, y = 21.4, note = "Return to Rageroar" },
                 [86798] = { npc = "Gatekeeper Rageroar", zone = "Azshara", x = 42.1, y = 20.2,
                             note = "Timbermaw Reinforcements: habla con Gorn One Eye en el Bastión Fauces de Madera" },
-                [87346] = { npc = "Gorn One Eye", zone = "Felwood",
+                [87346] = { npc = "Gorn One Eye", zone = "Felwood", x = 65.2, y = 2.7,
                             note = "Chieftain Bloodmaw: mátalo en la Aldea Zarpaleo y lleva su maza" },
-                [86814] = { npc = "Gorn One Eye", zone = "Felwood",
+                [86814] = { npc = "Gorn One Eye", zone = "Felwood", x = 65.2, y = 2.7,
                             note = "Blackmaw Counter-Offensive: planta el estandarte en el Bastión Legashi y mata al Príncipe Halanox" },
             },
             objectives = {
@@ -65,7 +66,7 @@ ns.RegisterDungeon{
         {
             id = 92069,
             title = "Claws That Rend, Tusks that Gore",
-            level = 45,
+            level = 58,
             giver = { npc = "Ogtinc", zone = "Azshara", x = 42.4, y = 42.7 },
             objectives = {
                 { text = "Garras del Gran Oso", where = "inside", hint = "Las suelta Withermaw (Gruta Purulenta, al aire libre)" },
@@ -77,7 +78,7 @@ ns.RegisterDungeon{
         {
             id = 92066,
             title = "The Twin Bears",
-            level = 47,
+            level = 55,
             giver = { npc = "Lorekeeper Nok", zone = "Azshara", x = 41.4, y = 20.0 },
             objectives = {
                 { text = "Tótem de Ursoc", where = "inside", hint = "Justo afuera de la arena del Blackmaw Behemoth" },
@@ -90,7 +91,7 @@ ns.RegisterDungeon{
         {
             id = 92070,
             title = "A Lost Memento",
-            level = 47,
+            level = 55,
             startsFrom = { item = "Collar con amuleto de plumas", zone = IN },
             turnIn = { npc = "Unele", zone = "Azshara", x = 43.2, y = 18.1 },
             objectives = {
@@ -103,7 +104,7 @@ ns.RegisterDungeon{
         {
             id = 97327,
             title = "Blackmaw Pouches",
-            level = 55,
+            level = 60,
             giver = { npc = "Ekkal", zone = "Azshara", x = 41.9, y = 38.9 },
             objectives = {
                 { text = "5 Bolsas Faucenegra", where = "inside", hint = "Las sueltan los enemigos y jefes de adentro" },
@@ -115,7 +116,7 @@ ns.RegisterDungeon{
         {
             id = 92067,
             title = "Feeding Time!",
-            level = 45,
+            level = 55,
             giver = { npc = "Flesh-Eating Lasher", zone = IN },
             objectives = {
                 { text = "Carne infectada de vil", where = "inside", hint = "La sueltan los enemigos de la dungeon" },
@@ -129,7 +130,7 @@ ns.RegisterDungeon{
         {
             id = 92344,
             title = "Get to the Roots of It",
-            level = 45,
+            level = 55,
             faction = "Alliance",
             giver = { npc = "Mathrengyl Bearwalker", zone = "Darnassus", x = 35.3, y = 8.4 },
             prereq = { 92345 },
@@ -147,7 +148,7 @@ ns.RegisterDungeon{
         {
             id = 97173,
             title = "Blackmaw Magic",
-            level = 52,
+            level = 59,
             faction = "Alliance",
             giver = { npc = "Archmage Timear", zone = "Dalaran", x = 15.4, y = 73.9 },
             objectives = {
@@ -161,7 +162,7 @@ ns.RegisterDungeon{
         {
             id = 92343,
             title = "Get to the Roots of It",
-            level = 45,
+            level = 55,
             faction = "Horde",
             giver = { npc = "Nara Wildmane", zone = "Thunder Bluff", x = 75.7, y = 31.0 },
             prereq = { 92346 },
@@ -179,7 +180,7 @@ ns.RegisterDungeon{
         {
             id = 97198,
             title = "Blackmaw Magic",
-            level = 52,
+            level = 59,
             faction = "Horde",
             giver = { npc = "Muln Earthfury", zone = "Mulgore", x = 33.4, y = 22.5 },
             objectives = {
@@ -191,14 +192,14 @@ ns.RegisterDungeon{
         {
             id = 99187,
             title = "The Reliquary of Tyr",
-            level = 50,
+            level = 58,
             faction = "Horde",
             classes = { "PALADIN" },
-            giver = { npc = "Knight of Mourning", zone = "Tirisfal Glades" },
+            giver = { npc = "Knight of Mourning", zone = "Tirisfal Glades", x = 17.6, y = 67.6 },
             prereq = { 93030 },
             chain = { 93030, 99187 },
             chainSteps = {
-                [93030] = { npc = "Knight of Mourning", zone = "Tirisfal Glades", note = "The Knight of Mourning: escucha su historia" },
+                [93030] = { npc = "Knight of Mourning", zone = "Tirisfal Glades", x = 17.6, y = 67.6, note = "The Knight of Mourning: escucha su historia" },
             },
             objectives = {
                 { text = "Relicario de Tyr", where = "inside", hint = "Lo suelta Elder Shaman Bloodmane" },

@@ -4,11 +4,11 @@
 -- - IDs: Warcraft Tavern enlaza IDs 80xxx/79xxx que dan 404 en Wowhead Forever; se usan
 --   los de Method (los de Classic). Comprobados en Wowhead Forever: 2842, 2904, 2945;
 --   el resto sin comprobar.
--- - `level` es el nivel requerido de Warcraft Tavern; Method da otro en dos.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Parte de la guía de Warcraft Tavern (Essential Artificials, Gyrodrillmatic, Grand
 --   Betrayal, las de Horda y las neutrales) salió de un resumen, no del texto.
--- - Entrada: (24, 40) en el mapa 1426, comprobada en el juego. Ninguna fuente da
---   coordenadas de NPCs.
+-- - Entrada: (24, 40) en el mapa 1426, comprobada en el juego.
 -- - No se agregó la repetible The Sparklematic 5200! (su ID de Warcraft Tavern da 404).
 --
 -- Afuera (antes del portal): túneles exteriores con troggs irradiados, Techbot en su
@@ -39,9 +39,9 @@ ns.RegisterDungeon{
         {
             id = 2904,
             title = "A Fine Mess",
-            level = 20,
+            level = 30,
             giver = { npc = "Kernobee", zone = IN },
-            turnIn = { npc = "Scooty", zone = "Stranglethorn Vale" },
+            turnIn = { npc = "Scooty", zone = "Stranglethorn Vale", x = 27.6, y = 77.5 },
             objectives = {
                 { text = "Escoltar a Kernobee hasta la salida de Clockwerk Run", where = "inside",
                   hint = "Si muere, la misión falla y no vuelve a aparecer" },
@@ -53,7 +53,7 @@ ns.RegisterDungeon{
         {
             id = 2945,
             title = "Grime-Encrusted Ring",
-            level = 25,
+            level = 34,
             startsFrom = { item = "Anillo cubierto de mugre", zone = IN },
             turnIn = { npc = "The Sparklematic 5200", zone = IN },
             objectives = {
@@ -70,7 +70,7 @@ ns.RegisterDungeon{
         {
             id = 2922,
             title = "Save Techbot's Brain!",
-            level = 20,
+            level = 26,
             faction = "Alliance",
             giver = { npc = "Tinkmaster Overspark", zone = "Ironforge", x = 69.6, y = 50.4 },
             objectives = {
@@ -84,7 +84,7 @@ ns.RegisterDungeon{
         {
             id = 2926,
             title = "Gnogaine",
-            level = 20,
+            level = 27,
             faction = "Alliance",
             giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh", x = 45.9, y = 49.4 },
             prereq = { 2927 },
@@ -103,11 +103,14 @@ ns.RegisterDungeon{
         {
             id = 2962,
             title = "The Only Cure is More Green Glow",
-            level = 20,
+            level = 30,
             faction = "Alliance",
             giver = { npc = "Ozzie Togglevolt", zone = "Dun Morogh", x = 45.9, y = 49.4 },
             prereq = { 2926 },
             chain = { 2927, 2926, 2962 },
+            chainSteps = {
+                [2927] = { npc = "Gnoarn", zone = "Ironforge", x = 69.2, y = 50.6, note = "The Day After" },
+            },
             objectives = {
                 { text = "Lluvia radiactiva de alta potencia", where = "inside",
                   hint = "Usa el vial pesado de plomo en un enemigo irradiado vivo" },
@@ -119,7 +122,7 @@ ns.RegisterDungeon{
         {
             id = 2930,
             title = "Data Rescue",
-            level = 25,
+            level = 30,
             faction = "Alliance",
             giver = { npc = "Master Mechanic Castpipe", zone = "Ironforge", x = 69.9, y = 48.2 },
             objectives = {
@@ -140,7 +143,7 @@ ns.RegisterDungeon{
         {
             id = 2924,
             title = "Essential Artificials",
-            level = 24,
+            level = 30,
             faction = "Alliance",
             giver = { npc = "Klockmort Spannerspan", zone = "Ironforge", x = 67.9, y = 46.1 },
             objectives = {
@@ -153,7 +156,7 @@ ns.RegisterDungeon{
         {
             id = 2928,
             title = "Gyrodrillmatic Excavationators",
-            level = 20,
+            level = 30,
             faction = "Alliance",
             giver = { npc = "Shoni the Shilent", zone = "Stormwind", x = 62.6, y = 34.1 },
             objectives = {
@@ -165,7 +168,7 @@ ns.RegisterDungeon{
         {
             id = 2929,
             title = "The Grand Betrayal",
-            level = 25,
+            level = 35,
             faction = "Alliance",
             giver = { npc = "High Tinker Mekkatorque", zone = "Ironforge", x = 68.9, y = 49.1 },
             objectives = {
@@ -179,7 +182,7 @@ ns.RegisterDungeon{
         {
             id = 2841,
             title = "Rig Wars",
-            level = 25,
+            level = 35,
             faction = "Horde",
             giver = { npc = "Nogg", zone = "Orgrimmar", x = 76.0, y = 25.4 },
             objectives = {
@@ -195,10 +198,10 @@ ns.RegisterDungeon{
         {
             id = 2842,
             title = "Chief Engineer Scooty",
-            level = 25,
+            level = 35,
             faction = "Horde",
             giver = { npc = "Sovik", zone = "Orgrimmar", x = 75.5, y = 25.3 },
-            turnIn = { npc = "Scooty", zone = "Stranglethorn Vale" },
+            turnIn = { npc = "Scooty", zone = "Stranglethorn Vale", x = 27.6, y = 77.5 },
             objectives = {
                 { text = "Hablar con Scooty", where = "elsewhere", hint = "Bahía del Botín (barco desde Ratchet)" },
             },

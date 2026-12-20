@@ -6,7 +6,7 @@
 -- de Grark Lorkrub.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - `level` es el que da la guía. Entrada aproximada del usuario (29, 64).
+-- - `level` es el nivel de la misión (QuestieDB). Entrada aproximada del usuario (29, 64).
 -- - Coordenadas de QuestieDB (Forever), salvo Jalinda Sprig (83, 68, de la wiki),
 --   Ragnar y Enohar (vistos en el juego), Thrall, Magni y Archesonus.
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
@@ -44,7 +44,7 @@ ns.RegisterDungeon{
         {
             id = 3802,
             title = "Dark Iron Legacy",
-            level = 48,
+            level = 52,
             giver = { npc = "Franclorn Forgewright", zone = IN, where = "outside" },
             turnIn = { npc = "Monumento de Franclorn Forgewright", zone = IN },
             prereq = { 3801 },
@@ -64,7 +64,7 @@ ns.RegisterDungeon{
         {
             id = 7848,
             title = "Attunement to the Core",
-            level = 55,
+            level = 60,
             giver = { npc = "Lothos Riftwaker", zone = IN, where = "outside" },
             objectives = {
                 { text = "Fragmento del Núcleo", where = "inside", hint = "Junto al portal de Núcleo de Magma, al final del Puente Fundido" },
@@ -76,7 +76,7 @@ ns.RegisterDungeon{
         {
             id = 4201,
             title = "The Love Potion",
-            level = 50,
+            level = 54,
             giver = { npc = "Mistress Nagmara", zone = IN },
             objectives = {
                 { text = "4 Sangrecita", where = "elsewhere", hint = "Herboristería o subasta" },
@@ -90,7 +90,7 @@ ns.RegisterDungeon{
         {
             id = 4136,
             title = "Ribbly Screwspigot",
-            level = 48,
+            level = 53,
             giver = { npc = "Yuka Screwspigot", zone = "Burning Steppes", x = 66.1, y = 22.0 },
             prereq = { 4324 },
             chain = { 4324, 4136 },
@@ -107,7 +107,7 @@ ns.RegisterDungeon{
         {
             id = 4123,
             title = "The Heart of the Mountain",
-            level = 50,
+            level = 55,
             giver = { npc = "Maxwort Uberglint", zone = "Burning Steppes", x = 65.2, y = 23.9 },
             objectives = {
                 { text = "Abrir todos los cofres de reliquias", where = "inside",
@@ -121,7 +121,7 @@ ns.RegisterDungeon{
         {
             id = 4024,
             title = "A Taste of Flame",
-            level = 52,
+            level = 58,
             giver = { npc = "Cyrus Therepentous", zone = "Burning Steppes", x = 95.1, y = 31.6 },
             prereq = { 4023 },
             chain = { 4023, 4024 },
@@ -142,7 +142,7 @@ ns.RegisterDungeon{
         {
             id = 4286,
             title = "The Good Stuff",
-            level = 50,
+            level = 56,
             faction = "Alliance",
             giver = { npc = "Oralius", zone = "Burning Steppes", x = 84.6, y = 68.7 },
             objectives = {
@@ -154,7 +154,7 @@ ns.RegisterDungeon{
         {
             id = 4262,
             title = "Overmaster Pyron",
-            level = 48,
+            level = 52,
             faction = "Alliance",
             giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
             objectives = {
@@ -166,7 +166,7 @@ ns.RegisterDungeon{
         {
             id = 4263,
             title = "Incendius!",
-            level = 48,
+            level = 56,
             faction = "Alliance",
             giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
             prereq = { 4262 },
@@ -179,7 +179,7 @@ ns.RegisterDungeon{
         {
             id = 4341,
             title = "Kharan Mighthammer",
-            level = 50,
+            level = 59,
             faction = "Alliance",
             giver = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             turnIn = { npc = "Kharan Mighthammer", zone = IN },
@@ -203,7 +203,7 @@ ns.RegisterDungeon{
         {
             id = 4362,
             title = "The Fate of the Kingdom",
-            level = 50,
+            level = 59,
             faction = "Alliance",
             giver = { npc = "King Magni Bronzebeard", zone = "Ironforge", x = 39.1, y = 56.2 },
             turnIn = { npc = "Princess Moira Bronzebeard", zone = IN },
@@ -222,7 +222,7 @@ ns.RegisterDungeon{
         {
             id = 4126,
             title = "Hurley Blackbreath",
-            level = 50,
+            level = 55,
             faction = "Alliance",
             giver = { npc = "Ragnar Thunderbrew", zone = "Dun Morogh", x = 46.8, y = 52.4 },
             chain = { 4128, 4126 },
@@ -244,7 +244,7 @@ ns.RegisterDungeon{
         {
             id = 4134,
             title = "Lost Thunderbrew Recipe",
-            level = 50,
+            level = 55,
             faction = "Horde",
             giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands", x = 2.9, y = 47.8 },
             prereq = { 4133 },
@@ -262,7 +262,7 @@ ns.RegisterDungeon{
         {
             id = 3906,
             title = "Disharmony of Flame",
-            level = 48,
+            level = 52,
             faction = "Horde",
             giver = { npc = "Thunderheart", zone = "Badlands", x = 3.3, y = 48.3 },
             objectives = {
@@ -275,7 +275,7 @@ ns.RegisterDungeon{
         {
             id = 3907,
             title = "Disharmony of Fire",
-            level = 48,
+            level = 56,
             faction = "Horde",
             giver = { npc = "Thunderheart", zone = "Badlands", x = 3.3, y = 48.3 },
             prereq = { 3906 },
@@ -288,7 +288,7 @@ ns.RegisterDungeon{
         {
             id = 7201,
             title = "The Last Element",
-            level = 48,
+            level = 54,
             faction = "Horde",
             giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands", x = 2.9, y = 47.8 },
             prereq = { 3906 },
@@ -302,7 +302,7 @@ ns.RegisterDungeon{
         {
             id = 3981,
             title = "Commander Gor'shak",
-            level = 48,
+            level = 52,
             faction = "Horde",
             giver = { npc = "Galamav the Marksman", zone = "Badlands", x = 6.0, y = 47.7 },
             turnIn = { npc = "Commander Gor'shak", zone = IN },
@@ -317,7 +317,7 @@ ns.RegisterDungeon{
         {
             id = 3982,
             title = "What Is Going On?",
-            level = 48,
+            level = 54,
             faction = "Horde",
             giver = { npc = "Commander Gor'shak", zone = IN },
             prereq = { 3981 },
@@ -337,13 +337,14 @@ ns.RegisterDungeon{
         {
             id = 4003,
             title = "The Royal Rescue",
-            level = 48,
+            level = 59,
             faction = "Horde",
             giver = { npc = "Thrall", zone = "Orgrimmar", x = 32.0, y = 37.8 },
             turnIn = { npc = "Princess Moira Bronzebeard", zone = IN },
             prereq = { 4002 },
             chain = { 4003, 4004 },
             chainSteps = {
+                [4002] = { npc = "Thrall", zone = "Orgrimmar", x = 31.7, y = 37.8, note = "The Eastern Kingdoms" },
                 [4004] = { npc = "Princess Moira Bronzebeard", zone = IN, note = "The Princess Saved?: vuelve con Thrall" },
             },
             objectives = {
@@ -356,7 +357,7 @@ ns.RegisterDungeon{
         {
             id = 4081,
             title = "KILL ON SIGHT: Dark Iron Dwarves",
-            level = 48,
+            level = 52,
             faction = "Horde",
             startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands", x = 3.7, y = 47.4 },
             turnIn = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
@@ -371,7 +372,7 @@ ns.RegisterDungeon{
         {
             id = 4082,
             title = "KILL ON SIGHT: High Ranking Dark Iron Officials",
-            level = 50,
+            level = 54,
             faction = "Horde",
             startsFrom = { item = "Cartel de SE BUSCA", zone = "Badlands", x = 3.9, y = 46.7 },
             turnIn = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
@@ -387,7 +388,7 @@ ns.RegisterDungeon{
         {
             id = 4132,
             title = "Operation: Death to Angerforge",
-            level = 52,
+            level = 58,
             faction = "Horde",
             giver = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5 },
             prereq = { 4121 },
@@ -407,7 +408,7 @@ ns.RegisterDungeon{
         {
             id = 4063,
             title = "The Rise of the Machines",
-            level = 52,
+            level = 58,
             faction = "Horde",
             giver = { npc = "Lotwil Veriatus", zone = "Badlands", x = 26.0, y = 44.9 },
             prereq = { 4062 },

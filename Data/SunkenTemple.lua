@@ -6,7 +6,7 @@
 -- - IDs: los enlaces de la guía a forever.warcraftdb.com (nombre e ID coinciden).
 -- - `level`: nivel de la misión, visto en el juego, en 1475, 3446, 3447, 3528, 1446,
 --   4143 y 8253; el de 3373 (55) es de warcraft.wiki.gg y classicdb. En las demás
---   sigue el nivel REQUERIDO, que es lo que da la guía.
+--   sale de QuestieDB, igual que las coordenadas de NPCs que faltaban.
 -- - Entrada (70, 52), comprobada en el juego. Coordenadas de NPCs: las de
 --   warcraft.wiki.gg (versión de Classic; no hay páginas de Forever), sin comprobar,
 --   salvo Marvon (52.6, 46.0), Angelas (31.8, 45.6), Yeh'kinya (67.0, 22.4),
@@ -214,10 +214,13 @@ ns.RegisterDungeon{
         {
             id = 1445,
             title = "The Temple of Atal'Hakkar",
-            level = 38,
+            level = 50,
             faction = "Horde",
-            giver = { npc = "Fel'zerul", zone = "Swamp of Sorrows" },
+            giver = { npc = "Fel'zerul", zone = "Swamp of Sorrows", x = 47.9, y = 54.8 },
             prereq = { 1424 },
+            chainSteps = {
+                [1424] = { npc = "Fel'zerul", zone = "Swamp of Sorrows", x = 47.9, y = 54.8, note = "Pool of Tears" },
+            },
             objectives = {
                 { text = "20 Fetiches de Hakkar", where = "both",
                   hint = "Los sueltan casi todos los trolls, dentro y antes del portal" },
@@ -231,11 +234,14 @@ ns.RegisterDungeon{
         {
             id = 4146,
             title = "Zapper Fuel",
-            level = 47,
+            level = 52,
             faction = "Horde",
-            giver = { npc = "Liv Rizzlefix", zone = "The Barrens" },
-            turnIn = { npc = "Larion", zone = "Un'Goro Crater" },
+            giver = { npc = "Liv Rizzlefix", zone = "The Barrens", x = 62.5, y = 38.7 },
+            turnIn = { npc = "Larion", zone = "Un'Goro Crater", x = 45.5, y = 8.7 },
             prereq = { 4145 },
+            chainSteps = {
+                [4145] = { npc = "Larion", zone = "Un'Goro Crater", x = 45.5, y = 8.7, note = "Larion and Muigin" },
+            },
             objectives = {
                 { text = "5 Brumas atal'ai", where = "inside",
                   hint = "Las sueltan Acechadores de las profundidades, Gusanos de lodo y Babosas saturadas" },
@@ -250,9 +256,9 @@ ns.RegisterDungeon{
         {
             id = 9053,
             title = "A Better Ingredient",
-            level = 50,
+            level = 52,
             classes = { "DRUID" },
-            giver = { npc = "Torwa Pathfinder", zone = "Un'Goro Crater" },
+            giver = { npc = "Torwa Pathfinder", zone = "Un'Goro Crater", x = 71.6, y = 76.0 },
             objectives = {
                 { text = "Enredadera pútrida", where = "inside",
                   hint = "La suelta Atal'alarion (se invoca con las estatuas, ver Secret of the Circle)" },
@@ -266,9 +272,9 @@ ns.RegisterDungeon{
         {
             id = 8232,
             title = "The Green Drake",
-            level = 50,
+            level = 52,
             classes = { "HUNTER" },
-            giver = { npc = "Ogtinc", zone = "Azshara" },
+            giver = { npc = "Ogtinc", zone = "Azshara", x = 42.4, y = 42.6 },
             objectives = {
                 { text = "Diente de Morphaz", where = "inside", hint = "Lo suelta Morphaz" },
             },
@@ -306,9 +312,9 @@ ns.RegisterDungeon{
         {
             id = 8418,
             title = "Forging the Mightstone",
-            level = 50,
+            level = 52,
             classes = { "PALADIN" },
-            giver = { npc = "Commander Ashlam Valorfist", zone = "Western Plaguelands" },
+            giver = { npc = "Commander Ashlam Valorfist", zone = "Western Plaguelands", x = 42.7, y = 84.0 },
             objectives = {
                 { text = "2 Plumas vudú ámbar", where = "inside", hint = "Las sueltan Gasher y Zul'Lor (balcones)" },
                 { text = "2 Plumas vudú azules", where = "inside", hint = "Las sueltan Hukku y Mijan (balcones)" },
@@ -323,10 +329,10 @@ ns.RegisterDungeon{
         {
             id = 8257,
             title = "Blood of Morphaz",
-            level = 50,
+            level = 52,
             classes = { "PRIEST" },
-            giver = { npc = "Ogtinc", zone = "Azshara" },
-            turnIn = { npc = "Greta Mosshoof", zone = "Felwood" },
+            giver = { npc = "Ogtinc", zone = "Azshara", x = 42.4, y = 42.6 },
+            turnIn = { npc = "Greta Mosshoof", zone = "Felwood", x = 51.2, y = 82.1 },
             objectives = {
                 { text = "Sangre de Morphaz", where = "inside", hint = "La suelta Morphaz" },
             },
@@ -338,10 +344,10 @@ ns.RegisterDungeon{
         {
             id = 8236,
             title = "The Azure Key",
-            level = 50,
+            level = 52,
             classes = { "ROGUE" },
             giver = { npc = "Archmage Xylem", zone = "Azshara", x = 29.7, y = 40.4 },
-            turnIn = { npc = "Lord Jorach Ravenholdt", zone = "Alterac Mountains" },
+            turnIn = { npc = "Lord Jorach Ravenholdt", zone = "Alterac Mountains", x = 86.0, y = 78.9 },
             objectives = {
                 { text = "Llave azur", where = "inside", hint = "La suelta Morphaz" },
             },
@@ -354,9 +360,9 @@ ns.RegisterDungeon{
         {
             id = 8413,
             title = "Da Voodoo",
-            level = 50,
+            level = 52,
             classes = { "SHAMAN" },
-            giver = { npc = "Bath'rah the Windwatcher", zone = "Alterac Mountains" },
+            giver = { npc = "Bath'rah the Windwatcher", zone = "Alterac Mountains", x = 80.5, y = 66.9 },
             objectives = {
                 { text = "2 Plumas vudú ámbar", where = "inside", hint = "Las sueltan Gasher y Zul'Lor (balcones)" },
                 { text = "2 Plumas vudú azules", where = "inside", hint = "Las sueltan Hukku y Mijan (balcones)" },
@@ -370,7 +376,7 @@ ns.RegisterDungeon{
         {
             id = 8422,
             title = "Trolls of a Feather",
-            level = 50,
+            level = 52,
             classes = { "WARLOCK" },
             giver = { npc = "Impsy", zone = "Felwood", x = 48.0, y = 73.0 },
             objectives = {
@@ -386,7 +392,7 @@ ns.RegisterDungeon{
         {
             id = 8425,
             title = "Voodoo Feathers",
-            level = 50,
+            level = 52,
             classes = { "WARRIOR" },
             giver = { npc = "Fallen Hero of the Horde", zone = "Swamp of Sorrows", x = 34.0, y = 66.0 },
             objectives = {

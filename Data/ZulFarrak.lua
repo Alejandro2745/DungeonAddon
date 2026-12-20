@@ -4,7 +4,8 @@
 -- Objetivos, cantidades y NPCs coinciden en las tres; ninguna da coordenadas.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - `level` es el nivel requerido (40 en todas); no hay nivel de misión.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Entrada: (39, 20) en el mapa 1446 de Tanaris, comprobada en el juego. Coordenadas
 --   de NPCs: Yeh'kinya y Gryphon Master Talonaxe (9.8, 44.4), comprobados en el juego.
 -- - The Prophecy of Mosh'aru sigue en El Templo Sumergido (The God Hakkar, 3528).
@@ -38,8 +39,8 @@ ns.RegisterDungeon{
         {
             id = 2770,
             title = "Gahz'rilla",
-            level = 40,
-            giver = { npc = "Wizzle Brassbolts", zone = "Thousand Needles" },
+            level = 50,
+            giver = { npc = "Wizzle Brassbolts", zone = "Thousand Needles", x = 78.1, y = 77.1 },
             objectives = {
                 { text = "Escama electrificada de Gahz'rilla", where = "inside",
                   hint = "La suelta Gahz'rilla; alguien del grupo debe tener el Mazo de Zul'Farrak" },
@@ -52,7 +53,7 @@ ns.RegisterDungeon{
         {
             id = 3527,
             title = "The Prophecy of Mosh'aru",
-            level = 40,
+            level = 47,
             giver = { npc = "Yeh'kinya", zone = "Tanaris", x = 67.0, y = 22.4 },
             prereq = { 3520 },
             chain = { 3520, 3527 },
@@ -71,8 +72,8 @@ ns.RegisterDungeon{
         {
             id = 2865,
             title = "Scarab Shells",
-            level = 40,
-            giver = { npc = "Tran'rek", zone = "Tanaris" },
+            level = 45,
+            giver = { npc = "Tran'rek", zone = "Tanaris", x = 51.6, y = 26.8 },
             objectives = {
                 { text = "5 Caparazones de escarabajo intactos", where = "inside",
                   hint = "Los sueltan los Scarab (no atacan si no los atacas)" },
@@ -84,8 +85,8 @@ ns.RegisterDungeon{
         {
             id = 3042,
             title = "Troll Temper",
-            level = 40,
-            giver = { npc = "Trenton Lighthammer", zone = "Tanaris" },
+            level = 45,
+            giver = { npc = "Trenton Lighthammer", zone = "Tanaris", x = 51.4, y = 28.8 },
             objectives = {
                 { text = "20 Temple de trol", where = "inside", hint = "Lo sueltan los trols élite" },
             },
@@ -95,8 +96,8 @@ ns.RegisterDungeon{
         {
             id = 2846,
             title = "Tiara of the Deep",
-            level = 40,
-            giver = { npc = "Tabetha", zone = "Dustwallow Marsh" },
+            level = 46,
+            giver = { npc = "Tabetha", zone = "Dustwallow Marsh", x = 46.1, y = 57.1 },
             objectives = {
                 { text = "Tiara de las profundidades", where = "inside", hint = "La suelta Hydromancer Velratha" },
             },
@@ -108,8 +109,8 @@ ns.RegisterDungeon{
         {
             id = 2768,
             title = "Divino-matic Rod",
-            level = 40,
-            giver = { npc = "Chief Engineer Bilgewhizzle", zone = "Tanaris" },
+            level = 47,
+            giver = { npc = "Chief Engineer Bilgewhizzle", zone = "Tanaris", x = 52.5, y = 28.5 },
             objectives = {
                 { text = "Vara Divino-mática", where = "inside", hint = "La suelta Sergeant Bly; su grupo sale al abrir las jaulas con la llave del Sandfury Executioner" },
             },
@@ -121,9 +122,9 @@ ns.RegisterDungeon{
         {
             id = 2991,
             title = "Nekrum's Medallion",
-            level = 40,
+            level = 47,
             faction = "Alliance",
-            giver = { npc = "Thadius Grimshade", zone = "Blasted Lands" },
+            giver = { npc = "Thadius Grimshade", zone = "Blasted Lands", x = 66.9, y = 19.5 },
             prereq = { 2990 },
             chain = { 2988, 2989, 2990, 2991 },
             chainSteps = {
@@ -148,17 +149,17 @@ ns.RegisterDungeon{
         {
             id = 2936,
             title = "The Spider God",
-            level = 40,
+            level = 45,
             faction = "Horde",
-            giver = { npc = "Master Gadrin", zone = "Durotar" },
+            giver = { npc = "Master Gadrin", zone = "Durotar", x = 56.0, y = 74.7 },
             prereq = { 2935 },
             chain = { 2933, 2934, 2935, 2936 },
             chainSteps = {
                 [2933] = { npc = "Botella de veneno (objeto)", zone = "The Hinterlands",
                            note = "Venom Bottles: en el suelo de las aldeas trol; te manda con el Boticario Lydon (Montañas de Alterac)" },
-                [2934] = { npc = "Apothecary Lydon", zone = "Alterac Mountains",
+                [2934] = { npc = "Apothecary Lydon", zone = "Hillsbrad Foothills", x = 61.4, y = 19.1,
                            note = "Undamaged Venom Sac: de los Witherbark Broodguard o Tcha'kaz, en Tierras del Interior" },
-                [2935] = { npc = "Apothecary Lydon", zone = "Alterac Mountains",
+                [2935] = { npc = "Apothecary Lydon", zone = "Hillsbrad Foothills", x = 61.4, y = 19.1,
                            note = "Consult Master Gadrin: ve a Sen'jin" },
             },
             objectives = {

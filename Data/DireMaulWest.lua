@@ -3,7 +3,8 @@
 -- Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever.
--- - `level` es el nivel requerido de la wiki.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Elven Legends: Warcraft Tavern habla de Kariel Winthalus, pero Wowhead Forever y la
 --   wiki dicen Telmius Dreamseeker (sus restos junto a Lydros). Se usa Telmius.
 -- - Los libros de clase, las misiones de herrería, la cadena de Falrin y Quel'Serrar (2)
@@ -38,7 +39,7 @@ ns.RegisterDungeon{
         {
             id = 7461,
             title = "The Madness Within",
-            level = 56,
+            level = 60,
             giver = { npc = "Shen'dralar Ancient", zone = IN },
             chain = { 7461, 7877 },
             objectives = {
@@ -52,7 +53,7 @@ ns.RegisterDungeon{
         {
             id = 7877,
             title = "The Treasure of the Shen'dralar",
-            level = 56,
+            level = 60,
             giver = { npc = "Shen'dralar Ancient", zone = IN },
             prereq = { 7461 },
             chain = { 7461, 7877 },
@@ -65,7 +66,7 @@ ns.RegisterDungeon{
         {
             id = 7484,
             title = "Libram of Focus",
-            level = 57,
+            level = 60,
             giver = { npc = "Lorekeeper Lydros", zone = IN },
             objectives = {
                 { text = "Libram de Concentración", where = "inside", hint = "Perdido en esta ala" },
@@ -80,7 +81,7 @@ ns.RegisterDungeon{
         {
             id = 7483,
             title = "Libram of Rapidity",
-            level = 57,
+            level = 60,
             giver = { npc = "Lorekeeper Lydros", zone = IN },
             objectives = {
                 { text = "Libram de Rapidez", where = "elsewhere", hint = "Perdido en La Masacre: Este" },
@@ -94,7 +95,7 @@ ns.RegisterDungeon{
         {
             id = 7485,
             title = "Libram of Protection",
-            level = 57,
+            level = 60,
             giver = { npc = "Lorekeeper Lydros", zone = IN },
             objectives = {
                 { text = "Libram de Protección", where = "elsewhere", hint = "Perdido en La Masacre: Norte" },
@@ -109,6 +110,7 @@ ns.RegisterDungeon{
             id = 7507,
             title = "Nostro's Compendium",
             level = 60,
+            classes = { "PALADIN", "WARRIOR" },
             startsFrom = { item = "Compendio de Nostro sobre cazar dragones", zone = IN },
             turnIn = { npc = "Lorekeeper Lydros", zone = IN },
             objectives = {
@@ -123,9 +125,9 @@ ns.RegisterDungeon{
         {
             id = 7482,
             title = "Elven Legends",
-            level = 54,
+            level = 60,
             faction = "Alliance",
-            giver = { npc = "Scholar Runethorn", zone = "Feralas" },
+            giver = { npc = "Scholar Runethorn", zone = "Feralas", x = 31.7, y = 43.5 },
             objectives = {
                 { text = "Encontrar a Telmius Dreamseeker", where = "inside",
                   hint = "Sus restos están junto a Lorekeeper Lydros, en el Ateneo; elige \"Llorar la gran pérdida\"" },
@@ -139,9 +141,9 @@ ns.RegisterDungeon{
         {
             id = 7481,
             title = "Elven Legends",
-            level = 54,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Sage Korolusk", zone = "Feralas" },
+            giver = { npc = "Sage Korolusk", zone = "Feralas", x = 74.4, y = 44.0 },
             objectives = {
                 { text = "Encontrar a Telmius Dreamseeker", where = "inside",
                   hint = "Sus restos están junto a Lorekeeper Lydros, en el Ateneo; elige \"Llorar la gran pérdida\"" },

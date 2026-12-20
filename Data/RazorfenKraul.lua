@@ -3,9 +3,9 @@
 -- forever.warcraftdb.com) y Method (wow-forever/dungeons/razorfen-kraul; IDs iguales,
 -- no trae las dos misiones de guerrero). Warcraft Tavern dice que en Forever la
 -- dungeon casi no cambió respecto a Classic, salvo botín y recompensas.
--- - `level` es el nivel REQUERIDO; ninguna fuente da el nivel de la misión.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Entrada: (45.5, 89.6) en el mapa 1413, comprobada en el juego.
--- - Las fuentes no dan coordenadas de ningún NPC.
 --
 -- Jefes (el orden cambia según la fuente): Roogug, Aggem Thorncurse, Death Speaker
 -- Jargba, Overlord Ramtusk, Agathelos the Raging y Charlga Razorflank (la última, en
@@ -27,7 +27,7 @@ ns.RegisterDungeon{
         {
             id = 1221,
             title = "Blueleaf Tubers",
-            level = 20,
+            level = 26,
             giver = { npc = "Mebok Mizzyrix", zone = "The Barrens", x = 62.4, y = 37.6 },
             objectives = {
                 { text = "6 Tubérculos de hoja azul", where = "inside",
@@ -40,7 +40,7 @@ ns.RegisterDungeon{
         {
             id = 1144,
             title = "Willix the Importer",
-            level = 22,
+            level = 30,
             giver = { npc = "Willix the Importer", zone = "Zahúrda Rajacieno" },
             objectives = {
                 { text = "Escoltar a Willix hasta la salida", where = "inside",
@@ -57,10 +57,10 @@ ns.RegisterDungeon{
         {
             id = 1142,
             title = "Mortality Wanes",
-            level = 25,
+            level = 30,
             faction = "Alliance",
             giver = { npc = "Heralath Fallowbrook", zone = "Zahúrda Rajacieno" },
-            turnIn = { npc = "Treshala Fallowbrook", zone = "Darnassus" },
+            turnIn = { npc = "Treshala Fallowbrook", zone = "Darnassus", x = 69.5, y = 67.8 },
             objectives = {
                 { text = "Colgante de Treshala", where = "inside",
                   hint = "Puede soltarlo cualquier jabaespín de la dungeon" },
@@ -74,27 +74,27 @@ ns.RegisterDungeon{
         {
             id = 1101,
             title = "The Crone of the Kraul",
-            level = 29,
+            level = 34,
             faction = "Alliance",
-            giver = { npc = "Falfindel Waywarder", zone = "Feralas" },
+            giver = { npc = "Falfindel Waywarder", zone = "Feralas", x = 89.6, y = 46.6 },
             prereq = { 1100 },
             chain = { 1100, 1101 },
             chainSteps = {
-                [1100] = { note = "Lonebrow's Journal: empieza con el Diario de Henrig Lonebrow, junto a un enano muerto al pie del Gran Elevador" },
+                [1100] = { item = "Diario de Henrig Lonebrow", zone = "Thousand Needles", x = 31.3, y = 28.1,
+                           note = "Lonebrow's Journal: empieza con el Diario de Henrig Lonebrow, junto a un enano muerto al pie del Gran Elevador" },
             },
             objectives = {
                 { text = "Medallón de Razorflank", where = "inside",
                   hint = "Lo suelta Charlga Razorflank, la última jefa" },
             },
-            summary = "Falfindel está en Thalanaar (Feralas, en la frontera con Las Mil Agujas); "
-                .. "Method dice Las Tierras Bajas Salvajes. El diario está en Las Mil Agujas "
-                .. "según Warcraft Tavern (Method dice Sierra Espolón). No se puede compartir.",
+            summary = "Falfindel está en Thalanaar (Feralas, en la frontera con Las Mil Agujas). "
+                .. "No se puede compartir.",
             verified = false,
         },
         {
             id = 1701,
             title = "Fire Hardened Mail",
-            level = 20,
+            level = 28,
             faction = "Alliance",
             classes = { "WARRIOR" },
             giver = { npc = "Furen Longbeard", zone = "Stormwind", x = 64.6, y = 37.2 },
@@ -118,7 +118,7 @@ ns.RegisterDungeon{
         {
             id = 1109,
             title = "Going, Going, Guano!",
-            level = 30,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4 },
             objectives = {
@@ -133,9 +133,9 @@ ns.RegisterDungeon{
         {
             id = 1102,
             title = "A Vengeful Fate",
-            level = 29,
+            level = 34,
             faction = "Horde",
-            giver = { npc = "Auld Stonespire", zone = "Thunder Bluff" },
+            giver = { npc = "Auld Stonespire", zone = "Thunder Bluff", x = 36.0, y = 59.9 },
             objectives = {
                 { text = "Corazón de Razorflank", where = "inside",
                   hint = "Lo suelta Charlga Razorflank, la última jefa" },
@@ -146,10 +146,10 @@ ns.RegisterDungeon{
         {
             id = 6522,
             title = "An Unholy Alliance",
-            level = 28,
+            level = 36,
             faction = "Horde",
             startsFrom = { item = "Pergamino pequeño", zone = "Zahúrda Rajacieno" },
-            turnIn = { npc = "Varimathras", zone = "Undercity" },
+            turnIn = { npc = "Varimathras", zone = "Undercity", x = 56.3, y = 92.2 },
             objectives = {
                 { text = "Llevar el pergamino a Varimathras", where = "elsewhere",
                   hint = "En la sala de Sylvanas, Entrañas" },
@@ -163,10 +163,10 @@ ns.RegisterDungeon{
         {
             id = 1838,
             title = "Brutal Armor",
-            level = 20,
+            level = 30,
             faction = "Horde",
             classes = { "WARRIOR" },
-            giver = { npc = "Thun'grim Firegaze", zone = "The Barrens" },
+            giver = { npc = "Thun'grim Firegaze", zone = "The Barrens", x = 57.2, y = 30.3 },
             objectives = {
                 { text = "Vial de flogisto", where = "inside", hint = "Lo suelta Roogug, el primer jefe" },
                 { text = "10 Barras de hierro", where = "elsewhere", hint = "Minería o casa de subastas" },

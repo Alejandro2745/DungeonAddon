@@ -2,8 +2,8 @@
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (kroldok-stronghold-quests y
 -- kroldok-stronghold; IDs de forever.warcraftdb.com), Method y warcraft.wiki.gg (la
 -- página de la dungeon y la de cada misión).
--- - `level` es el nivel REQUERIDO; si no se conoce, el de la misión (Vengeance of
---   the Highborne).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Coordenadas de la wiki o Warcraft Tavern. Las de Krom'rosh, Kreza y Tran'gul de
 --   Warcraft Tavern salen de una parte de la guía que no se leyó textual.
 -- - Riverglades (Claros del Río) es una zona nueva de Forever: mapa 2548.
@@ -32,10 +32,13 @@ ns.RegisterDungeon{
         {
             id = 94982,
             title = "Eye of Mugg",
-            level = 40,
+            level = 45,
             faction = "Alliance",
             giver = { npc = "Demar Brant", zone = "Riverglades", x = 66.6, y = 81.0 },
             prereq = { 94891 },
+            chainSteps = {
+                [94891] = { npc = "Sergeant Riftan", zone = "Riverglades", x = 30.7, y = 49.1, note = "News to Farholde" },
+            },
             objectives = {
                 { text = "Ojo de Mugg", where = "inside", hint = "Lo suelta Overlord Mugg, el último jefe" },
             },
@@ -46,10 +49,15 @@ ns.RegisterDungeon{
         {
             id = 94984,
             title = "Tome of Twilight",
-            level = 39,
+            level = 44,
             faction = "Alliance",
             giver = { npc = "Ashe Amberhall", zone = "Riverglades", x = 66.6, y = 81.0 },
             prereq = { 94877, 94879, 94881 },
+            chainSteps = {
+                [94877] = { npc = "Demar Brant", zone = "Riverglades", x = 66.7, y = 81.0, note = "Saving Sunnyglade" },
+                [94879] = { npc = "Ashe Amberhall", zone = "Riverglades", x = 66.8, y = 81.1, note = "Scraps of Knowledge" },
+                [94881] = { npc = "Ashe Amberhall", zone = "Riverglades", x = 66.8, y = 81.1, note = "Curious Trinkets" },
+            },
             objectives = {
                 { text = "Tomo del Crepúsculo", where = "inside", hint = "Lo suelta Nar'gurk, el cuarto jefe" },
             },
@@ -61,10 +69,13 @@ ns.RegisterDungeon{
         {
             id = 94983,
             title = "Twilight Mementos",
-            level = 38,
+            level = 42,
             faction = "Alliance",
             giver = { npc = "Sergeant Riftan", zone = "Riverglades", x = 29.8, y = 48.7 },
             prereq = { 94890 },
+            chainSteps = {
+                [94890] = { npc = "Sergeant Riftan", zone = "Riverglades", x = 30.7, y = 49.1, note = "Bring Me His Head" },
+            },
             objectives = {
                 { text = "8 Brazaletes del Crepúsculo", where = "inside",
                   hint = "Los sueltan los cultistas del Martillo Crepuscular" },
@@ -77,7 +88,7 @@ ns.RegisterDungeon{
         {
             id = 96771,
             title = "Vengeance of the Highborne",
-            level = 37,
+            level = 45,
             faction = "Alliance",
             giver = { npc = "Ranath Nightstride", zone = "Dalaran", x = 17.9, y = 65.9 },
             objectives = {
@@ -90,7 +101,7 @@ ns.RegisterDungeon{
         {
             id = 94980,
             title = "Krol'dok Moulding",
-            level = 38,
+            level = 41,
             faction = "Alliance",
             startsFrom = { item = "Molde de Krol'dok", zone = "Bastión de Krol'dok" },
             turnIn = { npc = "Alphonse Dumas", zone = "Riverglades", x = 64.4, y = 82.0 },
@@ -106,7 +117,7 @@ ns.RegisterDungeon{
         {
             id = 94981,
             title = "Key Ingredients",
-            level = 38,
+            level = 41,
             faction = "Alliance",
             giver = { npc = "Alphonse Dumas", zone = "Riverglades", x = 64.4, y = 82.0 },
             prereq = { 94980 },
@@ -124,10 +135,13 @@ ns.RegisterDungeon{
         {
             id = 94968,
             title = "Eye of Mugg",
-            level = 40,
+            level = 45,
             faction = "Horde",
             giver = { npc = "Krom'rosh", zone = "Riverglades", x = 59.4, y = 45.6 },
             prereq = { 95278 },
+            chainSteps = {
+                [95278] = { npc = "Da'grosh", zone = "Riverglades", x = 33.5, y = 37.9, note = "It Is Time, Brother..." },
+            },
             objectives = {
                 { text = "Ojo de Mugg", where = "inside", hint = "Lo suelta Overlord Mugg, el último jefe" },
             },
@@ -138,10 +152,13 @@ ns.RegisterDungeon{
         {
             id = 94972,
             title = "Tome of Twilight",
-            level = 39,
+            level = 44,
             faction = "Horde",
             giver = { npc = "Tran'gul", zone = "Riverglades", x = 59.5, y = 44.0 },
             prereq = { 95278 },
+            chainSteps = {
+                [95278] = { npc = "Da'grosh", zone = "Riverglades", x = 33.5, y = 37.9, note = "It Is Time, Brother..." },
+            },
             objectives = {
                 { text = "Tomo del Crepúsculo", where = "inside", hint = "Lo suelta Nar'gurk, el cuarto jefe" },
             },
@@ -152,10 +169,13 @@ ns.RegisterDungeon{
         {
             id = 94975,
             title = "A Token of Vengeance",
-            level = 38,
+            level = 42,
             faction = "Horde",
-            giver = { npc = "Da'grosh", zone = "Bastión de Krol'dok", where = "outside" },
+            giver = { npc = "Da'grosh", zone = "Riverglades", x = 33.5, y = 37.9, where = "outside" },
             prereq = { 94768 },
+            chainSteps = {
+                [94768] = { npc = "Da'grosh", zone = "Riverglades", x = 33.5, y = 37.9, note = "Bring Me His Head" },
+            },
             objectives = {
                 { text = "15 Orejas de cultista", where = "inside",
                   hint = "Las sueltan los cultistas del Martillo Crepuscular" },
@@ -168,7 +188,7 @@ ns.RegisterDungeon{
         {
             id = 94973,
             title = "Krol'dok Moulding",
-            level = 38,
+            level = 41,
             faction = "Horde",
             startsFrom = { item = "Molde de Krol'dok", zone = "Bastión de Krol'dok" },
             turnIn = { npc = "Kreza Darkthorn", zone = "Riverglades", x = 59.8, y = 46.0 },
@@ -184,7 +204,7 @@ ns.RegisterDungeon{
         {
             id = 94974,
             title = "Key Ingredients",
-            level = 38,
+            level = 41,
             faction = "Horde",
             giver = { npc = "Kreza Darkthorn", zone = "Riverglades", x = 59.8, y = 46.0 },
             prereq = { 94973 },

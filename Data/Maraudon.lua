@@ -26,7 +26,7 @@ ns.RegisterDungeon{
         {
             id = 7028,
             title = "Twisted Evils",
-            level = 41,
+            level = 47,
             giver = { npc = "Willow", zone = "Desolace", x = 62.0, y = 40.0 },
             objectives = {
                 { text = "25 Tallas de cristal theradriano", where = "both",
@@ -39,7 +39,7 @@ ns.RegisterDungeon{
         {
             id = 7067,
             title = "The Pariah's Instructions",
-            level = 39,
+            level = 48,
             giver = { npc = "Centauro Paria", zone = "Desolace", x = 45.0, y = 86.0 },
             objectives = {
                 { text = "Amuleto de los espíritus", where = "outside",
@@ -59,8 +59,8 @@ ns.RegisterDungeon{
         {
             id = 7044,
             title = "Legends of Maraudon",
-            level = 41,
-            giver = { npc = "Cavindra", zone = "Maraudon", where = "outside" },
+            level = 49,
+            giver = { npc = "Cavindra", zone = "Desolace", x = 31.9, y = 63.8, where = "outside" },
             turnIn = { npc = "Celebras el Redimido", zone = "Maraudon" },
             chain = { 7044, 7046 },
             objectives = {
@@ -79,7 +79,7 @@ ns.RegisterDungeon{
         {
             id = 7046,
             title = "The Scepter of Celebras",
-            level = 41,
+            level = 49,
             giver = { npc = "Celebras el Redimido", zone = "Maraudon" },
             prereq = { 7044 },
             chain = { 7044, 7046 },
@@ -95,7 +95,7 @@ ns.RegisterDungeon{
         {
             id = 7066,
             title = "Seed of Life",
-            level = 39,
+            level = 51,
             giver = { npc = "Espíritu de Zaetar", zone = "Maraudon" },
             turnIn = { npc = "Keeper Remulos", zone = "Moonglade", x = 36.2, y = 41.8 },
             objectives = {
@@ -110,9 +110,12 @@ ns.RegisterDungeon{
         {
             id = 93404,
             title = "Rot and Regret",
-            level = 35,
-            giver = { npc = "Woodwyrd", zone = "Feralas" },
+            level = 49,
+            giver = { npc = "Woodwyrd", zone = "Shen'dralas", x = 69.7, y = 71.8 },
             prereq = { 93594 },
+            chainSteps = {
+                [93594] = { npc = "Mithera", zone = "Shen'dralas", x = 53.3, y = 76.0, note = "Word of the Woods" },
+            },
             objectives = {
                 { text = "Vial de agua de Earth Song", where = "inside",
                   hint = "Se llena en un géiser cerca de la pelea con Rotgrip" },
@@ -128,9 +131,9 @@ ns.RegisterDungeon{
         {
             id = 7070,
             title = "Shadowshard Fragments",
-            level = 38,
+            level = 42,
             faction = "Alliance",
-            giver = { npc = "Archmage Tervosh", zone = "Dustwallow Marsh" },
+            giver = { npc = "Archmage Tervosh", zone = "Dustwallow Marsh", x = 66.4, y = 49.3 },
             objectives = {
                 { text = "10 Fragmentos sombríos", where = "outside",
                   hint = "Los sueltan los Retumbadores y Machacadores de fragmento sombrío (élite), justo afuera de la entrada" },
@@ -142,9 +145,9 @@ ns.RegisterDungeon{
         {
             id = 7041,
             title = "Vyletongue Corruption",
-            level = 41,
+            level = 47,
             faction = "Alliance",
-            giver = { npc = "Talendria", zone = "Desolace" },
+            giver = { npc = "Talendria", zone = "Desolace", x = 68.5, y = 8.9 },
             objectives = {
                 { text = "Llenar el vial cerúleo", where = "outside",
                   hint = "En un estanque de cristales naranjas, camino de la derecha donde se divide la cueva, antes del portal naranja" },
@@ -159,9 +162,9 @@ ns.RegisterDungeon{
         {
             id = 7065,
             title = "Corruption of Earth and Seed",
-            level = 45,
+            level = 51,
             faction = "Alliance",
-            giver = { npc = "Keeper Marandis", zone = "Desolace" },
+            giver = { npc = "Keeper Marandis", zone = "Desolace", x = 63.8, y = 10.7 },
             objectives = {
                 { text = "Matar a la Princesa Theradras", where = "inside",
                   hint = "Último jefe, en Earth Song Falls" },
@@ -175,9 +178,9 @@ ns.RegisterDungeon{
         {
             id = 7068,
             title = "Shadowshard Fragments",
-            level = 38,
+            level = 42,
             faction = "Horde",
-            giver = { npc = "Uthel'nay", zone = "Orgrimmar" },
+            giver = { npc = "Uthel'nay", zone = "Orgrimmar", x = 39.2, y = 86.3 },
             objectives = {
                 { text = "10 Fragmentos sombríos", where = "outside",
                   hint = "Los sueltan los Retumbadores y Machacadores de fragmento sombrío (élite), justo afuera de la entrada" },
@@ -189,9 +192,9 @@ ns.RegisterDungeon{
         {
             id = 7029,
             title = "Vyletongue Corruption",
-            level = 41,
+            level = 47,
             faction = "Horde",
-            giver = { npc = "Vark Battlescar", zone = "Desolace" },
+            giver = { npc = "Vark Battlescar", zone = "Desolace", x = 23.2, y = 70.3 },
             objectives = {
                 { text = "Llenar el vial cerúleo", where = "outside",
                   hint = "En un estanque de cristales naranjas, camino de la derecha donde se divide la cueva, antes del portal naranja" },
@@ -206,9 +209,9 @@ ns.RegisterDungeon{
         {
             id = 7064,
             title = "Corruption of Earth and Seed",
-            level = 45,
+            level = 51,
             faction = "Horde",
-            giver = { npc = "Selendra", zone = "Desolace" },
+            giver = { npc = "Selendra", zone = "Desolace", x = 26.9, y = 77.7 },
             objectives = {
                 { text = "Matar a la Princesa Theradras", where = "inside",
                   hint = "Último jefe, en Earth Song Falls" },
@@ -220,9 +223,9 @@ ns.RegisterDungeon{
         {
             id = 96776,
             title = "An'she's Radiance",
-            level = 43,
+            level = 51,
             faction = "Horde",
-            giver = { npc = "Olana Brighthoof", zone = "Mulgore" },
+            giver = { npc = "Olana Brighthoof", zone = "Mulgore", x = 32.6, y = 24.2 },
             objectives = {
                 { text = "Resplandor de An'she", where = "inside",
                   hint = "En el Fragmento de luz pura (un objeto, no lo suelta nadie), detrás de Landslide" },

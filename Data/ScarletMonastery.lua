@@ -2,9 +2,9 @@
 -- Fuentes de Forever: Warcraft Tavern (scarlet-monastery-quests y scarlet-monastery;
 -- IDs de forever.warcraftdb.com) y Method (una página por ala). Warcraft Tavern dice
 -- que las misiones son casi las mismas de Classic, salvo botín y recompensas.
--- - `level` es el nivel REQUERIDO de Warcraft Tavern.
--- - Entrada general (82.6, 32.6), comprobada en el juego. Ninguna fuente da coordenadas
---   de los NPCs.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Entrada general (82.6, 32.6), comprobada en el juego.
 -- - No se agregaron A Brother In Need (paladín, 79946) ni The Eye of Bhossca (pícaro,
 --   78676): solo Method las menciona y no da sus objetivos.
 --
@@ -43,7 +43,7 @@ ns.RegisterDungeon{
         {
             id = 1050,
             title = "Mythology of the Titans",
-            level = 28,
+            level = 38,
             faction = "Alliance",
             giver = { npc = "Librarian Mae Paledust", zone = "Ironforge", x = 74.9, y = 12.5 },
             objectives = {
@@ -56,9 +56,9 @@ ns.RegisterDungeon{
         {
             id = 96800,
             title = "Past Due",
-            level = 30,
+            level = 38,
             faction = "Alliance",
-            giver = { npc = "Magus Olvek", zone = "Dalaran" },
+            giver = { npc = "Magus Olvek", zone = "Dalaran", x = 9.5, y = 62.2 },
             objectives = {
                 { text = "La magia perdida de los maestros rúnicos", where = "inside",
                   hint = "Biblioteca (puerta de más a la derecha): la suelta Arcanist Doan, el último jefe" },
@@ -69,10 +69,13 @@ ns.RegisterDungeon{
         {
             id = 1053,
             title = "In the Name of the Light",
-            level = 34,
+            level = 40,
             faction = "Alliance",
-            giver = { npc = "Raleigh the Devout", zone = "Hillsbrad Foothills" },
+            giver = { npc = "Raleigh the Devout", zone = "Hillsbrad Foothills", x = 51.5, y = 58.4 },
             prereq = { 6141 },
+            chainSteps = {
+                [6141] = { npc = "Brother Crowley", zone = "Stormwind", x = 52.6, y = 43.2, note = "Brother Anton (opcional): ve con él a Desolace" },
+            },
             objectives = THREE_WINGS,
             summary = "Raleigh está en la posada de Costasur. Antes: Brother Anton, que da "
                 .. "Brother Crowley en la Catedral de la Luz (Stormwind): matar 30 Asoladores "
@@ -86,10 +89,10 @@ ns.RegisterDungeon{
         {
             id = 1051,
             title = "Vorrel's Revenge",
-            level = 25,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Vorrel Sengutz", zone = "Monasterio Escarlata" },
-            turnIn = { npc = "Monika Sengutz", zone = "Hillsbrad Foothills" },
+            turnIn = { npc = "Monika Sengutz", zone = "Hillsbrad Foothills", x = 62.7, y = 18.9 },
             objectives = {
                 { text = "Anillo de bodas de Vorrel", where = "elsewhere",
                   hint = "Lo tiene Nancy Vishas (élite), en una casita de la Costa Brumosa, Montañas de Alterac" },
@@ -102,9 +105,9 @@ ns.RegisterDungeon{
         {
             id = 1048,
             title = "Into the Scarlet Monastery",
-            level = 33,
+            level = 42,
             faction = "Horde",
-            giver = { npc = "Varimathras", zone = "Undercity" },
+            giver = { npc = "Varimathras", zone = "Undercity", x = 56.3, y = 92.2 },
             objectives = THREE_WINGS,
             summary = "Varimathras está en la sala de Sylvanas (Barrio Real de Entrañas). "
                 .. "Toca tres alas. Se puede compartir.",
@@ -113,7 +116,7 @@ ns.RegisterDungeon{
         {
             id = 1113,
             title = "Hearts of Zeal",
-            level = 30,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Master Apothecary Faranell", zone = "Undercity", x = 48.4, y = 69.4 },
             prereq = { 1109 },
@@ -128,9 +131,9 @@ ns.RegisterDungeon{
         {
             id = 1049,
             title = "Compendium of the Fallen",
-            level = 28,
+            level = 38,
             faction = "Horde",
-            giver = { npc = "Sage Truthseeker", zone = "Thunder Bluff" },
+            giver = { npc = "Sage Truthseeker", zone = "Thunder Bluff", x = 34.4, y = 46.9 },
             objectives = {
                 { text = "Compendio de los Caídos", where = "inside",
                   hint = "Biblioteca (puerta de más a la derecha): en una estantería del cuarto de la esquina, entre los dos últimos pasillos" },
@@ -142,10 +145,13 @@ ns.RegisterDungeon{
         {
             id = 1160,
             title = "Test of Lore",
-            level = 25,
+            level = 36,
             faction = "Horde",
-            giver = { npc = "Parqual Fintallas", zone = "Undercity" },
+            giver = { npc = "Parqual Fintallas", zone = "Undercity", x = 57.8, y = 65.4 },
             prereq = { 1149 },
+            chainSteps = {
+                [1149] = { npc = "Dorn Plainstalker", zone = "Thousand Needles", x = 54.0, y = 41.5, note = "Test of Faith" },
+            },
             objectives = {
                 { text = "Los inicios de la amenaza no-muerta", where = "inside",
                   hint = "Biblioteca (puerta de más a la derecha): en una mesa de un cuarto pequeño junto al pasillo de alfombra roja, pasando el patio" },
@@ -162,10 +168,10 @@ ns.RegisterDungeon{
         {
             id = 1951,
             title = "Rituals of Power",
-            level = 30,
+            level = 40,
             classes = { "MAGE" },
-            giver = { npc = "Magus Tirth", zone = "Thousand Needles" },
-            turnIn = { npc = "Tabetha", zone = "Dustwallow Marsh" },
+            giver = { npc = "Magus Tirth", zone = "Thousand Needles", x = 78.3, y = 75.7 },
+            turnIn = { npc = "Tabetha", zone = "Dustwallow Marsh", x = 46.1, y = 57.1 },
             objectives = {
                 { text = "Rituales de poder", where = "inside",
                   hint = "Biblioteca (puerta de más a la derecha): al entrar al último pasillo, cerca del Compendio" },

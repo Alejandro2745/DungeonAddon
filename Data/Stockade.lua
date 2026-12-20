@@ -3,9 +3,9 @@
 -- forever.warcraftdb.com) y Method (IDs iguales). Warcraft Tavern dice que las
 -- misiones no cambiaron respecto a Classic, salvo las recompensas.
 -- - Solo hay misiones de Alianza.
--- - `level` es el nivel REQUERIDO de Warcraft Tavern; Method da otro en dos.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Entrada: (51, 68), comprobada en el juego (Warcraft Tavern daba 42, 58).
---   Ninguna fuente da coordenadas de NPCs.
 --
 -- Jefes: Targorr the Dread al principio; por el pasillo izquierdo Dextren Ward (y el
 -- raro Bruegal Ironknuckle); por el derecho Kam Deepfury y Hamhock; Bazil Thredd al
@@ -27,7 +27,7 @@ ns.RegisterDungeon{
         {
             id = 387,
             title = "Quell The Uprising",
-            level = 22,
+            level = 26,
             faction = "Alliance",
             giver = { npc = "Warden Thelwater", zone = "Las Mazmorras de Ventormenta", where = "outside" },
             objectives = {
@@ -42,7 +42,7 @@ ns.RegisterDungeon{
         {
             id = 388,
             title = "The Color of Blood",
-            level = 22,
+            level = 26,
             faction = "Alliance",
             giver = { npc = "Nikova Raskol", zone = "Stormwind", x = 73.2, y = 55.4 },
             objectives = {
@@ -55,9 +55,9 @@ ns.RegisterDungeon{
         {
             id = 386,
             title = "What Comes Around...",
-            level = 22,
+            level = 25,
             faction = "Alliance",
-            giver = { npc = "Guard Berton", zone = "Redridge" },
+            giver = { npc = "Guard Berton", zone = "Redridge", x = 21.2, y = 46.6 },
             objectives = {
                 { text = "Cabeza de Targorr", where = "inside", hint = "La suelta Targorr the Dread, al principio" },
             },
@@ -67,9 +67,9 @@ ns.RegisterDungeon{
         {
             id = 377,
             title = "Crime and Punishment",
-            level = 22,
+            level = 26,
             faction = "Alliance",
-            giver = { npc = "Councilman Millstipe", zone = "Duskwood" },
+            giver = { npc = "Councilman Millstipe", zone = "Duskwood", x = 71.9, y = 47.8 },
             objectives = {
                 { text = "Mano de Dextren Ward", where = "inside",
                   hint = "La suelta Dextren Ward, al fondo del pasillo izquierdo" },
@@ -80,13 +80,13 @@ ns.RegisterDungeon{
         {
             id = 378,
             title = "The Fury Runs Deep",
-            level = 25,
+            level = 27,
             faction = "Alliance",
-            giver = { npc = "Motley Garmason", zone = "Wetlands" },
+            giver = { npc = "Motley Garmason", zone = "Wetlands", x = 49.7, y = 18.2 },
             prereq = { 303 },
             chain = { 303, 378 },
             chainSteps = {
-                [303] = { npc = "Motley Garmason", zone = "Wetlands", note = "The Dark Iron War, en Dun Modr" },
+                [303] = { npc = "Motley Garmason", zone = "Wetlands", x = 49.7, y = 18.2, note = "The Dark Iron War, en Dun Modr" },
             },
             objectives = {
                 { text = "Cabeza de Deepfury", where = "inside",
@@ -99,7 +99,7 @@ ns.RegisterDungeon{
         {
             id = 391,
             title = "The Stockade Riots",
-            level = 16,
+            level = 29,
             faction = "Alliance",
             giver = { npc = "Warden Thelwater", zone = "Las Mazmorras de Ventormenta", where = "outside" },
             prereq = { 389 },

@@ -2,12 +2,13 @@
 -- Fuentes de Forever: Warcraft Tavern (shadowfang-keep-quests y shadowfang-keep; IDs
 -- de forever.warcraftdb.com) y Method. Warcraft Tavern dice que las misiones son las
 -- de Classic salvo recompensas, más una de pícaro que viene de Season of Discovery.
--- - `level` es el nivel REQUERIDO; ninguna fuente da el nivel de la misión.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - La Alianza no tiene misiones propias aquí.
 -- - Las dos de paladín (The Test of Righteousness y A Moon-Kissed Blade) están en
 --   Data/Deadmines.lua: piden piezas de varias dungeons y una misión solo puede estar
 --   en una. Sus pistas dicen qué se saca de aquí.
--- - Entrada: coordenadas de Warcraft Tavern. Ninguna fuente da coordenadas de NPCs.
+-- - Entrada: coordenadas de Warcraft Tavern.
 --
 -- Jefes en orden: Rethilgore (abre la puerta del patio), Razorclaw the Butcher (se
 -- puede saltar subiendo desde el patio), Baron Silverlaine, Commander Springvale,
@@ -30,9 +31,9 @@ ns.RegisterDungeon{
         {
             id = 1098,
             title = "Deathstalkers in Shadowfang",
-            level = 18,
+            level = 25,
             faction = "Horde",
-            giver = { npc = "High Executor Hadrec", zone = "Silverpine Forest" },
+            giver = { npc = "High Executor Hadrec", zone = "Silverpine Forest", x = 43.4, y = 40.9 },
             turnIn = { npc = "Deathstalker Vincent", zone = "Castillo de Colmillo Oscuro" },
             objectives = {
                 { text = "Encontrar a Deathstalker Adamant", where = "inside",
@@ -47,7 +48,7 @@ ns.RegisterDungeon{
         {
             id = 1013,
             title = "The Book of Ur",
-            level = 16,
+            level = 26,
             faction = "Horde",
             giver = { npc = "Keeper Bel'dugur", zone = "Undercity", x = 53.7, y = 54.5 },
             objectives = {
@@ -60,9 +61,9 @@ ns.RegisterDungeon{
         {
             id = 1014,
             title = "Arugal Must Die",
-            level = 18,
+            level = 27,
             faction = "Horde",
-            giver = { npc = "Dalar Dawnweaver", zone = "Silverpine Forest" },
+            giver = { npc = "Dalar Dawnweaver", zone = "Silverpine Forest", x = 44.2, y = 39.8 },
             objectives = {
                 { text = "Cabeza de Arugal", where = "inside",
                   hint = "La suelta Archmage Arugal, el último jefe" },
@@ -76,9 +77,9 @@ ns.RegisterDungeon{
         {
             id = 1740,
             title = "The Orb of Soran'ruk",
-            level = 20,
+            level = 25,
             classes = { "WARLOCK" },
-            giver = { npc = "Doan Karhan", zone = "The Barrens" },
+            giver = { npc = "Doan Karhan", zone = "The Barrens", x = 49.3, y = 57.2 },
             objectives = {
                 { text = "Fragmento grande de Soran'ruk", where = "inside",
                   hint = "Lo sueltan los Shadowfang Darksoul (élite)" },
@@ -92,9 +93,9 @@ ns.RegisterDungeon{
         {
             id = 78261,
             title = "The Horn of Xelthos (Solo)",
-            level = 20,
+            level = 23,
             classes = { "ROGUE" },
-            giver = { npc = "Dead Drop", zone = "Silverpine Forest" },
+            giver = { npc = "Dead Drop", zone = "Silverpine Forest", x = 47.1, y = 71.0 },
             objectives = {
                 { text = "Cuerno de Xelthos", where = "inside",
                   hint = "Las fuentes no dicen quién lo suelta ni dónde está" },

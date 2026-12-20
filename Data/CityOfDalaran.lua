@@ -2,9 +2,10 @@
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (city-of-dalaran-quests y
 -- city-of-dalaran), Method y warcraft.wiki.gg (página de la dungeon y de cada misión).
 -- Los IDs coinciden en las tres.
--- - `level` es el nivel REQUERIDO de la wiki.
--- - Coordenadas de la wiki o Warcraft Tavern (difieren en décimas, salvo Andromath:
---   (48.9, 87.7) según Warcraft Tavern y (37.6, 81.6) según la wiki).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Coordenadas de la wiki o Warcraft Tavern (difieren en décimas);
+--   en Andromath se usa la de Warcraft Tavern, igual a la de QuestieDB.
 -- - Entrada: Warcraft Tavern da (69.3, 45.6) en el Bosque de Argénteos; la wiki da
 --   (8, 61) en las Montañas de Alterac. Es el mismo lugar visto en dos mapas.
 -- - Las misiones que solo llevan algo a otro NPC después (Shrewd Negotiations, Friend
@@ -40,9 +41,9 @@ ns.RegisterDungeon{
         {
             id = 92458,
             title = "Heart of Disruption",
-            level = 24,
+            level = 33,
             faction = "Alliance",
-            giver = { npc = "Image of Archmage Modera", zone = IN, where = "outside" },
+            giver = { npc = "Image of Archmage Modera", zone = "Silverpine Forest", x = 68.6, y = 45.1, where = "outside" },
             prereq = { 92432 },
             chain = { 92432, 92458 },
             chainSteps = {
@@ -61,10 +62,13 @@ ns.RegisterDungeon{
         {
             id = 92457,
             title = "Starving Arcane",
-            level = 24,
+            level = 33,
             faction = "Alliance",
-            giver = { npc = "Image of Archmage Modera", zone = IN, where = "outside" },
+            giver = { npc = "Image of Archmage Modera", zone = "Silverpine Forest", x = 68.6, y = 45.1, where = "outside" },
             prereq = { 92432 },
+            chainSteps = {
+                [92432] = { npc = "Emissary Jacques", zone = "Hillsbrad Foothills", x = 48.3, y = 60.0, note = "An Alarming Request" },
+            },
             objectives = {
                 { text = "8 Seeking Remnant", where = "inside", hint = "En las calles de la ciudad" },
                 { text = "8 Saturated Remnant", where = "inside", hint = "En las calles de la ciudad" },
@@ -77,7 +81,7 @@ ns.RegisterDungeon{
         {
             id = 92489,
             title = "Power Overwhelming",
-            level = 24,
+            level = 33,
             faction = "Alliance",
             giver = { npc = "High Sorcerer Andromath", zone = "Stormwind", x = 48.9, y = 87.7 },
             objectives = {
@@ -90,7 +94,7 @@ ns.RegisterDungeon{
         {
             id = 92456,
             title = "A Green Sample",
-            level = 24,
+            level = 33,
             faction = "Alliance",
             giver = { npc = "Shylamiir", zone = "Stormwind", x = 31.4, y = 63.0 },
             objectives = {
@@ -106,9 +110,9 @@ ns.RegisterDungeon{
         {
             id = 96984,
             title = "Heart of Disruption",
-            level = 24,
+            level = 33,
             faction = "Horde",
-            giver = { npc = "Image of Archmage Modera", zone = IN, where = "outside" },
+            giver = { npc = "Image of Archmage Modera", zone = "Silverpine Forest", x = 68.6, y = 45.1, where = "outside" },
             turnIn = { npc = "Magus Wordeen Voidglare", zone = "Hillsbrad Foothills", x = 61.6, y = 20.8 },
             prereq = { 92434 },
             chain = { 544, 93680, 545, 92434, 96984 },
@@ -118,7 +122,7 @@ ns.RegisterDungeon{
                 [93680] = { npc = "Magus Wordeen Voidglare", zone = "Hillsbrad Foothills", x = 61.6, y = 20.8,
                             note = "Key to the City: la Llave mugrienta, en un baúl del primer piso de la casa de Kegan (cuidado con Warden Belamoore)" },
                 [545] = { npc = "Magus Wordeen Voidglare", zone = "Hillsbrad Foothills", x = 61.6, y = 20.8,
-                          note = "Dalaran Patrols: 6 Dalaran Summoner y Esclavos elementales (12 según la wiki, 8 según Warcraft Tavern) en las ruinas de Dalaran" },
+                          note = "Dalaran Patrols: 6 Dalaran Summoner y 8 Esclavos elementales en las ruinas de Dalaran" },
                 [92434] = { npc = "Magus Wordeen Voidglare", zone = "Hillsbrad Foothills", x = 61.6, y = 20.8,
                             note = "Blood in the Streets: busca la entrada por el lago Lordamere y habla con Modera" },
             },
@@ -134,7 +138,7 @@ ns.RegisterDungeon{
         {
             id = 96986,
             title = "The Grave Knight",
-            level = 24,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Melisara", zone = "Hillsbrad Foothills", x = 62.6, y = 20.6 },
             objectives = {
@@ -147,7 +151,7 @@ ns.RegisterDungeon{
         {
             id = 96988,
             title = "Source of Power",
-            level = 24,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Doctor Martin Felben", zone = "Undercity", x = 46.6, y = 74.4 },
             objectives = {
@@ -160,7 +164,7 @@ ns.RegisterDungeon{
         {
             id = 96987,
             title = "Opportunistic Education",
-            level = 24,
+            level = 33,
             faction = "Horde",
             giver = { npc = "Rexxie Copperclutch", zone = IN },
             objectives = {

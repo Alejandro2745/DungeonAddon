@@ -3,7 +3,8 @@
 -- Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever.
--- - `level` es el nivel requerido. Ninguna fuente da coordenadas.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - No se agregó la cadena de Isalien (conjunto de mazmorra 0.5): la guía no da IDs.
 --
 -- Jefes: Pusillin (persecución; suelta la Llave creciente), Lethtendris (con Pimgib),
@@ -32,8 +33,8 @@ ns.RegisterDungeon{
         {
             id = 7441,
             title = "Pusillin and the Elder Azj'Tordin",
-            level = 54,
-            giver = { npc = "Azj'Tordin", zone = "Feralas" },
+            level = 58,
+            giver = { npc = "Azj'Tordin", zone = "Feralas", x = 76.9, y = 37.4 },
             objectives = {
                 { text = "Libro de encantamientos", where = "inside",
                   hint = "Habla con Pusillin cerca de la entrada y persíguelo; lo suelta junto con la Llave creciente" },
@@ -45,12 +46,12 @@ ns.RegisterDungeon{
         {
             id = 5526,
             title = "Shards of the Felvine",
-            level = 56,
-            giver = { npc = "Rabine Saturna", zone = "Moonglade" },
+            level = 60,
+            giver = { npc = "Rabine Saturna", zone = "Moonglade", x = 51.7, y = 45.1 },
             prereq = { 5527 },
             chain = { 5527, 5526 },
             chainSteps = {
-                [5527] = { npc = "Rabine Saturna", zone = "Moonglade",
+                [5527] = { npc = "Rabine Saturna", zone = "Moonglade", x = 51.7, y = 45.1,
                            note = "A Reliquary of Purity: búscalo en las ruinas de la Aldea Viento Sur (Silithus)" },
             },
             objectives = {
@@ -79,9 +80,9 @@ ns.RegisterDungeon{
         {
             id = 7488,
             title = "Lethtendris's Web",
-            level = 54,
+            level = 57,
             faction = "Alliance",
-            giver = { npc = "Latronicus Moonspear", zone = "Feralas" },
+            giver = { npc = "Latronicus Moonspear", zone = "Feralas", x = 30.4, y = 46.2 },
             prereq = { 7494 },
             chain = { 7494, 7488 },
             chainSteps = {
@@ -98,13 +99,13 @@ ns.RegisterDungeon{
         {
             id = 7489,
             title = "Lethtendris's Web",
-            level = 54,
+            level = 57,
             faction = "Horde",
-            giver = { npc = "Talo Thornhoof", zone = "Feralas" },
+            giver = { npc = "Talo Thornhoof", zone = "Feralas", x = 76.2, y = 43.8 },
             prereq = { 7492 },
             chain = { 7492, 7489 },
             chainSteps = {
-                [7492] = { npc = "Warcaller Gorlach", zone = "Orgrimmar", note = "Camp Mojache: ve al Campamento Mojache" },
+                [7492] = { npc = "Warcaller Gorlach", zone = "Orgrimmar", x = 37.7, y = 75.2, note = "Camp Mojache: ve al Campamento Mojache" },
             },
             objectives = {
                 { text = "Red de Lethtendris", where = "inside", hint = "La suelta Lethtendris" },

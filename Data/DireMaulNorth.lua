@@ -4,8 +4,8 @@
 -- Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever.
--- - `level` es el nivel requerido de Warcraft Tavern (la wiki da otro en The Gordok Ogre
---   Suit: requiere 56).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Repetibles que no van aparte: The Gordok Ogre Suit (5519) y Free Knot! (7429).
 -- - No se agregaron The Gordok Taste Test ni King of the Gordok: los IDs de la wiki dan
 --   404 en Wowhead Forever.
@@ -40,7 +40,7 @@ ns.RegisterDungeon{
         {
             id = 5518,
             title = "The Gordok Ogre Suit",
-            level = 54,
+            level = 60,
             giver = { npc = "Knot Thimblejack", zone = IN },
             objectives = {
                 { text = "4 Rollos de paño rúnico", where = "elsewhere", hint = "Sastrería o subasta" },
@@ -57,7 +57,7 @@ ns.RegisterDungeon{
         {
             id = 5525,
             title = "Free Knot!",
-            level = 57,
+            level = 60,
             giver = { npc = "Knot Thimblejack", zone = IN },
             objectives = {
                 { text = "Llave de grilletes Gordok", where = "inside", hint = "La sueltan los ogros, sobre todo los Gordok Bushwacker" },
@@ -69,7 +69,7 @@ ns.RegisterDungeon{
         {
             id = 1193,
             title = "A Broken Trap",
-            level = 56,
+            level = 60,
             startsFrom = { item = "Trampa rota (objeto)", zone = IN },
             objectives = {
                 { text = "Aceite de escarcha", where = "elsewhere", hint = "Alquimia o subasta" },
@@ -82,7 +82,7 @@ ns.RegisterDungeon{
         {
             id = 7703,
             title = "Unfinished Gordok Business",
-            level = 56,
+            level = 60,
             giver = { npc = "Captain Kromcrush", zone = IN },
             objectives = {
                 { text = "Guantelete de poder Gordok", where = "elsewhere",

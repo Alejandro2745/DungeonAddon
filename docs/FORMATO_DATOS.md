@@ -23,7 +23,7 @@ datos y avisa en el chat si falta algo.
 |--------------|---------|-------------|
 | `id`         | número  | ID de la misión en el juego (sirve para saber si ya la completaste) |
 | `title`      | texto   | Nombre de respaldo. Si el juego conoce la misión, se muestra el nombre en el idioma del cliente |
-| `level`      | número  | Nivel de la misión |
+| `level`      | número  | Nivel de la misión (no el nivel requerido para tomarla) |
 | `faction`    | texto   | `"Alliance"` o `"Horde"`. Sin campo = ambas |
 | `classes`    | lista   | Clases que pueden hacerla, en mayúsculas y en inglés (`"PALADIN"`). Sin campo = todas |
 | `giver`      | lugar   | NPC que la da |

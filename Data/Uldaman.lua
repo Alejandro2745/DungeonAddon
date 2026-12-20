@@ -2,11 +2,10 @@
 -- Fuentes de Forever: Warcraft Tavern (uldaman-quests y uldaman; IDs de
 -- forever.warcraftdb.com) y Method (IDs iguales). Warcraft Tavern dice que las
 -- misiones son casi las mismas de Classic, con algunas recompensas nuevas.
--- - `level` es el nivel REQUERIDO de Warcraft Tavern; Method da otros niveles en
---   algunas (se dice en el `summary`).
--- - Ninguna fuente da coordenadas de NPCs. Entrada principal: (43, 87) en el mapa de
---   Loch Modan, comprobada en el juego. La trasera (66, 43) es de Warcraft Tavern, sin
---   decir de qué mapa.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Entrada principal: (43, 87) en el mapa de Loch Modan, comprobada en el juego.
+--   La trasera (66, 43) es de Warcraft Tavern, sin decir de qué mapa.
 -- - No se agregó Power Stones (2418): solo Method la lista, sin objetivos, y se hace
 --   en las Tierras Inhóspitas.
 --
@@ -37,8 +36,8 @@ ns.RegisterDungeon{
         {
             id = 709,
             title = "Solution to Doom",
-            level = 30,
-            giver = { npc = "Theldurin the Lost", zone = "Badlands" },
+            level = 40,
+            giver = { npc = "Theldurin the Lost", zone = "Badlands", x = 51.2, y = 76.8 },
             objectives = {
                 { text = "Tablilla de Ryun'eh", where = "outside",
                   hint = "En el Cofre antiguo, en la excavación antes del portal" },
@@ -50,7 +49,7 @@ ns.RegisterDungeon{
         {
             id = 2278,
             title = "The Platinum Discs",
-            level = 40,
+            level = 47,
             startsFrom = { item = "Discos de Norgannon", zone = "Uldaman" },
             objectives = {
                 { text = "Activar los Discos de Norgannon", where = "inside",
@@ -65,7 +64,7 @@ ns.RegisterDungeon{
         {
             id = 2398,
             title = "The Lost Dwarves",
-            level = 35,
+            level = 40,
             faction = "Alliance",
             giver = { npc = "Prospector Stormpike", zone = "Ironforge", x = 74.6, y = 11.8 },
             turnIn = { npc = "Baelog", zone = "Uldaman" },
@@ -81,7 +80,7 @@ ns.RegisterDungeon{
         {
             id = 2240,
             title = "The Hidden Chamber",
-            level = 35,
+            level = 40,
             faction = "Alliance",
             giver = { npc = "Baelog", zone = "Uldaman" },
             turnIn = { npc = "Prospector Stormpike", zone = "Ironforge", x = 74.6, y = 11.8 },
@@ -99,7 +98,7 @@ ns.RegisterDungeon{
         {
             id = 2198,
             title = "The Shattered Necklace",
-            level = 37,
+            level = 41,
             faction = "Alliance",
             startsFrom = { item = "Collar destrozado", zone = "Uldaman", where = "both" },
             turnIn = { npc = "Talvash del Kissel", zone = "Ironforge", x = 36.4, y = 3.6 },
@@ -116,10 +115,13 @@ ns.RegisterDungeon{
         {
             id = 17,
             title = "Uldaman Reagent Run",
-            level = 36,
+            level = 42,
             faction = "Alliance",
-            giver = { npc = "Ghak Healtouch", zone = "Loch Modan" },
+            giver = { npc = "Ghak Healtouch", zone = "Loch Modan", x = 37.1, y = 49.4 },
             prereq = { 2500 },
+            chainSteps = {
+                [2500] = { npc = "Ghak Healtouch", zone = "Loch Modan", x = 37.1, y = 49.4, note = "Badlands Reagent Run" },
+            },
             objectives = {
                 { text = "12 Sombreros de hongo magenta", where = "inside",
                   hint = "Hongos en el suelo, dentro de Uldaman" },
@@ -131,7 +133,7 @@ ns.RegisterDungeon{
         {
             id = 1360,
             title = "Reclaimed Treasures",
-            level = 33,
+            level = 43,
             faction = "Alliance",
             giver = { npc = "Krom Stoutarm", zone = "Ironforge", x = 74.3, y = 9.5 },
             objectives = {
@@ -144,14 +146,15 @@ ns.RegisterDungeon{
         {
             id = 722,
             title = "Amulet of Secrets",
-            level = 35,
+            level = 40,
             faction = "Alliance",
-            giver = { npc = "Hammertoe Grez", zone = "Uldaman", where = "outside" },
+            giver = { npc = "Hammertoe Grez", zone = "Badlands", x = 37.9, y = 10.6, where = "outside" },
             prereq = { 721 },
             chain = { 720, 721, 722 },
             chainSteps = {
                 [720] = { note = "A Sign of Hope: empieza con un Mapa arrugado en la Excavación de Hammertoe (Tierras Inhóspitas)" },
-                [721] = { note = "Prospector Ryedol te manda con Hammertoe Grez" },
+                [721] = { npc = "Prospector Ryedol", zone = "Badlands", x = 53.4, y = 43.4,
+                           note = "Prospector Ryedol te manda con Hammertoe Grez" },
             },
             objectives = {
                 { text = "Amuleto de Hammertoe", where = "outside",
@@ -164,7 +167,7 @@ ns.RegisterDungeon{
         {
             id = 1139,
             title = "The Lost Tablets of Will",
-            level = 35,
+            level = 45,
             faction = "Alliance",
             giver = { npc = "Advisor Belgrum", zone = "Ironforge", x = 77.3, y = 9.8 },
             objectives = {
@@ -179,9 +182,9 @@ ns.RegisterDungeon{
         {
             id = 704,
             title = "Agmond's Fate",
-            level = 30,
+            level = 38,
             faction = "Alliance",
-            giver = { npc = "Prospector Ironband", zone = "Loch Modan" },
+            giver = { npc = "Prospector Ironband", zone = "Loch Modan", x = 65.9, y = 65.6 },
             objectives = {
                 { text = "4 Urnas de piedra talladas", where = "outside",
                   hint = "En la excavación justo antes del portal" },
@@ -196,10 +199,13 @@ ns.RegisterDungeon{
         {
             id = 2202,
             title = "Uldaman Reagent Run",
-            level = 36,
+            level = 42,
             faction = "Horde",
-            giver = { npc = "Jarkal Mossmeld", zone = "Badlands" },
+            giver = { npc = "Jarkal Mossmeld", zone = "Badlands", x = 2.4, y = 46.1 },
             prereq = { 2258 },
+            chainSteps = {
+                [2258] = { npc = "Jarkal Mossmeld", zone = "Badlands", x = 2.4, y = 46.1, note = "Badlands Reagent Run" },
+            },
             objectives = {
                 { text = "12 Sombreros de hongo magenta", where = "inside",
                   hint = "Hongos en el suelo, dentro de Uldaman" },
@@ -211,9 +217,9 @@ ns.RegisterDungeon{
         {
             id = 2342,
             title = "Reclaimed Treasures",
-            level = 33,
+            level = 43,
             faction = "Horde",
-            giver = { npc = "Patrick Garrett", zone = "Undercity" },
+            giver = { npc = "Patrick Garrett", zone = "Undercity", x = 62.3, y = 48.6 },
             objectives = {
                 { text = "Tesoro de la familia Garrett", where = "outside",
                   hint = "En el Cofre de la familia Garrett, en la excavación justo antes del portal" },
@@ -224,9 +230,9 @@ ns.RegisterDungeon{
         {
             id = 2283,
             title = "Necklace Recovery",
-            level = 37,
+            level = 41,
             faction = "Horde",
-            giver = { npc = "Dran Droffers", zone = "Orgrimmar" },
+            giver = { npc = "Dran Droffers", zone = "Orgrimmar", x = 59.5, y = 36.6 },
             objectives = {
                 { text = "Collar destrozado", where = "both",
                   hint = "Lo sueltan los enanos Shadowforge, afuera y adentro" },

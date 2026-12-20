@@ -1,8 +1,8 @@
 -- Sima Ígnea (Ragefire Chasm) - Orgrimmar. Solo Horda.
 -- Fuentes: Warcraft Tavern (ragefire-chasm-quests y ragefire-chasm), Method,
 -- warcraft.wiki.gg (Ragefire_Chasm_(Classic)) y Wowhead Forever (todos los IDs existen).
--- - `level` es el nivel requerido según Warcraft Tavern y Method (9); la wiki de Classic
---   da 15-16.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Hidden Enemies: el orden 5726 → 5727 → 5728 → 5729 → 5730 es el de Wowhead; Warcraft
 --   Tavern se salta el 5727. Las armas son del último paso (Wowhead), no del 5728.
 -- - Coordenadas: entrada y Neeru de Warcraft Tavern/wiki; Varimathras de la guía RestedXP
@@ -34,7 +34,7 @@ ns.RegisterDungeon{
         {
             id = 5723,
             title = "Testing an Enemy's Strength",
-            level = 9,
+            level = 15,
             faction = "Horde",
             giver = RAHAURO,
             objectives = {
@@ -47,7 +47,7 @@ ns.RegisterDungeon{
         {
             id = 5724,
             title = "Returning the Lost Satchel",
-            level = 9,
+            level = 16,
             faction = "Horde",
             startsFrom = { item = "Cadáver de Maur Grimtotem", zone = IN },
             turnIn = RAHAURO,
@@ -67,7 +67,7 @@ ns.RegisterDungeon{
         {
             id = 5725,
             title = "The Power to Destroy...",
-            level = 9,
+            level = 16,
             faction = "Horde",
             giver = { npc = "Varimathras", zone = "Undercity", x = 56.2, y = 96.2 },
             objectives = {
@@ -80,7 +80,7 @@ ns.RegisterDungeon{
         {
             id = 5761,
             title = "Slaying the Beast",
-            level = 9,
+            level = 16,
             faction = "Horde",
             giver = NEERU,
             objectives = {
@@ -92,7 +92,7 @@ ns.RegisterDungeon{
         {
             id = 5728,
             title = "Hidden Enemies",
-            level = 9,
+            level = 16,
             faction = "Horde",
             giver = THRALL,
             prereq = { 5727 },

@@ -2,11 +2,10 @@
 -- Dungeon exclusiva de Forever. Fuentes: Warcraft Tavern (the-drowned-city-quests y
 -- the-drowned-city; IDs de forever.warcraftdb.com), Method (IDs iguales) y
 -- warcraft.wiki.gg (Drowned_City, nivel de cada misión).
--- - `level` es el nivel REQUERIDO (Warcraft Tavern y Method). Según la wiki casi todas
---   son misiones diarias de nivel 40.
--- - Coordenadas de Warcraft Tavern. Las de Krazek y Aggro'gosh salen de una parte de
---   la guía que no se leyó textual: revisarlas.
--- - No se agregó Enemies in the Water (95773): ninguna fuente da sus objetivos.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Coordenadas de Warcraft Tavern.
+-- - No se agregó Enemies in the Water (95773): se hace en Tuercespina, no en la dungeon.
 --
 -- Entrada: cueva submarina (Sunken Hollow) al oeste del Arrecife Vil, al sur de la
 -- Isla Embrujada y al oeste del Campamento Grom'gol. Hay que nadar.
@@ -36,7 +35,7 @@ ns.RegisterDungeon{
         {
             id = 95789,
             title = "Shady Saltseers",
-            level = 34,
+            level = 40,
             giver = { npc = "Krazek", zone = "Stranglethorn Vale", x = 27.0, y = 77.2 },
             objectives = {
                 { text = "10 Artefactos imbuidos de vudú", where = "inside",
@@ -48,7 +47,7 @@ ns.RegisterDungeon{
         {
             id = 95791,
             title = "The Saltseer Captain",
-            level = 34,
+            level = 40,
             giver = { npc = "Krazek", zone = "Stranglethorn Vale", x = 27.0, y = 77.2 },
             objectives = {
                 { text = "Matar 3 Saltseer Coroners", where = "inside" },
@@ -62,7 +61,7 @@ ns.RegisterDungeon{
         {
             id = 95788,
             title = "Magics of the Drowned City",
-            level = 30,
+            level = 40,
             faction = "Alliance",
             giver = { npc = "Loremaster Dibbs", zone = "Hillsbrad Foothills", x = 50.5, y = 57.1 },
             prereq = { 95786 },
@@ -87,10 +86,13 @@ ns.RegisterDungeon{
         {
             id = 95787,
             title = "Take Two With Water",
-            level = 30,
+            level = 40,
             faction = "Alliance",
             giver = { npc = "Loremaster Dibbs", zone = "Hillsbrad Foothills", x = 50.5, y = 57.1 },
             prereq = { 205 },
+            chainSteps = {
+                [205] = { npc = "Brother Nimetz", zone = "Stranglethorn Vale", x = 37.8, y = 3.6, note = "Troll Witchery" },
+            },
             objectives = {
                 { text = "Calcar las 4 tablillas", where = "inside", hint = TABLETS_HINT },
             },
@@ -102,7 +104,7 @@ ns.RegisterDungeon{
         {
             id = 97130,
             title = "Ancient Gurubashi Secrets",
-            level = 34,
+            level = 40,
             faction = "Alliance",
             giver = { npc = "Archmage Timear", zone = "Dalaran", x = 15.4, y = 73.9 },
             objectives = {
@@ -117,7 +119,7 @@ ns.RegisterDungeon{
         {
             id = 95775,
             title = "The Drowned City",
-            level = 30,
+            level = 40,
             faction = "Horde",
             giver = { npc = "Kin'weelay", zone = "Stranglethorn Vale", x = 32.2, y = 27.7 },
             objectives = {
@@ -132,10 +134,13 @@ ns.RegisterDungeon{
         {
             id = 95776,
             title = "The Only Good Brinescale...",
-            level = 30,
+            level = 38,
             faction = "Horde",
             giver = { npc = "Commander Aggro'gosh", zone = "Stranglethorn Vale", x = 32.2, y = 29.0 },
             prereq = { 95773 },
+            chainSteps = {
+                [95773] = { npc = "Commander Aggro'gosh", zone = "Stranglethorn Vale", x = 32.2, y = 28.9, note = "Enemies in the Water" },
+            },
             objectives = {
                 { text = "Matar a Var'Taka", where = "inside", hint = "El segundo jefe" },
             },
@@ -146,7 +151,7 @@ ns.RegisterDungeon{
         {
             id = 96774,
             title = "Ancient Gurubashi Idol",
-            level = 30,
+            level = 40,
             faction = "Horde",
             giver = { npc = "Mazu'kon", zone = "Mulgore", x = 32.5, y = 20.6 },
             objectives = {

@@ -3,7 +3,8 @@
 -- comprobada con Wowhead Forever (todos los IDs existen) y warcraft.wiki.gg. Method da 404.
 -- - Warcraft Tavern dice que la guía está basada en Classic porque la dungeon no se
 --   podía jugar en la beta de Forever. También dice que es para 10 jugadores.
--- - `level` es el nivel requerido de la guía; 57 donde no lo da.
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - General Drakkisath's Demise y Blood of the Black Dragon Champion no están en la tabla
 --   de la guía: salen de Wowhead Forever.
 -- - Eye of the Emberseer: la guía pide antes Poisoned Water y Stormers and Rumblers (sin
@@ -37,11 +38,11 @@ ns.RegisterDungeon{
         {
             id = 4734,
             title = "Egg Freezing",
-            level = 57,
-            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes" },
+            level = 60,
+            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes", x = 65.2, y = 24.0 },
             chain = { 4907, 4734, 4735 },
             chainSteps = {
-                [4907] = { npc = "Felnok Steelspring", zone = "Winterspring", note = "Tinkee Steamboil (opcional): ve a la Cresta de la Llama" },
+                [4907] = { npc = "Felnok Steelspring", zone = "Winterspring", x = 61.6, y = 38.6, note = "Tinkee Steamboil (opcional): ve a la Cresta de la Llama" },
             },
             objectives = {
                 { text = "Usar el prototipo en un huevo del Nidal", where = "inside" },
@@ -53,10 +54,13 @@ ns.RegisterDungeon{
         {
             id = 4735,
             title = "Egg Collection",
-            level = 57,
-            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes" },
+            level = 60,
+            giver = { npc = "Tinkee Steamboil", zone = "Burning Steppes", x = 65.2, y = 24.0 },
             prereq = { 4734 },
             chain = { 4907, 4734, 4735 },
+            chainSteps = {
+                [4907] = { npc = "Felnok Steelspring", zone = "Winterspring", x = 61.6, y = 38.6, note = "Tinkee Steamboil" },
+            },
             objectives = {
                 { text = "8 Huevos de dragón recolectados", where = "inside", hint = "Usa el módulo en los huevos del Nidal" },
             },
@@ -66,8 +70,8 @@ ns.RegisterDungeon{
         {
             id = 6821,
             title = "Eye of the Emberseer",
-            level = 56,
-            giver = { npc = "Duke Hydraxis", zone = "Azshara" },
+            level = 60,
+            giver = { npc = "Duke Hydraxis", zone = "Azshara", x = 79.3, y = 73.7 },
             objectives = {
                 { text = "Ojo del Emberseer", where = "inside", hint = "Lo suelta Pyroguard Emberseer, el primer jefe" },
             },
@@ -80,9 +84,9 @@ ns.RegisterDungeon{
         {
             id = 5102,
             title = "General Drakkisath's Demise",
-            level = 57,
+            level = 60,
             faction = "Alliance",
-            giver = { npc = "Marshal Maxwell", zone = "Burning Steppes" },
+            giver = { npc = "Marshal Maxwell", zone = "Burning Steppes", x = 84.7, y = 69.0 },
             prereq = { 5089 },
             objectives = {
                 { text = "Matar a General Drakkisath", where = "inside", hint = "El último jefe, con dos guardias cromáticos" },
@@ -94,13 +98,13 @@ ns.RegisterDungeon{
         {
             id = 4764,
             title = "Doomrigger's Clasp",
-            level = 57,
+            level = 60,
             faction = "Alliance",
-            giver = { npc = "Mayara Brightwing", zone = "Burning Steppes" },
+            giver = { npc = "Mayara Brightwing", zone = "Burning Steppes", x = 84.8, y = 69.1 },
             chain = { 4766, 4764, 4765 },
             chainSteps = {
                 [4766] = { npc = "Count Remington Ridgewell", zone = "Stormwind", x = 76.9, y = 47.8, note = "Mayara Brightwing (opcional): ve a la Vigilia de Morgan" },
-                [4765] = { npc = "Mayara Brightwing", zone = "Burning Steppes", note = "Delivery to Ridgewell: lleva el broche a Stormwind" },
+                [4765] = { npc = "Mayara Brightwing", zone = "Burning Steppes", x = 84.8, y = 69.1, note = "Delivery to Ridgewell: lleva el broche a Stormwind" },
             },
             objectives = {
                 { text = "Broche de Doomrigger", where = "inside",
@@ -114,13 +118,13 @@ ns.RegisterDungeon{
         {
             id = 4974,
             title = "For The Horde!",
-            level = 55,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Thrall", zone = "Orgrimmar" },
+            giver = { npc = "Thrall", zone = "Orgrimmar", x = 31.7, y = 37.8 },
             prereq = { 4941 },
             chain = { 4903, 4941, 4974 },
             chainSteps = {
-                [4941] = { npc = "Warlord Goretooth", zone = "Badlands", note = "Eitrigg's Wisdom: habla con Eitrigg y luego con Thrall en el Bastión Grommash" },
+                [4941] = { npc = "Warlord Goretooth", zone = "Badlands", x = 5.8, y = 47.5, note = "Eitrigg's Wisdom: habla con Eitrigg y luego con Thrall en el Bastión Grommash" },
             },
             objectives = {
                 { text = "Cabeza de Rend Blackhand", where = "inside", hint = "La suelta Warchief Rend Blackhand" },
@@ -132,14 +136,14 @@ ns.RegisterDungeon{
         {
             id = 6602,
             title = "Blood of the Black Dragon Champion",
-            level = 57,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Rexxar", zone = "Desolace" },
+            giver = { npc = "Rexxar", zone = "Desolace", x = 55.3, y = 68.5 },
             prereq = { 6601 },
             chain = { 6585, 6601, 6602 },
             chainSteps = {
-                [6585] = { npc = "Rexxar", zone = "Desolace", note = "The Test of Skulls, Axtroz" },
-                [6601] = { npc = "Rexxar", zone = "Desolace", note = "Ascension..." },
+                [6585] = { npc = "Rexxar", zone = "Desolace", x = 55.3, y = 68.5, note = "The Test of Skulls, Axtroz" },
+                [6601] = { npc = "Rexxar", zone = "Desolace", x = 55.3, y = 68.5, note = "Ascension..." },
             },
             objectives = {
                 { text = "Sangre del campeón dragón negro", where = "inside", hint = "La suelta General Drakkisath" },
@@ -150,12 +154,12 @@ ns.RegisterDungeon{
         {
             id = 4768,
             title = "The Darkstone Tablet",
-            level = 57,
+            level = 60,
             faction = "Horde",
-            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands" },
+            giver = { npc = "Shadowmage Vivian Lagrave", zone = "Badlands", x = 2.9, y = 47.8 },
             chain = { 4769, 4768 },
             chainSteps = {
-                [4769] = { npc = "Apothecary Zinge", zone = "Undercity", note = "Vivian Lagrave and the Darkstone Tablet (opcional): ve a Kargath" },
+                [4769] = { npc = "Apothecary Zinge", zone = "Undercity", x = 50.1, y = 68.0, note = "Vivian Lagrave and the Darkstone Tablet (opcional): ve a Kargath" },
             },
             objectives = {
                 { text = "Tablilla Piedra Oscura", where = "inside", hint = "En el Nidal, apoyada en un pilar caído" },

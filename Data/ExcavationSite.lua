@@ -3,7 +3,8 @@
 -- (excavation-site-wetlands-quests), Method (excavation-site-wetlands) y
 -- warcraft.wiki.gg (página de la dungeon y de cada misión). Los IDs coinciden en las
 -- tres.
--- - `level` es el nivel REQUERIDO (24 en todas según la wiki y Method).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
 -- - Coordenadas de la wiki o de Warcraft Tavern (difieren en décimas).
 -- - Se cargan las misiones que se toman o se hacen dentro. Las que solo llevan algo a
 --   otro NPC después (Prehistoric Prism, Earthen Echo) van como nota.
@@ -36,7 +37,7 @@ ns.RegisterDungeon{
         {
             id = 95772,
             title = "Songblade Search",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             giver = { npc = "Dorin Songblade", zone = "Redridge", x = 25.6, y = 46.6 },
             chain = { 95772, 95795 },
@@ -45,16 +46,16 @@ ns.RegisterDungeon{
                   hint = "En una tienda del campamento Dragonmaw, después de Shadetooth" },
             },
             summary = "Dorin es el armero de Lakeshire. Al encontrar a Daewyn sale Fallen in "
-                .. "the Fen. La wiki pone a Dorin en (30.8, 46.6).",
+                .. "the Fen.",
             verified = false,
         },
         {
             id = 95795,
             title = "Fallen in the Fen",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             giver = { npc = "Daewyn Songblade", zone = "Sitio de Excavación: Los Humedales" },
-            turnIn = { npc = "Dorin Songblade", zone = "Redridge", x = 30.8, y = 46.6 },
+            turnIn = { npc = "Dorin Songblade", zone = "Redridge", x = 25.6, y = 46.6 },
             prereq = { 95772 },
             chain = { 95772, 95795 },
             objectives = {
@@ -66,7 +67,7 @@ ns.RegisterDungeon{
         {
             id = 95647,
             title = "Lost in the Thicket Things",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             giver = { npc = "Caitlin Grassman", zone = "Wetlands", x = 11.8, y = 58.8 },
             turnIn = { npc = "Ardin Grassman", zone = "Sitio de Excavación: Los Humedales" },
@@ -85,12 +86,15 @@ ns.RegisterDungeon{
         {
             id = 95809,
             title = "Heartwoven",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             giver = { npc = "Ardin Grassman", zone = "Sitio de Excavación: Los Humedales" },
             turnIn = { npc = "Caitlin Grassman", zone = "Wetlands", x = 11.8, y = 58.6 },
             prereq = { 95647 },
             chain = { 95737, 95647, 95809 },
+            chainSteps = {
+                [95737] = { npc = "Llana", zone = "Ashenvale", x = 35.0, y = 48.5, note = "Seeking Caitlin" },
+            },
             objectives = {
                 { text = "Llevar el Corazón de juncos a Caitlin", where = "elsewhere",
                   hint = "Puerto de Menethil" },
@@ -101,10 +105,13 @@ ns.RegisterDungeon{
         {
             id = 98815,
             title = "Highland Hides",
-            level = 24,
+            level = 28,
             faction = "Alliance",
             giver = { npc = "James Halloran", zone = "Wetlands", x = 8.6, y = 55.6 },
             prereq = { 484 },
+            chainSteps = {
+                [484] = { npc = "James Halloran", zone = "Wetlands", x = 8.6, y = 55.7, note = "Young Crocolisk Skins" },
+            },
             objectives = {
                 { text = "4 Pieles de raptor de la espesura", where = "inside", hint = RAPTORS },
             },
@@ -115,14 +122,17 @@ ns.RegisterDungeon{
         {
             id = 95646,
             title = "Horrors in the Highland",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             giver = { npc = "Rethiel the Greenwarden", zone = "Wetlands", x = 56.3, y = 40.3 },
             chain = { 276, 277, 275, 95646 },
             chainSteps = {
-                [276] = { note = "Tramping Paws: 15 Mosshide Gnoll y 10 Mosshide Mongrel, al sur, cerca del río" },
-                [277] = { note = "Fire Taboo: 9 Pedernales toscos de los gnolls Mosshide (caen poco)" },
-                [275] = { note = "Blisters on the Land: 12 Fen Creeper (en sigilo) por ríos y charcas" },
+                [276] = { npc = "Rethiel the Greenwarden", zone = "Wetlands", x = 56.4, y = 40.4,
+                           note = "Tramping Paws: 15 Mosshide Gnoll y 10 Mosshide Mongrel, al sur, cerca del río" },
+                [277] = { npc = "Rethiel the Greenwarden", zone = "Wetlands", x = 56.4, y = 40.4,
+                           note = "Fire Taboo: 9 Pedernales toscos de los gnolls Mosshide (caen poco)" },
+                [275] = { npc = "Rethiel the Greenwarden", zone = "Wetlands", x = 56.4, y = 40.4,
+                           note = "Blisters on the Land: 12 Fen Creeper (en sigilo) por ríos y charcas" },
             },
             objectives = {
                 { text = "Raíz horrible", where = "inside",
@@ -135,7 +145,7 @@ ns.RegisterDungeon{
         {
             id = 95810,
             title = "Lost Relic Carry",
-            level = 24,
+            level = 31,
             faction = "Alliance",
             startsFrom = { item = "Reliquia titánica", zone = "Sitio de Excavación: Los Humedales" },
             turnIn = { npc = "Prospector Whelgar", zone = "Wetlands", x = 38.8, y = 52.2 },
@@ -152,7 +162,7 @@ ns.RegisterDungeon{
         {
             id = 95697,
             title = "Changing Tastes",
-            level = 24,
+            level = 31,
             faction = "Horde",
             giver = { npc = "Borstan", zone = "Orgrimmar", x = 57.4, y = 53.4 },
             objectives = {
@@ -165,7 +175,7 @@ ns.RegisterDungeon{
         {
             id = 95682,
             title = "Open the Maw",
-            level = 24,
+            level = 31,
             faction = "Horde",
             giver = { npc = "Deathstalker Agent", zone = "Wetlands", x = 51.4, y = 59.2 },
             prereq = { 95663 },
@@ -185,7 +195,7 @@ ns.RegisterDungeon{
         {
             id = 95664,
             title = "Elder Knowledge",
-            level = 24,
+            level = 31,
             faction = "Horde",
             startsFrom = { item = "Reliquia titánica", zone = "Sitio de Excavación: Los Humedales" },
             turnIn = { npc = "Bashana Runetotem", zone = "Thunder Bluff", x = 70.8, y = 33.8 },

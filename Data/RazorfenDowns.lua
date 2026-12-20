@@ -3,9 +3,9 @@
 -- forever.warcraftdb.com) y Method. Warcraft Tavern dice que las misiones no
 -- cambiaron respecto a Classic, salvo recompensas. Las dos The Coldbringer's Eye son
 -- nuevas: solo las lista Method y sus IDs existen en Wowhead Forever.
--- - `level` es el único nivel que dan las fuentes (requerido según Warcraft Tavern).
--- - Entrada: (44, 90.1) en el mapa 1413, comprobada en el juego. Ninguna fuente da
---   coordenadas de NPCs (Lan'dalock se toma de Prisión de Alcaz).
+-- - `level` es el nivel de la misión (QuestieDB). De ahí salen también las coordenadas
+--   de NPCs que no daban las otras fuentes.
+-- - Entrada: (44, 90.1) en el mapa 1413, comprobada en el juego.
 -- - An Unholy Alliance: el primer paso (6522, el Pergamino pequeño que suelta Charlga
 --   Razorflank) está en Data/RazorfenKraul.lua. Warcraft Tavern dice aquí que el
 --   pergamino lo suelta Amnennar; la guía de Zahúrda dice Charlga.
@@ -35,8 +35,8 @@ ns.RegisterDungeon{
         {
             id = 6626,
             title = "A Host of Evil",
-            level = 28,
-            giver = { npc = "Myriam Moonsinger", zone = IN, where = "outside" },
+            level = 35,
+            giver = { npc = "Myriam Moonsinger", zone = "The Barrens", x = 49.0, y = 94.9, where = "outside" },
             objectives = {
                 { text = "Matar 8 Razorfen Battleguard", where = "outside" },
                 { text = "Matar 8 Razorfen Thornweaver", where = "outside" },
@@ -49,7 +49,7 @@ ns.RegisterDungeon{
         {
             id = 3523,
             title = "Scourge of the Downs",
-            level = 32,
+            level = 37,
             giver = { npc = "Belnistrasz", zone = IN },
             chain = { 3523, 3525 },
             objectives = {
@@ -64,7 +64,7 @@ ns.RegisterDungeon{
         {
             id = 3525,
             title = "Extinguishing the Idol",
-            level = 32,
+            level = 37,
             giver = { npc = "Belnistrasz", zone = IN },
             prereq = { 3523 },
             chain = { 3523, 3525 },
@@ -80,7 +80,7 @@ ns.RegisterDungeon{
         {
             id = 3636,
             title = "Bring the Light",
-            level = 39,
+            level = 42,
             faction = "Alliance",
             giver = { npc = "Archbishop Benedictus", zone = "Stormwind", x = 50.3, y = 45.4 },
             objectives = {
@@ -92,7 +92,7 @@ ns.RegisterDungeon{
         {
             id = 96773,
             title = "The Coldbringer's Eye",
-            level = 34,
+            level = 41,
             faction = "Alliance",
             giver = { npc = "Archmage Lan'dalock", zone = "Dalaran", x = 15.4, y = 73.9 },
             objectives = {
@@ -107,9 +107,9 @@ ns.RegisterDungeon{
         {
             id = 3341,
             title = "Bring the End",
-            level = 37,
+            level = 42,
             faction = "Horde",
-            giver = { npc = "Andrew Brownell", zone = "Undercity" },
+            giver = { npc = "Andrew Brownell", zone = "Undercity", x = 74.1, y = 33.3 },
             objectives = {
                 { text = "Cráneo del Traefrío", where = "inside", hint = "Lo suelta Amnennar the Coldbringer" },
             },
@@ -119,9 +119,9 @@ ns.RegisterDungeon{
         {
             id = 6521,
             title = "An Unholy Alliance",
-            level = 28,
+            level = 36,
             faction = "Horde",
-            giver = { npc = "Varimathras", zone = "Undercity" },
+            giver = { npc = "Varimathras", zone = "Undercity", x = 56.3, y = 92.2 },
             prereq = { 6522 },
             chain = { 6522, 6521 },
             objectives = {
@@ -135,9 +135,9 @@ ns.RegisterDungeon{
         {
             id = 97196,
             title = "The Coldbringer's Eye",
-            level = 34,
+            level = 41,
             faction = "Horde",
-            giver = { npc = "Sutara Plainstalker", zone = "Mulgore" },
+            giver = { npc = "Sutara Plainstalker", zone = "Mulgore", x = 34.6, y = 23.0 },
             objectives = {
                 { text = "El Ojo del Traefrío", where = "inside", hint = "En la guarida de Amnennar" },
             },
