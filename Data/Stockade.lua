@@ -44,7 +44,7 @@ ns.RegisterDungeon{
             title = "The Color of Blood",
             level = 26,
             faction = "Alliance",
-            giver = { npc = "Nikova Raskol", zone = "Stormwind", x = 73.2, y = 55.4 },
+            giver = { npc = "Nikova Raskol", zone = "Stormwind", x = 76.4, y = 63.7 },
             objectives = {
                 { text = "10 Pañuelos de lana rojos", where = "inside",
                   hint = "Los sueltan los Defias de adentro (Method solo los da en Dextren Ward y Bazil Thredd)" },

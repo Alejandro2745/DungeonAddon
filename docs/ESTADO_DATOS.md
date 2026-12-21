@@ -87,27 +87,27 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 | Zona | NPCs |
 |------|------|
-| Azshara | Duke Hydraxis (79.3, 73.7); Korsa (63.0, 21.4) |
+| Azshara | Duke Hydraxis (79.3, 73.7); Gatekeeper Rageroar (42.3, 20.1); Korsa (63.0, 21.4) |
 | Badlands | Hammertoe Grez (37.9, 10.6); Prospector Ryedol (53.4, 43.4); Theldurin the Lost (51.2, 76.8) |
 | Blasted Lands | Thadius Grimshade (66.9, 19.5) |
 | Burning Steppes | Cyrus Therepentous (95.1, 31.6); Franclorn Forgewright (29.0, 28.9); Helendis Riverhorn (85.8, 69.0); Kibler (65.9, 21.9); Marshal Maxwell (84.7, 69.0); Maxwort Uberglint (65.2, 23.9); Mayara Brightwing (84.8, 69.1); Oralius (84.6, 68.7); Ragged John (65.0, 23.8); Tinkee Steamboil (65.2, 24.0); Yuka Screwspigot (66.1, 22.0) |
 | Dalaran | Magus Olvek (9.5, 62.2) |
 | Darnassus | Argent Guard Manados (55.2, 24.0); Dawnwatcher Selgorm (56.2, 24.4); Dawnwatcher Shaedlass (55.4, 25.0); Treshala Fallowbrook (69.5, 67.8) |
-| Desolace | Cavindra (31.9, 63.8); Keeper Marandis (63.8, 10.7); Talendria (68.5, 8.9) |
+| Desolace | Cavindra (31.9, 63.8); Centauro Paria (50.4, 86.7; camina); Keeper Marandis (63.8, 10.7); Talendria (68.5, 8.9) |
 | Duskwood | Councilman Millstipe (71.9, 47.8) |
 | Dustwallow Marsh | Archmage Tervosh (66.4, 49.3); Tabetha (46.1, 57.1) |
 | Eastern Plaguelands | Anthion Harmon (26.1, 11.3); Betina Bigglezink (71.7, 49.9); Caretaker Alen (69.9, 53.7); Duke Nicholas Zverenhoff (71.6, 50.1); Egan (11.4, 26.6); Leonid Barthalomew the Revered (71.9, 48.3); Smokey LaRue (70.9, 48.4); Tirion Fordring (5.2, 35.6) |
 | Felwood | Gorn One Eye (65.2, 2.7) |
 | Feralas | Azj'Tordin (76.9, 37.4); Falfindel Waywarder (89.6, 46.6); Latronicus Moonspear (30.4, 46.2); Scholar Runethorn (31.7, 43.5) |
 | Hillsbrad Foothills | Raleigh the Devout (51.5, 58.4) |
-| Ironforge | Afadra Dunwall (33.0, 48.2); Thom Filch (32.2, 44.5) |
+| Ironforge | Afadra Dunwall (33.0, 48.2); Courier Hammerfall (55.9, 81.4; recorre toda la ciudad); Thom Filch (32.2, 44.5) |
 | Loch Modan | Ghak Healtouch (37.1, 49.4); Prospector Ironband (65.9, 65.6) |
 | Moonglade | Rabine Saturna (51.7, 45.1) |
 | Redridge | Guard Berton (21.2, 46.6) |
 | Searing Gorge | Lothos Riftwaker (32.1, 94.7) |
 | Shen'dralas | Mithera (53.3, 76.0); Woodwyrd (69.7, 71.8) |
 | Silverpine Forest | Image of Archmage Modera (68.6, 45.1) |
-| Stormwind | Brother Crowley (52.6, 43.2); Warden Thelwater (51.5, 69.4) |
+| Stormwind | Brother Crowley (52.6, 43.2); Nikova Raskol (76.4, 63.7; camina); Warden Thelwater (51.5, 69.4) |
 | Stranglethorn Vale | Scooty (27.6, 77.5) |
 | Tanaris | Chief Engineer Bilgewhizzle (52.5, 28.5); Krinkle Goodsteel (51.5, 28.8); Prospector Ironboot (66.9, 24.0); Tran'rek (51.6, 26.8); Trenton Lighthammer (51.4, 28.8); Yorba Screwspigot (67.0, 24.0) |
 | The Barrens | Ebru (46.0, 35.7); Myriam Moonsinger (49.0, 94.9); Nalpak (46.0, 35.7) |
@@ -120,10 +120,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 | NPC | Zona | Anotada | QuestieDB |
 |-----|------|---------|-----------|
-| Nikova Raskol (Mazmorras) | Stormwind | (73.2, 55.4) | (76.4, 63.7) |
-| Courier Hammerfall (La Masacre: Este) | Ironforge | (57.0, 12.3) | (55.9, 81.4) |
-| Centauro Paria (Maraudon) | Desolace | (45, 86) | (50.4, 86.7) |
-| Gatekeeper Rageroar (Faucenegra) | Azshara | (42.1, 20.2) | (38.3, 32.1) |
 | Entrada de Profundidades de Roca Negra | Searing Gorge | (29, 64) | (34.9, 83.9) |
 
 **Dudas por dungeon:**

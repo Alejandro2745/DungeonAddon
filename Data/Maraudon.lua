@@ -40,7 +40,7 @@ ns.RegisterDungeon{
             id = 7067,
             title = "The Pariah's Instructions",
             level = 48,
-            giver = { npc = "Centauro Paria", zone = "Desolace", x = 45.0, y = 86.0 },
+            giver = { npc = "Centauro Paria", zone = "Desolace", x = 50.4, y = 86.7 },
             objectives = {
                 { text = "Amuleto de los espíritus", where = "outside",
                   hint = "Lo suelta el Profeta sin nombre, en las cuevas antes del portal" },
