@@ -120,7 +120,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 
 | NPC | Zona | Anotada | QuestieDB |
 |-----|------|---------|-----------|
-| Jalinda Sprig (Profundidades) | Burning Steppes | (83, 68) | (85.4, 70.1) |
 | Nikova Raskol (Mazmorras) | Stormwind | (73.2, 55.4) | (76.4, 63.7) |
 | Courier Hammerfall (La Masacre: Este) | Ironforge | (57.0, 12.3) | (55.9, 81.4) |
 | Centauro Paria (Maraudon) | Desolace | (45, 86) | (50.4, 86.7) |

@@ -7,8 +7,8 @@
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
 -- - `level` es el nivel de la misión (QuestieDB). Entrada aproximada del usuario (29, 64).
--- - Coordenadas de QuestieDB (Forever), salvo Jalinda Sprig (83, 68, de la wiki),
---   Ragnar y Enohar (vistos en el juego), Thrall, Magni y Archesonus.
+-- - Coordenadas de QuestieDB (Forever), salvo las vistas en el juego: Jalinda Sprig,
+--   Ragnar y Enohar; y Thrall, Magni y Archesonus.
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
 --
 -- Recorrido: Bloque de Detención (Gerstahn suelta la Llave de celda; Lord Roccor,
@@ -156,7 +156,7 @@ ns.RegisterDungeon{
             title = "Overmaster Pyron",
             level = 52,
             faction = "Alliance",
-            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
+            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 85.4, y = 70.1 },
             objectives = {
                 { text = "Matar a Overmaster Pyron", where = "outside", hint = "En la Cantera, dentro de la Montaña, junto al portal" },
             },
@@ -168,7 +168,7 @@ ns.RegisterDungeon{
             title = "Incendius!",
             level = 56,
             faction = "Alliance",
-            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 83.0, y = 68.0 },
+            giver = { npc = "Jalinda Sprig", zone = "Burning Steppes", x = 85.4, y = 70.1 },
             prereq = { 4262 },
             objectives = {
                 { text = "Matar a Lord Incendius", where = "inside", hint = "En el puente central de la Ciudad Forjatiniebla" },
