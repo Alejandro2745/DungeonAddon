@@ -106,7 +106,6 @@ local en = {
     IDS_NONE       = "Your quest log is empty.",
     STARTS_FROM    = "Starts from: %s",
     SUMMARY        = "Summary: %s",
-    UNVERIFIED     = "(data not verified in WoW Forever)",
 
     WHERE_INSIDE   = "INSIDE",
     WHERE_OUTSIDE  = "OUTSIDE",

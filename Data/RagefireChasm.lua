@@ -5,9 +5,8 @@
 --   de NPCs que no daban las otras fuentes.
 -- - Hidden Enemies: el orden 5726 → 5727 → 5728 → 5729 → 5730 es el de Wowhead; Warcraft
 --   Tavern se salta el 5727. Las armas son del último paso (Wowhead), no del 5728.
--- - Coordenadas: entrada y Neeru de Warcraft Tavern/wiki; Varimathras de la guía RestedXP
---   de Forever (convertida a % del mapa); Rahauro y Thrall de
---   la wiki de Classic.
+-- - Coordenadas: entrada y Neeru de Warcraft Tavern/wiki; Varimathras de
+--   QuestieDB; Rahauro y Thrall de la wiki de Classic.
 --
 -- Jefes: Oggleflint, Taragaman the Hungerer, Jergosh the Invoker y Bazzalan (el último).
 local _, ns = ...
@@ -69,7 +68,7 @@ ns.RegisterDungeon{
             title = "The Power to Destroy...",
             level = 16,
             faction = "Horde",
-            giver = { npc = "Varimathras", zone = "Undercity", x = 56.2, y = 96.2 },
+            giver = { npc = "Varimathras", zone = "Undercity", x = 56.3, y = 92.2 },
             objectives = {
                 { text = "Spells of Shadow", where = "inside", hint = "Lo sueltan los Searing Blade Cultist y Warlock" },
                 { text = "Incantations from the Nether", where = "inside", hint = "Lo sueltan los Searing Blade Cultist y Warlock" },

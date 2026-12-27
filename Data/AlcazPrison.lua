@@ -3,8 +3,8 @@
 -- Fuentes: guías de Warcraft Tavern y warcraft.wiki.gg. Los IDs vienen de la
 -- base de datos de Forever que enlaza Warcraft Tavern. Las misiones de Alianza y las
 -- generales las comprobó el usuario en el juego; las de Horda no.
--- Nivel: las comprobadas por el usuario tienen 48 (el requerido); las de Horda, 53, el
--- nivel de la misión según QuestieDB. Quién da los pasos de la Horda también sale de ahí.
+-- `level` es el nivel de la misión (QuestieDB). Quién da los pasos de la Horda también
+-- sale de ahí.
 --
 -- Jefes (ruta sugerida):
 --   1. Tidemistress Ca'zass - de frente desde la entrada

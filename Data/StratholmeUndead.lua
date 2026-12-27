@@ -28,7 +28,7 @@ ns.RegisterDungeon{
                 "service gate", "baron", "rivendare" },
     minLevel = 58,
     maxLevel = 60,
-    entrance = { npc = "Puerta de la Muralla Este", zone = "Eastern Plaguelands",
+    entrance = { npc = "Puerta de la Muralla Este", zone = "Eastern Plaguelands", x = 41.5, y = 17.7,
                  note = "La Puerta de la Muralla Este queda al este de la entrada principal y se "
                      .. "abre con la Llave de la ciudad (la suelta Magistrate Barthilas). Sin "
                      .. "llave, entra por la principal y cruza el lado Escarlata. Al abrir la "

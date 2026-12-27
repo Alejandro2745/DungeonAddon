@@ -34,7 +34,7 @@ datos y avisa en el chat si falta algo.
 | `chainSteps` | tabla   | Quién da cada paso de la cadena y una nota corta: `[id] = { npc, zone, x, y, note, faction }`. Todo es opcional; si el paso es una misión que el addon ya tiene, se usa su `giver`. `faction` sirve para un paso que no es misión de la lista: solo lo ve esa facción |
 | `objectives` | lista   | Objetivos (ver abajo) |
 | `summary`    | texto   | Explicación clara de cómo completarla |
-| `verified`   | sí/no   | `true` cuando se comprobó en WoW Forever |
+| `verified`   | sí/no   | `true` cuando se comprobó en WoW Forever. Es solo para llevar la cuenta: no se muestra en el juego |
 
 La categoría que se muestra sale de los datos: con `classes` es **Clase**,
 con `faction` es **Facción** y, sin ninguno de los dos, **General**.
@@ -83,8 +83,9 @@ Cavindra en Maraudon).
      misiones nuevas y cambió cantidades (ej. *Twisted Evils* pide 25 y no 15).
    - Algunas guías de Forever avisan que copiaron Classic (Maraudon no estaba en la beta).
    - Hay dungeons exclusivas de Forever (Prisión de Alcaz) sin datos en Classic.
-2. **No inventar coordenadas.** Si ninguna fuente las da, dejar `x`/`y` vacíos: la
-   misión queda sin botón de mapa, pero no marca un punto falso. Las guías de Forever
+2. **No inventar coordenadas.** La fuente principal es QuestieDB de Forever: si otra no
+   coincide, manda QuestieDB, salvo lo que el usuario vio en el juego. Si ninguna las
+   da, dejar `x`/`y` vacíos: la misión queda sin botón de mapa, pero no marca un punto falso. Las guías de Forever
    casi nunca dan coordenadas de NPCs; el usuario las completa con `/da pos`.
 3. **`verified = false`** en todo lo que no se haya comprobado en el juego.
 4. **Cuando las fuentes no coinciden** (nivel, quién da la misión), elegir una,

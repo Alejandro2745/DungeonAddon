@@ -66,9 +66,10 @@ misiones normales (no las de clase) de Las Minas de la Muerte.
 - **QuestieDB de Forever** (addon QuestieDB): trae coordenadas de NPCs, nivel real,
   facción y previas de las misiones por ID. Coincide con lo que el usuario vio en el
   juego (Enohar, Ragnar, Falstad, Rhapsody, Brohann y Shoni con el mapa moderno de
-  Stormwind, y los niveles de El Templo Sumergido). Sirve para llenar lo que falta; lo
-  ya anotado no se cambia sin comprobarlo en el juego. De ahí salen el nivel de todas las
-  misiones y las coordenadas que faltaban.
+  Stormwind, y los niveles de El Templo Sumergido). **Para coordenadas es la
+  fuente principal:** si otra no coincide, manda QuestieDB, salvo lo que el usuario vio
+  en el juego. De ahí salen también los niveles. Hay NPCs con el mismo nombre: usar el
+  que da la misión.
 - **Datos de la Horda:** el usuario juega con la Alianza, así que lo de la Horda
   (NPCs en Orgrimmar, Entrañas, Kargath, etc.) no se puede comprobar en el juego
   por ahora; queda con las fuentes web.
@@ -96,7 +97,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Desolace | Cavindra (31.9, 63.8); Centauro Paria (50.4, 86.7; camina); Keeper Marandis (63.8, 10.7); Talendria (68.5, 8.9) |
 | Duskwood | Councilman Millstipe (71.9, 47.8) |
 | Dustwallow Marsh | Archmage Tervosh (66.4, 49.3); Tabetha (46.1, 57.1) |
-| Eastern Plaguelands | Anthion Harmon (26.1, 11.3); Betina Bigglezink (71.7, 49.9); Caretaker Alen (69.9, 53.7); Duke Nicholas Zverenhoff (71.6, 50.1); Egan (11.4, 26.6); Leonid Barthalomew the Revered (71.9, 48.3); Smokey LaRue (70.9, 48.4); Tirion Fordring (5.2, 35.6) |
+| Eastern Plaguelands | Anthion Harmon (26.1, 11.3); Betina Bigglezink (71.7, 49.9); Caretaker Alen (69.9, 53.7); Duke Nicholas Zverenhoff (71.6, 50.1); Egan (11.4, 26.6); Entrada de servicio de Stratholme (41.5, 17.7); Leonid Barthalomew the Revered (71.9, 48.3); Smokey LaRue (70.9, 48.4); Tirion Fordring (5.2, 35.6) |
 | Felwood | Gorn One Eye (65.2, 2.7) |
 | Feralas | Azj'Tordin (76.9, 37.4); Falfindel Waywarder (89.6, 46.6); Latronicus Moonspear (30.4, 46.2); Scholar Runethorn (31.7, 43.5) |
 | Hillsbrad Foothills | Raleigh the Devout (51.5, 58.4) |
@@ -104,7 +105,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Loch Modan | Ghak Healtouch (37.1, 49.4); Prospector Ironband (65.9, 65.6) |
 | Moonglade | Rabine Saturna (51.7, 45.1) |
 | Redridge | Guard Berton (21.2, 46.6) |
-| Searing Gorge | Lothos Riftwaker (32.1, 94.7) |
+| Searing Gorge | Entrada de Profundidades de Roca Negra (34.8, 85.3); Lothos Riftwaker (32.1, 94.7) |
 | Shen'dralas | Mithera (53.3, 76.0); Woodwyrd (69.7, 71.8) |
 | Silverpine Forest | Image of Archmage Modera (68.6, 45.1) |
 | Stormwind | Brother Crowley (52.6, 43.2); Nikova Raskol (76.4, 63.7; camina); Warden Thelwater (51.5, 69.4) |
@@ -115,12 +116,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Western Plaguelands | Alchemist Arbington (42.7, 83.8); Artist Renfray (65.8, 75.4); Commander Ashlam Valorfist (42.7, 84.0); Eva Sarkhoff (70.2, 73.7); Magistrate Marduke (70.6, 74.1); Weldon Barov (43.5, 83.7) |
 | Wetlands | Motley Garmason (49.7, 18.2) |
 | Winterspring | Felnok Steelspring (61.6, 38.6) |
-
-**Coordenadas que no coinciden** (la anotada y la de QuestieDB):
-
-| NPC | Zona | Anotada | QuestieDB |
-|-----|------|---------|-----------|
-| Entrada de Profundidades de Roca Negra | Searing Gorge | (29, 64) | (34.9, 83.9) |
 
 **Dudas por dungeon:**
 
@@ -151,7 +146,6 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Stratholme: Entrada principal:** si hace falta la Llave Escarlata para entrar al
   Bastión; si *The Truth Comes Crashing Down* (5262) la da el Duque o empieza con la
   Cabeza de Balnazzar (QuestieDB).
-- **Stratholme: Entrada de servicio:** coordenada de la Puerta de la Muralla Este.
 - **El Bancal del Creador:** en *Crystalline Elements*, el color de cada cristal se
   dedujo del nombre.
 - **Cumbre superior:** tamaño del grupo en Forever (la guía dice 10); paso opcional
@@ -159,7 +153,8 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 - **Cumbre inferior:** invocación de Urok y lugar de Vaelan (salen de un resumen);
   faltan *Hot Fiery Death* (5103, herrería) y el conjunto 0.5.
 - **Bastión Faucenegra:** quién suelta el collar de *A Lost Memento* (QuestieDB:
-  Impaan, los sátiros Legashi y los diablillos).
+  Impaan, los sátiros Legashi y los diablillos); *Report to Rageroar* (86752) está con
+  Rageroar, pero QuestieDB dice que la da Ekkal (Azshara 42.0, 38.9).
 - **El Templo Sumergido (mago):** quién da *Magecraft* (8250). QuestieDB: Maginor Dumas
   (Stormwind 49.2, 87.8) o Dink (Ironforge 27.2, 8.6).
 
@@ -189,7 +184,7 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
 | Thunder Bluff | Auld Stonespire (36.0, 59.9); Sage Truthseeker (34.4, 46.9) |
 | Tirisfal Glades | Alexi Barov (83.1, 71.6); Apothecary Dithers (83.3, 69.2); High Executor Derrington (83.1, 68.9); Knight of Mourning (17.6, 67.6) |
 | Un'Goro Crater | Larion (45.5, 8.7) |
-| Undercity | Andrew Brownell (74.1, 33.3); Apothecary Zinge (50.1, 68.0); Parqual Fintallas (57.8, 65.4); Patrick Garrett (62.3, 48.6) |
+| Undercity | Andrew Brownell (74.1, 33.3); Apothecary Zinge (50.1, 68.0); Morbin Lightbane (58.1, 89.5); Parqual Fintallas (57.8, 65.4); Patrick Garrett (62.3, 48.6); Varimathras (56.3, 92.2) |
 
 **Dudas por dungeon:**
 
@@ -198,12 +193,10 @@ se piden las de NPCs y entradas que están afuera, en el mundo.
   Alianza, y *An Ancient Grudge* e *Important Heirlooms* son de las dos facciones (aquí
   *Important Heirlooms* está como Alianza).
 - **Ruinas de Lordaeron:** qué enemigos sueltan las Extremidades intactas (*Light's
-  Justice*), qué completa *A Frightened Request* y Morbin Lightbane: (57.8, 88.2) o
-  (58.1, 89.5) según QuestieDB.
+  Justice*) y qué completa *A Frightened Request*.
 - **La Ciudad Anegada:** orden de la cadena de Kin'weelay.
 - **Cuevas de los Lamentos:** falta *In Nightmares* (3369): la da Falla Sagewind después
   de *The Glowing Shard* y se entrega a Hamuul.
-- **Sima Ígnea:** Varimathras en (56.2, 96.2) o (56.3, 92.2) según QuestieDB.
 - **Scholomance:** quién da *The Key to Scholomance* (5511), Dithers o Derrington
   (QuestieDB).
 - **Cumbre superior:** los pasos 6585 y 6601 están con Rexxar; QuestieDB dice Emberstrife
@@ -221,7 +214,7 @@ El NPC se puede ver con cualquier personaje, pero la misión solo la ofrece a su
 | Azshara | Ogtinc (42.4, 42.6) — cazador, sacerdote |
 | Alterac Mountains | Bath'rah the Windwatcher (80.5, 66.9) — chamán; Lord Jorach Ravenholdt (86.0, 78.9) — pícaro |
 | Burning Steppes | Gorzeeki Wildeyes (12.4, 31.6) — brujo |
-| Felwood | Greta Mosshoof (51.2, 82.1) — sacerdote |
+| Felwood | Greta Mosshoof (51.2, 82.1) — sacerdote; Impsy (41.4, 45.0) — brujo |
 | Silverpine Forest | Dead Drop (47.1, 71.0) — pícaro |
 | The Barrens | Doan Karhan (49.3, 57.2) — brujo |
 | Un'Goro Crater | Torwa Pathfinder (71.6, 76.0) — druida |
@@ -239,8 +232,7 @@ El NPC se puede ver con cualquier personaje, pero la misión solo la ofrece a su
 - **Pícaro:** dónde está el Cuerno de Xelthos (Colmillo Oscuro); falta *The Eye of
   Bhossca* (78676, Monasterio Escarlata).
 - **Brujo:** *Imp Delivery* pide antes 7625 según QuestieDB; falta la montura en La
-  Masacre: Oeste; Impsy (El Templo Sumergido) en Felwood (48, 73) según la wiki o
-  (41.4, 45.0) según QuestieDB.
+  Masacre: Oeste.
 - **Chamán:** falta *The Darkreaver Menace* (97169 Alianza; 7668 y 8258 Horda,
   Scholomance).
 - **El Templo Sumergido:** si las de clase tienen facción (QuestieDB: 8418 de paladín,

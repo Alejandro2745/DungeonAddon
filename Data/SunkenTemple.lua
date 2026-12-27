@@ -378,7 +378,7 @@ ns.RegisterDungeon{
             title = "Trolls of a Feather",
             level = 52,
             classes = { "WARLOCK" },
-            giver = { npc = "Impsy", zone = "Felwood", x = 48.0, y = 73.0 },
+            giver = { npc = "Impsy", zone = "Felwood", x = 41.4, y = 45.0 },
             objectives = {
                 { text = "2 Plumas vudú ámbar", where = "inside", hint = "Las sueltan Gasher y Zul'Lor (balcones)" },
                 { text = "2 Plumas vudú azules", where = "inside", hint = "Las sueltan Hukku y Mijan (balcones)" },

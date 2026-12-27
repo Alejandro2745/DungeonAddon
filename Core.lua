@@ -410,7 +410,6 @@ local function printQuest(q)
     end
     if q.turnIn then print("   " .. formatTurnIn(q.turnIn)) end
     if q.summary then print("   " .. color("muted", L.SUMMARY:format(q.summary))) end
-    if not q.verified then print("   " .. color("muted", L.UNVERIFIED)) end
 end
 
 local function findDungeon(arg)

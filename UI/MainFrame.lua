@@ -623,11 +623,6 @@ local function buildBottomText(q)
         table.insert(lines, q.summary)
     end
 
-    if not q.verified then
-        table.insert(lines, " ")
-        table.insert(lines, ns.Color("muted", L.UNVERIFIED))
-    end
-
     return table.concat(lines, "\n")
 end
 

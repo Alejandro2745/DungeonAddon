@@ -6,7 +6,7 @@
 -- de Grark Lorkrub.
 -- - Las dos guías dicen que están basadas en Classic porque la dungeon no se podía
 --   jugar en la beta de Forever: puede haber cambios.
--- - `level` es el nivel de la misión (QuestieDB). Entrada aproximada del usuario (29, 64).
+-- - `level` es el nivel de la misión (QuestieDB). La entrada también sale de QuestieDB.
 -- - Coordenadas de QuestieDB (Forever), salvo las vistas en el juego: Jalinda Sprig,
 --   Ragnar y Enohar; y Thrall, Magni y Archesonus.
 -- - Las misiones que solo mandan a hablar con alguien van como pasos de la cadena.
@@ -30,8 +30,7 @@ ns.RegisterDungeon{
     aliases = { "profundidades de roca negra", "profundidades", "roca negra", "blackrock depths", "brd" },
     minLevel = 52,
     maxLevel = 60,
-    -- Coordenada aproximada del usuario: no está seguro de que sea la entrada exacta.
-    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge", x = 29.0, y = 64.0,
+    entrance = { npc = "Montaña Roca Negra", zone = "Searing Gorge", x = 34.8, y = 85.3,
                  note = "Entra a la Montaña Roca Negra por la Garganta de Fuego o las Estepas "
                      .. "Ardientes, sube por la gran cadena al centro, baja por la Tumba de "
                      .. "Forjador y otra cadena, cruza la Cantera y entra a la Mampostería: el "

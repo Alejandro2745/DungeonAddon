@@ -125,7 +125,7 @@ ns.RegisterDungeon{
             title = "Light's Justice",
             level = 22,
             faction = "Horde",
-            giver = { npc = "Morbin Lightbane", zone = "Undercity", x = 57.8, y = 88.2 },
+            giver = { npc = "Morbin Lightbane", zone = "Undercity", x = 58.1, y = 89.5 },
             objectives = {
                 { text = "25 Extremidades intactas", where = "inside",
                   hint = "Dentro de las Ruinas; las fuentes no dicen qué enemigos las sueltan" },

@@ -101,7 +101,6 @@ ns.L = {
     IDS_NONE       = "No tienes misiones en el registro.",
     STARTS_FROM    = "Se obtiene de: %s",
     SUMMARY        = "Resumen: %s",
-    UNVERIFIED     = "(datos sin verificar en WoW Forever)",
 
     WHERE_INSIDE   = "DENTRO",
     WHERE_OUTSIDE  = "AFUERA",

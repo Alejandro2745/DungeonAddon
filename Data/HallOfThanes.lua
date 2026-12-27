@@ -39,7 +39,7 @@ ns.RegisterDungeon{
                 { text = "Matar 10 Almas atormentadas", where = "inside",
                   hint = "Fantasmas de las primeras salas" },
             },
-            summary = "Afadra está AFUERA, cerca de la entrada (comprobado en el juego). Se entrega a "
+            summary = "Afadra está AFUERA, cerca de la entrada. Se entrega a "
                 .. "ella misma. Warcraft Tavern la marca solo para Alianza; Method dice que "
                 .. "la Horda también puede hacerla. Se puede compartir.",
             verified = true,
